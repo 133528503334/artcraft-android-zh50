@@ -136,9 +136,9 @@
       "id": "materialcraft",
       "name": "MaterialCraft",
       "version": "0.5.1",
-      "size_mb": 169.3,
+      "size_mb": 61.9,
       "package": "com.xiaojie.artcraft.materialcraft",
-      "status": "待发布",
+      "status": "已发布",
       "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/MaterialCraft-0.5.1-zh50-arm64.apk",
       "desc": "材质设计"
     },

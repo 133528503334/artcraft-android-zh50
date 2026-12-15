@@ -40,9 +40,12 @@ What the patch does:
   5. Install apps/pdfcraft-android/{Cargo.toml,src/lib.rs}: cdylib,
      eframe android-native-activity (matches our ShellActivity),
      winit pinned to upstream's fork rev. `apps/*` glob picks it up.
-  6. House rules in android_main: zh-hans forced, ui_scale 0.5
-     (upstream MIN is already 0.5). Chinese catalog + Hans font are
-     build inputs wired in build.sh (CRAFT_I18N_DIR/CRAFT_FONTS_DIR).
+  6. House rules in android_main: zh-hans forced, ui_scale 100%
+     seeded/migrated once via a marker file in the app-private folder
+     (user device feedback 2026-12-16: the old every-launch forced
+     50% was too small; after migration the saved scale wins, so user
+     changes persist). Chinese catalog + Hans font are build inputs
+     wired in build.sh (CRAFT_I18N_DIR/CRAFT_FONTS_DIR).
 
 Every edit asserts its anchor; if upstream moves, this fails loudly.
 First-compile unknowns (craft-* git deps on Android, rfd/arboard

@@ -11,8 +11,14 @@
 //! House rules: Simplified Chinese forced (upstream zh-hans catalog
 //! from craft-i18n + CJK face subset from craft-fonts, both embedded
 //! at build time by build.sh via CRAFT_I18N_DIR/CRAFT_FONTS_DIR), UI
-//! scale 50% default (upstream InterfaceSize floor is already 50%),
-//! landscape + back-confirm + IME blocking live in the Java shell.
+//! scale 100% default (user, 2026-12-16: the old forced 50% was too
+//! small). The scale is NOT forced per launch any more: a one-time
+//! migration (marker file in the settings folder) resets only the
+//! stored `interface_size` to 100% on first run of this build, so
+//! upgrades carrying a stored 50% move up while every other saved
+//! preference is preserved; after that, whatever size the user picks
+//! in Preferences persists. Landscape + back-confirm + IME blocking
+//! live in the Java shell.
 
 use std::sync::Arc;
 
@@ -81,15 +87,40 @@ fn android_main(app: winit::platform::android::activity::AndroidApp) {
                     craft::settings::OpenOptions::<Prefs>::new(location),
                 );
                 let settings = craft::settings::SharedSettings::new(store);
+                // One-time UI-scale migration (50% -> 100%): older
+                // builds forced and stored 50%, so changing the
+                // Prefs default alone would leave upgraded installs
+                // small. Absent marker = first run of this build:
+                // reset only `interface_size`, write the marker, and
+                // never touch the scale again, so a size the user
+                // picks later persists (including 50%). With no
+                // settings folder the store is memory-only anyway,
+                // so applying 100% there loses nothing.
+                let scale_marker = settings_dir
+                    .as_ref()
+                    .map(|dir| dir.join(".ui-scale-100-migrated"));
+                let migrate_scale = scale_marker
+                    .as_ref()
+                    .is_none_or(|marker| !marker.exists());
                 // House rules, after saved settings so they win on Android.
                 settings.lock().update(|prefs| {
                     prefs.language = "zh-hans".to_string();
-                    if let Some(size) =
-                        wordcraft_ui_egui::theme::InterfaceSize::from_percent(50.0)
-                    {
-                        prefs.interface_size = size;
+                    if migrate_scale {
+                        if let Some(size) =
+                            wordcraft_ui_egui::theme::InterfaceSize::from_percent(100.0)
+                        {
+                            prefs.interface_size = size;
+                        }
                     }
                 });
+                if migrate_scale {
+                    if let (Some(dir), Some(marker)) = (&settings_dir, &scale_marker) {
+                        // If this write fails the migration simply
+                        // retries next launch.
+                        let _ = std::fs::create_dir_all(dir);
+                        let _ = std::fs::write(marker, b"interface_size reset to 100%\n");
+                    }
+                }
                 let lang = wordcraft_ui_egui::i18n::Lang::from_pref("zh-hans");
                 let wake_ctx = ctx.clone();
                 let spec = craft::ui::InstallSpec::new(

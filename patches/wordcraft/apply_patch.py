@@ -24,8 +24,10 @@ What the patch does:
      drop from the shipped graph; the Android crate simply never
      enables it (NativeActivity-incompatible — AniCraft lesson).
   3. House-rule defaults in Prefs::default: language zh-hans and
-     interface_size 50% on Android (upstream floor is already 50%;
-     android_main also forces both after loading saved settings).
+     interface_size 100% on Android (was 50% until 2026-12-16, when
+     the user found it too small; android_main still forces the
+     language after loading saved settings, but the scale only via a
+     one-time migration marker, so user-chosen sizes persist).
   4. Root Cargo.toml: unsafe_code forbid -> deny (env::set_var).
   5. Install apps/wordcraft-android/{Cargo.toml,src/lib.rs}: cdylib,
      eframe android-native-activity (matches our ShellActivity),
@@ -100,7 +102,7 @@ edit("crates/ui-egui/Cargo.toml", [
 edit("crates/ui-egui/src/prefs.rs", [
     ("            interface_size: theme::InterfaceSize::default(),",
      "            interface_size: if cfg!(target_os = \"android\") {\n"
-     "                theme::InterfaceSize::from_percent(50.0).unwrap_or_default()\n"
+     "                theme::InterfaceSize::from_percent(100.0).unwrap_or_default()\n"
      "            } else {\n"
      "                theme::InterfaceSize::default()\n"
      "            },"),
