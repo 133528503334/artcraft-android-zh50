@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
     inputs:
       app:
-        description: "App id (adapters: anicraft, designcraft, gridcraft, pdfcraft, wordcraft, soundcraft, lightcraft, figcraft, cadcraft, texturecraft, effectcraft; all = every adapter)"
+        description: "App id (adapters: anicraft, designcraft, gridcraft, pdfcraft, wordcraft, soundcraft, lightcraft, figcraft, cadcraft, texturecraft, effectcraft, filmcraft, vectorcraft, deckcraft, materialcraft; all = every adapter)"
         required: true
         type: choice
         default: anicraft
@@ -27,6 +27,10 @@ on:
           - cadcraft
           - texturecraft
           - effectcraft
+          - materialcraft
+          - deckcraft
+          - vectorcraft
+          - filmcraft
           - all
       publish:
         description: Also publish APKs to the zh50-latest Release

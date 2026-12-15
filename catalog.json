@@ -18,7 +18,7 @@
       "upstream_repo": "storytold/vectorcraft",
       "upstream_version": "0.25.3",
       "package": "com.xiaojie.artcraft.vectorcraft",
-      "status": "pending_adapter",
+      "status": "adapter_pilot_unverified",
       "asset": "VectorCraft-0.25.3-zh50-arm64.apk",
       "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/VectorCraft-0.25.3-zh50-arm64.apk"
     },
@@ -28,7 +28,7 @@
       "upstream_repo": "storytold/filmcraft",
       "upstream_version": "0.21.1",
       "package": "com.xiaojie.artcraft.filmcraft",
-      "status": "pending_adapter",
+      "status": "adapter_pilot_unverified",
       "asset": "FilmCraft-0.21.1-zh50-arm64.apk",
       "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/FilmCraft-0.21.1-zh50-arm64.apk"
     },
@@ -115,7 +115,7 @@
       "upstream_repo": "storytold/deckcraft",
       "upstream_version": "0.20.0",
       "package": "com.xiaojie.artcraft.deckcraft",
-      "status": "pending_adapter",
+      "status": "adapter_pilot_unverified",
       "asset": "DeckCraft-0.20.0-zh50-arm64.apk",
       "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/DeckCraft-0.20.0-zh50-arm64.apk"
     },
@@ -147,7 +147,7 @@
       "upstream_repo": "storytold/materialcraft",
       "upstream_version": "0.5.1",
       "package": "com.xiaojie.artcraft.materialcraft",
-      "status": "pending_adapter",
+      "status": "adapter_pilot_unverified",
       "asset": "MaterialCraft-0.5.1-zh50-arm64.apk",
       "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/MaterialCraft-0.5.1-zh50-arm64.apk"
     },
