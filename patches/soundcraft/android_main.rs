@@ -42,7 +42,7 @@ impl eframe::App for AndroidShell {
         self.app.guarded(|app| app.ui(ui));
     }
 
-    fn on_exit(&mut self) {
+    fn on_exit(&mut self, _gl: Option<&eframe::glow::Context>) {
         self.app.close_autosave();
         self.app.player = None;
         self.app.services.run_exit_hook();
