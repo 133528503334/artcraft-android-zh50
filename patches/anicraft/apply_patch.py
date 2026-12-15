@@ -55,6 +55,12 @@ edit("Cargo.toml", [
     # android_main needs env::set_var (unsafe in edition 2024); upstream
     # forbids unsafe workspace-wide, so relax to deny + a scoped allow.
     ('unsafe_code = "forbid"', 'unsafe_code = "deny"'),
+    # eframe's accesskit feature compile-errors on Android unless the
+    # GameActivity backend is used; we use NativeActivity (shell compat),
+    # so drop accesskit from the workspace feature set. The patched tree
+    # is only ever built for Android in CI; desktop keeps upstream as-is.
+    ('eframe = { version = "0.37", default-features = false, features = ["accesskit", "default_fonts", "wgpu", "glow", "wayland", "x11"] }',
+     'eframe = { version = "0.37", default-features = false, features = ["default_fonts", "wgpu", "glow", "wayland", "x11"] }'),
     # desktop-only deps must not be compiled for Android
     ("[target.'cfg(not(target_arch = \"wasm32\"))'.dependencies]",
      "[target.'cfg(not(any(target_arch = \"wasm32\", target_os = \"android\")))'.dependencies]"),
