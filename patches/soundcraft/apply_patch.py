@@ -61,7 +61,10 @@ def edit(rel, pairs):
 
 # --- 1. widen wasm cfgs in the UI crate ----------------------------------
 count = 0
+SKIP_WIDEN = {"crates/ui-egui/src/import.rs"}  # native decode thread on Android
 for rs in sorted((UP / "crates/ui-egui/src").rglob("*.rs")):
+    if str(rs.relative_to(UP)) in SKIP_WIDEN:
+        continue
     text = rs.read_text(encoding="utf-8")
     n = text.count(WASM)
     if n:

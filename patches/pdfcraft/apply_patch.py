@@ -67,6 +67,10 @@ SKIP_WIDEN = {
     "crates/ui-egui/src/workflows/ocr_ui.rs",
     # ocr_verify's model-download wait also calls ocr_web; native path.
     "crates/ui-egui/src/workflows/ocr_verify.rs",
+    # print_ui widened would call web_print browser fns; native spooler path.
+    "crates/ui-egui/src/workflows/print_ui.rs",
+    # fill_sign recover fn is native; settings.rs caller is native too.
+    "crates/ui-egui/src/tools/fill_sign.rs",
     "crates/ui-egui/src/workflows/web_print.rs",
 }
 
@@ -112,6 +116,8 @@ edit("crates/ui-egui/src/app.rs", [
      '#[cfg(target_arch = "wasm32")]\n            ocr_web_batch: None,'),
     (f'#[cfg({WIDENED})]\n            ocr_web_waiting: None,',
      '#[cfg(target_arch = "wasm32")]\n            ocr_web_waiting: None,'),
+    (f'#[cfg({WIDENED})]\n        craft::quit::web::hold_leave(self.work_at_risk());',
+     '#[cfg(target_arch = "wasm32")]\n        craft::quit::web::hold_leave(self.work_at_risk());'),
     (f'#[cfg({WIDENED})]\n        if self.ocr_verify.awaiting_models.is_some() {{',
      '#[cfg(target_arch = "wasm32")]\n        if self.ocr_verify.awaiting_models.is_some() {'),
 ])
