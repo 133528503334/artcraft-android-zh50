@@ -18,7 +18,10 @@
   - `apply_patch.py`：ui-egui 的 wasm cfg 扩到 android（约 500 处，即上游
     Web 版验证过的配置：无 dialogs/update/agents/trash、无 control、
     偏好走 load/save_prefs）、craft 桌面依赖 gate、eframe 去 accesskit
-    （保留 clipboard）、UiScale 新增 P50 档（上游下限 75%）+ 安卓默认
+    （保留 clipboard）、on_exit glow 签名（安卓 crate 开 eframe glow
+    做 GLES 回退，特性统一后 trait 多一个 glow context 参数，上游
+    wgpu-only 的两个 impl + 转发调用与入口一并改）、UiScale 新增 P50
+    档（上游下限 75%）+ 安卓默认
     中文/50%、unsafe forbid→deny、安装安卓 crate。引擎及以下不扩 cfg，
     走原生路径（文件系统、rayon、插件线程）。
   - `build.sh`：克隆钉版 → 打补丁 → 克隆 craft-i18n（上游
@@ -40,10 +43,9 @@
   导出只落应用私有 `files/`；无系统剪贴板图片、无数位板、无打印、
   无 agents/更新检查；glow 为我们加的 GLES 回退（上游只有 wgpu），
   回退时画布走 CPU 合成。
-- 状态：未编译、未真机验证（craft facade 特性在 Android 上的 gating、
-  engine-core 的 unix IPP 客户端、sysinfo/parley/craft-font-catalog
-  原生依赖、1.95 工具链覆盖、wgpu Vulkan、启动、50%、中文、
-  虚拟键盘、返回确认都待 CI + 真机）。本地静态核查时钉版克隆
-  checkout 不完整（ui-egui 文件为空），ui-egui 锚点按同版本 survey
-  克隆核对、其余锚点按钉版原文核对，apply_patch 的断言会在 CI
-  兜底。
+- 状态：首轮 CI（run 49675255422）补丁应用成功（扩 cfg 452 处）、
+  1.95 工具链与 zh-hans 目录断言通过，依赖与 engine/io/gpu 等
+  编到 ui-egui 时因 on_exit glow 签名失败（E0050×2 + E0061），
+  已在本地修复待重跑；安卓 crate 本身尚未编到。未真机验证
+  （wgpu Vulkan、启动、50%、中文、虚拟键盘、返回确认都待
+  CI + 真机）。

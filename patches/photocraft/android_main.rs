@@ -54,8 +54,8 @@ impl eframe::App for AndroidShell {
         self.app.save(storage);
     }
 
-    fn on_exit(&mut self) {
-        self.app.on_exit();
+    fn on_exit(&mut self, gl: Option<&eframe::glow::Context>) {
+        self.app.on_exit(gl);
     }
 }
 

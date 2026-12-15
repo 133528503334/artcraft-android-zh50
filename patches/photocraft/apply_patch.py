@@ -34,7 +34,13 @@ What the patch does:
      sys-locale) away from Android, matching the widened code, and
      drop eframe `accesskit` (NativeActivity-incompatible — AniCraft
      lesson). `clipboard` stays (PdfCraft precedent); no
-     wayland/x11/links features are enabled. craft-tablet is only a
+     wayland/x11/links features are enabled. The Android crate's
+     eframe `glow` feature (our GLES fallback; upstream is wgpu-only)
+     unifies onto ui-egui's eframe and adds the glow context to
+     `eframe::App::on_exit`, so both upstream impls in app.rs and
+     their forwarding call gain that parameter (first CI run
+     49675255422 failed here: E0050 x2 + E0061); android_main.rs
+     carries the same signature. craft-tablet is only a
      desktop-app dependency upstream and never enters this build;
      HEIF stays off (opt-in upstream, as in the web default).
   3. House rules: `UiScale` gains a `P50 = "50"` choice below
@@ -132,6 +138,40 @@ if n == 0:
 else:
     ui_cargo_path.write_text(new_ui_cargo, encoding="utf-8")
     print("patched crates/ui-egui/Cargo.toml: eframe accesskit removed")
+
+# --- 2b. on_exit glow signature -------------------------------------------
+# Upstream shells are wgpu-only, so upstream's eframe::App::on_exit
+# takes no glow context. Our Android crate enables eframe `glow`
+# (GLES fallback) and feature unification turns it on for ui-egui's
+# eframe too, adding `Option<&glow::Context>` to the trait method.
+# Patch both impls in app.rs (PhotocraftApp, Box<PhotocraftApp>) and
+# the Box forwarding call; android_main.rs matches. The patched
+# tree is only built for Android, where our crate always enables
+# glow, so the signature is changed unconditionally (EffectCraft
+# precedent) rather than cfg-duplicating the bodies.
+app_rs_path = UP / "crates/ui-egui/src/app.rs"
+app_rs = app_rs_path.read_text(encoding="utf-8")
+ON_EXIT_OLD = "    fn on_exit(&mut self) {"
+ON_EXIT_NEW = "    fn on_exit(&mut self, _gl: Option<&eframe::glow::Context>) {"
+FORWARD_OLD = "        (**self).on_exit();"
+FORWARD_NEW = "        (**self).on_exit(_gl);"
+if app_rs.count(ON_EXIT_OLD) == 2 and app_rs.count(FORWARD_OLD) == 1:
+    app_rs = app_rs.replace(ON_EXIT_OLD, ON_EXIT_NEW)
+    app_rs = app_rs.replace(FORWARD_OLD, FORWARD_NEW)
+    app_rs_path.write_text(app_rs, encoding="utf-8")
+    print("patched crates/ui-egui/src/app.rs: on_exit glow signature (2 impls)")
+elif app_rs.count(ON_EXIT_NEW) == 2 and app_rs.count(FORWARD_NEW) == 1 \
+        and ON_EXIT_OLD not in app_rs and FORWARD_OLD not in app_rs:
+    print("already patched crates/ui-egui/src/app.rs: on_exit glow signature")
+else:
+    raise SystemExit(
+        "PATCH ANCHOR MISMATCH in crates/ui-egui/src/app.rs: on_exit "
+        f"old={app_rs.count(ON_EXIT_OLD)} new={app_rs.count(ON_EXIT_NEW)} "
+        f"forward_old={app_rs.count(FORWARD_OLD)} "
+        f"forward_new={app_rs.count(FORWARD_NEW)} (expected 2 impls + 1 forward)")
+for rs in sorted((UP / "crates/ui-egui/src").rglob("*.rs")):
+    if ON_EXIT_OLD in rs.read_text(encoding="utf-8"):
+        raise SystemExit(f"on_exit without glow context left in {rs.relative_to(UP)}")
 
 # --- 3. house-rule defaults + 50% scale choice ----------------------------
 edit("crates/engine-core/src/prefs.rs", [
