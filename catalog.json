@@ -1,0 +1,166 @@
+{
+  "suite": "ArtCraft official 16",
+  "build": "GitHub Actions matrix, upstream source + own Android shell",
+  "apps": [
+    {
+      "id": "photocraft",
+      "name": "PhotoCraft",
+      "upstream_repo": "storytold/photocraft",
+      "upstream_version": "0.24.6",
+      "package": "com.xiaojie.artcraft.photocraft",
+      "status": "pending_adapter",
+      "asset": "PhotoCraft-0.24.6-zh50-arm64.apk",
+      "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/PhotoCraft-0.24.6-zh50-arm64.apk"
+    },
+    {
+      "id": "vectorcraft",
+      "name": "VectorCraft",
+      "upstream_repo": "storytold/vectorcraft",
+      "upstream_version": "0.25.3",
+      "package": "com.xiaojie.artcraft.vectorcraft",
+      "status": "pending_adapter",
+      "asset": "VectorCraft-0.25.3-zh50-arm64.apk",
+      "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/VectorCraft-0.25.3-zh50-arm64.apk"
+    },
+    {
+      "id": "filmcraft",
+      "name": "FilmCraft",
+      "upstream_repo": "storytold/filmcraft",
+      "upstream_version": "0.21.1",
+      "package": "com.xiaojie.artcraft.filmcraft",
+      "status": "pending_adapter",
+      "asset": "FilmCraft-0.21.1-zh50-arm64.apk",
+      "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/FilmCraft-0.21.1-zh50-arm64.apk"
+    },
+    {
+      "id": "lightcraft",
+      "name": "LightCraft",
+      "upstream_repo": "storytold/lightcraft",
+      "upstream_version": "0.23.0",
+      "package": "com.xiaojie.artcraft.lightcraft",
+      "status": "pending_adapter",
+      "asset": "LightCraft-0.23.0-zh50-arm64.apk",
+      "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/LightCraft-0.23.0-zh50-arm64.apk"
+    },
+    {
+      "id": "pdfcraft",
+      "name": "PdfCraft",
+      "upstream_repo": "storytold/pdfcraft",
+      "upstream_version": "0.23.1",
+      "package": "com.xiaojie.artcraft.pdfcraft",
+      "status": "pending_adapter",
+      "asset": "PdfCraft-0.23.1-zh50-arm64.apk",
+      "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/PdfCraft-0.23.1-zh50-arm64.apk"
+    },
+    {
+      "id": "effectcraft",
+      "name": "EffectCraft",
+      "upstream_repo": "storytold/effectcraft",
+      "upstream_version": "0.26.0",
+      "package": "com.xiaojie.artcraft.effectcraft",
+      "status": "pending_adapter",
+      "asset": "EffectCraft-0.26.0-zh50-arm64.apk",
+      "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/EffectCraft-0.26.0-zh50-arm64.apk"
+    },
+    {
+      "id": "designcraft",
+      "name": "DesignCraft",
+      "upstream_repo": "storytold/designcraft",
+      "upstream_version": "0.22.0",
+      "package": "com.xiaojie.artcraft.designcraft",
+      "status": "pending_adapter",
+      "asset": "DesignCraft-0.22.0-zh50-arm64.apk",
+      "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/DesignCraft-0.22.0-zh50-arm64.apk"
+    },
+    {
+      "id": "figcraft",
+      "name": "FigCraft",
+      "upstream_repo": "storytold/figcraft",
+      "upstream_version": "0.20.0",
+      "package": "com.xiaojie.artcraft.figcraft",
+      "status": "pending_adapter",
+      "asset": "FigCraft-0.20.0-zh50-arm64.apk",
+      "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/FigCraft-0.20.0-zh50-arm64.apk"
+    },
+    {
+      "id": "wordcraft",
+      "name": "WordCraft",
+      "upstream_repo": "storytold/wordcraft",
+      "upstream_version": "0.21.0",
+      "package": "com.xiaojie.artcraft.wordcraft",
+      "status": "pending_adapter",
+      "asset": "WordCraft-0.21.0-zh50-arm64.apk",
+      "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/WordCraft-0.21.0-zh50-arm64.apk"
+    },
+    {
+      "id": "soundcraft",
+      "name": "SoundCraft",
+      "upstream_repo": "storytold/soundcraft",
+      "upstream_version": "0.21.0",
+      "package": "com.xiaojie.artcraft.soundcraft",
+      "status": "pending_adapter",
+      "asset": "SoundCraft-0.21.0-zh50-arm64.apk",
+      "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/SoundCraft-0.21.0-zh50-arm64.apk"
+    },
+    {
+      "id": "deckcraft",
+      "name": "DeckCraft",
+      "upstream_repo": "storytold/deckcraft",
+      "upstream_version": "0.20.0",
+      "package": "com.xiaojie.artcraft.deckcraft",
+      "status": "pending_adapter",
+      "asset": "DeckCraft-0.20.0-zh50-arm64.apk",
+      "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/DeckCraft-0.20.0-zh50-arm64.apk"
+    },
+    {
+      "id": "cadcraft",
+      "name": "CADCraft",
+      "upstream_repo": "storytold/cadcraft",
+      "upstream_version": "0.22.1",
+      "package": "com.xiaojie.artcraft.cadcraft",
+      "status": "pending_adapter",
+      "asset": "CADCraft-0.22.1-zh50-arm64.apk",
+      "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/CADCraft-0.22.1-zh50-arm64.apk"
+    },
+    {
+      "id": "gridcraft",
+      "name": "GridCraft",
+      "upstream_repo": "storytold/gridcraft",
+      "upstream_version": "0.20.0",
+      "package": "com.xiaojie.artcraft.gridcraft",
+      "status": "pending_adapter",
+      "asset": "GridCraft-0.20.0-zh50-arm64.apk",
+      "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/GridCraft-0.20.0-zh50-arm64.apk"
+    },
+    {
+      "id": "materialcraft",
+      "name": "MaterialCraft",
+      "upstream_repo": "storytold/materialcraft",
+      "upstream_version": "0.5.1",
+      "package": "com.xiaojie.artcraft.materialcraft",
+      "status": "pending_adapter",
+      "asset": "MaterialCraft-0.5.1-zh50-arm64.apk",
+      "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/MaterialCraft-0.5.1-zh50-arm64.apk"
+    },
+    {
+      "id": "texturecraft",
+      "name": "TextureCraft",
+      "upstream_repo": "storytold/texturecraft",
+      "upstream_version": "0.7.4",
+      "package": "com.xiaojie.artcraft.texturecraft",
+      "status": "pending_adapter",
+      "asset": "TextureCraft-0.7.4-zh50-arm64.apk",
+      "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/TextureCraft-0.7.4-zh50-arm64.apk"
+    },
+    {
+      "id": "anicraft",
+      "name": "AniCraft",
+      "upstream_repo": "storytold/AniCraft",
+      "upstream_version": "0.3.0",
+      "package": "com.xiaojie.artcraft.anicraft",
+      "status": "pending_adapter",
+      "asset": "AniCraft-0.3.0-zh50-arm64.apk",
+      "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/AniCraft-0.3.0-zh50-arm64.apk"
+    }
+  ]
+}

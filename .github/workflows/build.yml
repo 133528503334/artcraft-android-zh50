@@ -1,0 +1,41 @@
+name: Build ArtCraft Android (zh50)
+
+# Builds each app from the original author's open source (github.com/storytold)
+# with this repo's own Android shell. No third-party port code or APKs.
+# Manual dispatch first: one app at a time until its adapter is verified,
+# then the full 16-app matrix.
+
+on:
+  workflow_dispatch:
+    inputs:
+      app:
+        description: App id from catalog.json (or "all")
+        required: true
+        default: anicraft
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Set up Rust (aarch64-linux-android)
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android
+      - name: Set up Android SDK/NDK
+        uses: android-actions/setup-android@v3
+      - name: Build selected app(s)
+        run: bash scripts/build-app.sh "${{ inputs.app }}"
+      - name: Publish APKs to Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: zh50-latest
+          files: output/*.apk

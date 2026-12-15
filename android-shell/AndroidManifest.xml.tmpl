@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="__PACKAGE__">
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <application android:label="__TITLE__"
+        android:icon="@android:drawable/ic_menu_gallery"
+        android:theme="@android:style/Theme.Material.NoActionBar.Fullscreen"
+        android:enableOnBackInvokedCallback="false"
+        android:extractNativeLibs="true">
+        <activity android:name=".__CLASS__"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:screenOrientation="sensorLandscape"
+            android:windowSoftInputMode="stateAlwaysHidden|adjustNothing"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|density|locale|fontScale|uiMode">
+            <meta-data android:name="android.app.lib_name" android:value="__LIB__"/>
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>
