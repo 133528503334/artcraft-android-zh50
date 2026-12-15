@@ -8,8 +8,8 @@ ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 UPSTREAM_REPO="https://github.com/storytold/AniCraft"
 UPSTREAM_REV="3466648aa8061c1be02d08f400b600b4163254fd"  # v0.3.0
 PACKAGE="com.xiaojie.artcraft.anicraft"
-VERSION_NAME="0.3.0-zh50.1"
-VERSION_CODE="30001"
+VERSION_NAME="0.3.0-zh50.2"
+VERSION_CODE="30002"
 ASSET="AniCraft-0.3.0-zh50-arm64.apk"
 WORK="$ROOT/upstream/anicraft"
 OUT="$ROOT/output"
@@ -23,6 +23,37 @@ git -C "$WORK" fetch --depth 1 origin "$UPSTREAM_REV" 2>/dev/null || git -C "$WO
 git -C "$WORK" checkout -f "$UPSTREAM_REV"
 git -C "$WORK" clean -fd src Cargo.toml
 python3 "$ROOT/patches/anicraft/apply_patch.py" "$WORK"
+
+# --- 1b. zh catalog + CJK font build inputs (storytold, pinned) ----------
+# Upstream build.rs embeds craft-i18n catalogs from CRAFT_I18N_DIR and
+# craft-fonts faces from CRAFT_FONTS_DIR, but craft-i18n has NO AniCraft
+# catalog in any language: ours (patches/anicraft/i18n/zh-hans/anicraft.tsv,
+# translated by us) is overlaid onto the pinned checkout, next to upstream's
+# zh-hans/common.tsv which it complements. AniCraft pins no craft-i18n rev
+# (no craft-i18n.rev), so we pin one here; craft-fonts rev matches the
+# sibling zh50 builds. REQUIRED=1 + explicit file asserts make a missing
+# catalog/Hans face a build error instead of silently shipping English/tofu
+# (build.rs only warns on a missing font).
+CRAFT_FONTS_REV="b076417b5880bd4154bd22f00695b1d28c6bea83"
+CRAFT_I18N_REV="4a57ceb456943c399609afad91dc8673f3afc30e"
+for spec in "craft-i18n $CRAFT_I18N_REV" "craft-fonts $CRAFT_FONTS_REV"; do
+  set -- $spec
+  dest="$ROOT/upstream/$1-anicraft"
+  if [ ! -d "$dest/.git" ]; then
+    git clone --filter=blob:none "https://github.com/storytold/$1" "$dest"
+  fi
+  git -C "$dest" fetch --depth 1 origin "$2" 2>/dev/null || git -C "$dest" fetch origin
+  git -C "$dest" checkout -f "$2"
+done
+cp "$ROOT/patches/anicraft/i18n/zh-hans/anicraft.tsv" \
+   "$ROOT/upstream/craft-i18n-anicraft/locales/zh-hans/anicraft.tsv"
+test -s "$ROOT/upstream/craft-i18n-anicraft/locales/zh-hans/anicraft.tsv"
+test -s "$ROOT/upstream/craft-i18n-anicraft/locales/zh-hans/common.tsv"
+test -s "$ROOT/upstream/craft-fonts-anicraft/fonts/lxgw-wenkai-lite/LXGWWenKaiLite-Regular.ttf"
+export CRAFT_I18N_DIR="$ROOT/upstream/craft-i18n-anicraft"
+export CRAFT_I18N_REQUIRED=1
+export CRAFT_FONTS_DIR="$ROOT/upstream/craft-fonts-anicraft"
+export CRAFT_FONTS_REQUIRED=1
 
 # --- 2. cross-compile the cdylib -----------------------------------------
 # sound-output (cpal) is on by default; if it ever blocks Android, build
@@ -55,12 +86,19 @@ sed -e "s/__PACKAGE__/$PACKAGE/g" -e "s/__CLASS__/ShellActivity/g" \
     -e "s/__TITLE__/AniCraft/g" -e "s/__LIB__/anicraft/g" \
     "$ROOT/android-shell/AndroidManifest.xml.tmpl" > "$PKG_DIR/AndroidManifest.xml"
 
+# Original upstream icon, unchanged (user rule 2026-12-16; only the
+# launcher gets a new icon). Fails loudly if upstream icon is missing.
+python3 "$ROOT/scripts/prepare-icon.py" anicraft "$WORK" \
+  "$PKG_DIR/res/drawable-nodpi/ic_launcher.png"
+"${BT}aapt2" compile --dir "$PKG_DIR/res" -o "$PKG_DIR/res.zip"
+
 javac -source 8 -target 8 -Xlint:-options -encoding UTF-8 \
   -bootclasspath "$ANDROID_JAR" -d "$PKG_DIR/classes" \
   "$PKG_DIR/src/$(echo "$PACKAGE" | tr . /)/ShellActivity.java"
 "${BT}d8" --release --min-api 26 --lib "$ANDROID_JAR" --output "$PKG_DIR" \
   $(find "$PKG_DIR/classes" -name '*.class')
 "${BT}aapt2" link -o "$PKG_DIR/resources.apk" -I "$ANDROID_JAR" \
+  "$PKG_DIR/res.zip" \
   --manifest "$PKG_DIR/AndroidManifest.xml" \
   --min-sdk-version 26 --target-sdk-version 35 \
   --version-code "$VERSION_CODE" --version-name "$VERSION_NAME"

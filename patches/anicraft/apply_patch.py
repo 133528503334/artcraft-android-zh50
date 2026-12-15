@@ -18,8 +18,14 @@ What the patch does:
      same API. A handful of browser-only expressions are neutralised.
   3. src/main.rs: desktop main()/run() stay desktop-only via (2); add
      `android_main` (NativeActivity) that sets HOME/XDG_CONFIG_HOME/TMPDIR
-     from internal_data_path, forces zh-hans (no catalog yet — falls back to
-     English until translation lands; not faked), and runs the sample doc.
+     from internal_data_path, forces zh-hans, and runs the sample doc.
+  5. Simplified Chinese (ours): build.rs embeds the LXGW WenKai Lite Hans
+     face from CRAFT_FONTS_DIR, theme::install_fonts loads it as a fallback
+     in both families, and i18n offers zh-hans only when that face is
+     embedded (mirroring upstream's Georgian gate). The catalog itself is
+     patches/anicraft/i18n/zh-hans/anicraft.tsv, overlaid onto the pinned
+     craft-i18n checkout by build.sh (CRAFT_I18N_DIR); upstream has no
+     AniCraft catalog in any language.
   4. House rule 50%: prefs default ui_scale = 0.5 on Android and
      SCALE_RANGE widened to 0.5..=2.0 (upstream floor is 0.75). Java-side
      density halving does not reach winit, so it lives here.
@@ -149,8 +155,9 @@ fn main() {
 /// Android entry (zh50 patch): NativeActivity loads this cdylib and
 /// android-activity calls `android_main`. Sets up the app-private folders
 /// upstream expects (HOME/XDG), then runs the sample document. Simplified
-/// Chinese is forced here, but AniCraft has no upstream zh catalog yet, so
-/// the UI falls back to English until translation + CJK font land.
+/// Simplified Chinese is forced here; the zh50 build embeds our own
+/// zh-hans catalog (patches/anicraft/i18n/) and the Hans face, without
+/// which this falls back to English.
 #[cfg(target_os = "android")]
 #[allow(unsafe_code)]
 #[unsafe(no_mangle)]
@@ -199,6 +206,90 @@ edit("src/prefs.rs", [
     ("            ui_scale: 1.0,\n            render_mode:",
      "            ui_scale: if cfg!(target_os = \"android\") { 0.5 } else { 1.0 },\n"
      "            render_mode:"),
+])
+
+# --- 7. Simplified Chinese: Hans face + zh-hans offered -------------------
+# Upstream has the full craft-i18n machinery but no AniCraft catalog and no
+# CJK face; docs/localisation.md says Chinese needs "a font the app doesn't
+# bundle, then a READY entry". This is that, mirroring the Georgian gate:
+# build.rs embeds LXGWWenKaiLite-Regular.ttf from CRAFT_FONTS_DIR (pinned
+# craft-fonts, same face the sibling zh50 builds use), theme loads it, and
+# i18n::ready_codes adds "zh-hans" only when the face is present and valid.
+edit("build.rs", [
+    ("""const FONTS: [(&str, &str); 4] = [
+    ("Inter-Regular.ttf", "UI_FONT"),
+    ("JetBrainsMono-Regular.ttf", "MONO_FONT"),
+    ("NotoSansGeorgian.ttf", "GEORGIAN_FONT"),
+    ("NotoSansHebrew-Regular.ttf", "HEBREW_FONT"),
+];""",
+     """const FONTS: [(&str, &str); 5] = [
+    ("Inter-Regular.ttf", "UI_FONT"),
+    ("JetBrainsMono-Regular.ttf", "MONO_FONT"),
+    ("NotoSansGeorgian.ttf", "GEORGIAN_FONT"),
+    ("NotoSansHebrew-Regular.ttf", "HEBREW_FONT"),
+    // zh50: Simplified Chinese (LXGW WenKai Lite, OFL-1.1, craft-fonts).
+    ("LXGWWenKaiLite-Regular.ttf", "HANS_FONT"),
+];"""),
+])
+edit("src/theme.rs", [
+    ("""pub fn embedded_fonts() -> Vec<std::sync::Arc<[u8]>> {
+    [craft_fonts::UI_FONT, craft_fonts::MONO_FONT].into_iter().flatten().map(std::sync::Arc::from).collect()
+}""",
+     """pub fn embedded_fonts() -> Vec<std::sync::Arc<[u8]>> {
+    [craft_fonts::UI_FONT, craft_fonts::MONO_FONT, hans_font()].into_iter().flatten().map(std::sync::Arc::from).collect()
+}
+
+/// LXGW WenKai Lite (craft-fonts, OFL-1.1) when this build embedded a face
+/// that parses and covers common Simplified Chinese characters. The
+/// interface offers zh-hans only then (`i18n::ready_codes`), and
+/// `install_fonts` loads the same face under the Georgian/Hebrew guard.
+pub fn hans_font() -> Option<&'static [u8]> {
+    static FACE: std::sync::OnceLock<Option<&'static [u8]>> = std::sync::OnceLock::new();
+    *FACE.get_or_init(|| craft_fonts::HANS_FONT.filter(|b| covers_text(b, "简体中文动画图层帧时间线元件")))
+}
+
+/// Whether `bytes` is a valid font file covering every character of `text`.
+fn covers_text(bytes: &[u8], text: &str) -> bool {
+    let fonts = anicraft_engine::text::Fonts::from_faces([bytes.to_vec()]);
+    fonts.layout(text, &anicraft_engine::text::Style::default()).is_ok_and(|laid| laid.missing == 0)
+}"""),
+    ("""    for (bytes, name) in [(georgian_font(), "craft-noto-sans-georgian"), (hebrew_font(), "craft-noto-sans-hebrew")] {""",
+     """    for (bytes, name) in [(georgian_font(), "craft-noto-sans-georgian"), (hebrew_font(), "craft-noto-sans-hebrew"), (hans_font(), "craft-lxgw-wenkai-lite")] {"""),
+])
+edit("src/i18n/mod.rs", [
+    ("""pub fn ready_codes() -> Vec<&'static str> {
+    ready_with(crate::theme::georgian_font().is_some())
+}
+
+fn ready_with(georgian_face: bool) -> Vec<&'static str> {
+    let mut codes = READY.to_vec();
+    if georgian_face {
+        codes.push("ka");
+    }
+    codes
+}""",
+     """pub fn ready_codes() -> Vec<&'static str> {
+    ready_with(crate::theme::georgian_font().is_some(), crate::theme::hans_font().is_some())
+}
+
+fn ready_with(georgian_face: bool, hans_face: bool) -> Vec<&'static str> {
+    let mut codes = READY.to_vec();
+    if georgian_face {
+        codes.push("ka");
+    }
+    // zh50: Simplified Chinese, offered when the Hans face is embedded
+    // (the catalog is ours; upstream craft-i18n has no AniCraft catalog).
+    if hans_face {
+        codes.push("zh-hans");
+    }
+    codes
+}"""),
+])
+edit("src/i18n/tests.rs", [
+    ("let offered = |face: bool| Languages::new(&ka, &ready_with(face)).0.list.iter().any(|l| l.code == \"ka\");",
+     "let offered = |face: bool| Languages::new(&ka, &ready_with(face, false)).0.list.iter().any(|l| l.code == \"ka\");"),
+    ("assert!(!Languages::new(&he, &ready_with(georgian_face)).0.list.iter().any(|l| l.code == \"he\"));",
+     "assert!(!Languages::new(&he, &ready_with(georgian_face, false)).0.list.iter().any(|l| l.code == \"he\"));"),
 ])
 
 print("zh50 AniCraft patch applied OK")

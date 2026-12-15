@@ -23,7 +23,7 @@ What the patch does:
      ocr_web re-exports in lib.rs and the page-title web_sys block in
      app.rs. After that no browser API may remain outside the skipped
      files (asserted).
-  2. crates/{sign,ocr,optimize}/src/**: same widening, so their
+  2. crates/{sign,optimize}/src/**: same widening, so their
      desktop-only native code (aws-lc-rs RSA, external tesseract
      process, thread-priority) stays off Android and the portable
      paths upstream maintains for wasm are used instead.
@@ -83,9 +83,10 @@ def edit(rel, pairs):
 
 
 # --- 1+2. widen wasm cfgs (UI crate minus browser/native-path files,
-#          plus the sign/ocr/optimize portable-path crates) -------------
+#          plus the sign/optimize portable-path crates; ocr stays native
+#          because crates/engine references it unconditionally) --------
 count = 0
-for crate in ("ui-egui", "sign", "ocr", "optimize"):
+for crate in ("ui-egui", "sign", "optimize"):
     for rs in sorted((UP / f"crates/{crate}/src").rglob("*.rs")):
         if str(rs.relative_to(UP)) in SKIP_WIDEN:
             continue
@@ -122,7 +123,7 @@ edit("crates/ui-egui/src/lib.rs", [
 ])
 
 # Browser-only APIs must not survive outside the skipped files.
-for crate in ("ui-egui", "sign", "ocr", "optimize"):
+for crate in ("ui-egui", "sign", "optimize"):
     for rs in sorted((UP / f"crates/{crate}/src").rglob("*.rs")):
         if str(rs.relative_to(UP)) in SKIP_WIDEN:
             continue
@@ -144,7 +145,7 @@ edit("crates/ui-egui/Cargo.toml", [
      "[target.'cfg(not(any(target_arch = \"wasm32\", target_os = \"android\")))'.dependencies]\n"
      "rfd = { workspace = true }"),
 ])
-for crate in ("ocr", "optimize"):
+for crate in ("optimize",):
     edit(f"crates/{crate}/Cargo.toml", [
         ("[target.'cfg(not(target_arch = \"wasm32\"))'.dependencies]",
          "[target.'cfg(not(any(target_arch = \"wasm32\", target_os = \"android\")))'.dependencies]"),

@@ -54,12 +54,19 @@ sed -e "s/__PACKAGE__/$PACKAGE/g" -e "s/__CLASS__/ShellActivity/g" \
     -e "s/__TITLE__/SoundCraft/g" -e "s/__LIB__/soundcraft/g" \
     "$ROOT/android-shell/AndroidManifest.xml.tmpl" > "$PKG_DIR/AndroidManifest.xml"
 
+# Original upstream icon, unchanged (user rule 2026-12-16; only the
+# launcher gets a new icon). Fails loudly if upstream icon is missing.
+python3 "$ROOT/scripts/prepare-icon.py" soundcraft "$WORK" \
+  "$PKG_DIR/res/drawable-nodpi/ic_launcher.png"
+"${BT}aapt2" compile --dir "$PKG_DIR/res" -o "$PKG_DIR/res.zip"
+
 javac -source 8 -target 8 -Xlint:-options -encoding UTF-8 \
   -bootclasspath "$ANDROID_JAR" -d "$PKG_DIR/classes" \
   "$PKG_DIR/src/$(echo "$PACKAGE" | tr . /)/ShellActivity.java"
 "${BT}d8" --release --min-api 26 --lib "$ANDROID_JAR" --output "$PKG_DIR" \
   $(find "$PKG_DIR/classes" -name '*.class')
 "${BT}aapt2" link -o "$PKG_DIR/resources.apk" -I "$ANDROID_JAR" \
+  "$PKG_DIR/res.zip" \
   --manifest "$PKG_DIR/AndroidManifest.xml" \
   --min-sdk-version 26 --target-sdk-version 35 \
   --version-code "$VERSION_CODE" --version-name "$VERSION_NAME"

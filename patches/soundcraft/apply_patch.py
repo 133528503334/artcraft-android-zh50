@@ -98,6 +98,21 @@ for crate in ("clap-host", "vst3-host", "au-host"):
     else:
         print(f"WARNING: no unix-not-macos table in crates/{crate}/Cargo.toml; check x11rb on Android")
 
+# x11rb dep gated above, so the X11 host-window modules must not compile
+# on Android either; the upstream other.rs stubs take over.
+edit("crates/clap-host/src/ffi.rs", [
+    ('#[cfg(all(unix, not(target_os = "macos")))]\n#[path = "ffi/hostwin/x11.rs"]',
+     '#[cfg(all(unix, not(target_os = "macos"), not(target_os = "android")))]\n#[path = "ffi/hostwin/x11.rs"]'),
+    ('#[cfg(not(any(windows, all(unix, not(target_os = "macos")))))]\n#[path = "ffi/hostwin/other.rs"]',
+     '#[cfg(not(any(windows, all(unix, not(target_os = "macos"), not(target_os = "android")))))]\n#[path = "ffi/hostwin/other.rs"]'),
+])
+edit("crates/vst3-host/src/ffi.rs", [
+    ('#[cfg(all(unix, not(target_os = "macos")))]\n#[path = "ffi/window/x11.rs"]',
+     '#[cfg(all(unix, not(target_os = "macos"), not(target_os = "android")))]\n#[path = "ffi/window/x11.rs"]'),
+    ('#[cfg(not(any(target_os = "macos", windows, unix)))]\n#[path = "ffi/window/other.rs"]',
+     '#[cfg(not(any(target_os = "macos", windows, all(unix, not(target_os = "android")))))]\n#[path = "ffi/window/other.rs"]'),
+])
+
 # --- 3. house-rule defaults + scale floor --------------------------------
 edit("crates/ui-egui/src/lib.rs", [
     ("            language: localization::Language::default(),",
