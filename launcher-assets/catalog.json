@@ -16,9 +16,9 @@
       "id": "vectorcraft",
       "name": "VectorCraft",
       "version": "0.25.3",
-      "size_mb": 366.2,
+      "size_mb": 145.1,
       "package": "com.xiaojie.artcraft.vectorcraft",
-      "status": "待发布",
+      "status": "已发布",
       "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/VectorCraft-0.25.3-zh50-arm64.apk",
       "desc": "矢量绘图"
     },
@@ -26,9 +26,9 @@
       "id": "filmcraft",
       "name": "FilmCraft",
       "version": "0.21.1",
-      "size_mb": 227.0,
+      "size_mb": 59.6,
       "package": "com.xiaojie.artcraft.filmcraft",
-      "status": "待发布",
+      "status": "已发布",
       "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/FilmCraft-0.21.1-zh50-arm64.apk",
       "desc": "视频剪辑"
     },

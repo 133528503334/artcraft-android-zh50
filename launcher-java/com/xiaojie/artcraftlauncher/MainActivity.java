@@ -23,6 +23,10 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.ImageView;
+import android.widget.ProgressBar;
+import android.database.Cursor;
+import android.os.Handler;
+import android.os.Looper;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
@@ -52,27 +56,10 @@ public class MainActivity extends Activity {
     private static final int LINE = Color.rgb(225, 225, 225);
     private static final int BG = Color.rgb(250, 249, 246);
 
-    private static final Map<String, String> SYMBOL = new HashMap<>();
-    static {
-        SYMBOL.put("photocraft", "◉");
-        SYMBOL.put("vectorcraft", "✒");
-        SYMBOL.put("filmcraft", "▶");
-        SYMBOL.put("lightcraft", "☀");
-        SYMBOL.put("pdfcraft", "▤");
-        SYMBOL.put("effectcraft", "✦");
-        SYMBOL.put("designcraft", "▦");
-        SYMBOL.put("figcraft", "⌖");
-        SYMBOL.put("wordcraft", "☰");
-        SYMBOL.put("soundcraft", "∿");
-        SYMBOL.put("deckcraft", "▭");
-        SYMBOL.put("cadcraft", "⬡");
-        SYMBOL.put("gridcraft", "⊞");
-        SYMBOL.put("materialcraft", "●");
-        SYMBOL.put("texturecraft", "≋");
-        SYMBOL.put("anicraft", "✈");
-    }
-
     private final Map<Long, String> pendingDownloads = new HashMap<>();
+    private final Map<Long, Button> downloadButtons = new HashMap<>();
+    private final Map<Long, ProgressBar> downloadBars = new HashMap<>();
+    private final Handler handler = new Handler(Looper.getMainLooper());
     private BroadcastReceiver downloadReceiver;
 
     @Override
@@ -139,6 +126,10 @@ public class MainActivity extends Activity {
             @Override public void onReceive(Context ctx, Intent intent) {
                 long id = intent.getLongExtra(DownloadManager.EXTRA_DOWNLOAD_ID, -1);
                 String file = pendingDownloads.remove(id);
+                Button b = downloadButtons.remove(id);
+                ProgressBar pb = downloadBars.remove(id);
+                if (pb != null) { pb.setProgress(100); pb.setVisibility(View.GONE); }
+                if (b != null) { b.setEnabled(true); b.setText("安装"); }
                 if (file != null) installApk(new File(file));
             }
         };
@@ -173,18 +164,31 @@ public class MainActivity extends Activity {
         cp.setMargins(dp(4), dp(4), dp(4), dp(4));
         card.setLayoutParams(cp);
 
-        TextView icon = text(SYMBOL.containsKey(id) ? SYMBOL.get(id) : "✦", 20, WHITE, true);
-        icon.setGravity(Gravity.CENTER);
-        icon.setBackground(rounded(BLACK, BLACK, 12));
-        card.addView(icon, new LinearLayout.LayoutParams(dp(46), dp(46)));
+        ImageView icon = new ImageView(this);
+        try {
+            InputStream in = getAssets().open("icons/" + id + ".png");
+            icon.setImageBitmap(BitmapFactory.decodeStream(in));
+            in.close();
+        } catch (Exception ignored) { }
+        icon.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        card.addView(icon, new LinearLayout.LayoutParams(dp(48), dp(48)));
 
         LinearLayout info = new LinearLayout(this);
         info.setOrientation(LinearLayout.VERTICAL);
         info.setPadding(dp(9), 0, dp(4), 0);
-        info.addView(text(name, 14, BLACK, true));
-        info.addView(text(app.optString("desc", ""), 11, GREY, false));
-        info.addView(text("v" + app.getString("version") + " · "
+        info.addView(singleLine(name, 13, BLACK, true));
+        info.addView(singleLine(app.optString("desc", ""), 11, GREY, false));
+        info.addView(singleLine("v" + app.getString("version") + " · "
                 + app.getDouble("size_mb") + " MB", 10, GREY, false));
+        final ProgressBar bar = new ProgressBar(this, null,
+                android.R.attr.progressBarStyleHorizontal);
+        bar.setMax(100);
+        bar.setProgress(0);
+        bar.setVisibility(View.GONE);
+        LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, dp(4));
+        blp.setMargins(0, dp(5), dp(6), 0);
+        info.addView(bar, blp);
         card.addView(info, new LinearLayout.LayoutParams(0,
                 ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
 
@@ -193,6 +197,9 @@ public class MainActivity extends Activity {
         btn.setPadding(dp(12), dp(4), dp(12), dp(4));
         btn.setMinWidth(0);
         btn.setMinimumWidth(0);
+        btn.setMinHeight(0);
+        btn.setMinimumHeight(0);
+        btn.setSingleLine(true);
         if (isInstalled(pkg)) {
             btn.setText("打开");
             btn.setTextColor(WHITE);
@@ -210,7 +217,7 @@ public class MainActivity extends Activity {
             btn.setTextColor(WHITE);
             btn.setBackground(rounded(BLACK, BLACK, 999));
             btn.setOnClickListener(new View.OnClickListener() {
-                @Override public void onClick(View v) { download(name, url); }
+                @Override public void onClick(View v) { download(name, url, btn, bar); }
             });
         } else {
             btn.setText("待发布");
@@ -218,8 +225,16 @@ public class MainActivity extends Activity {
             btn.setBackground(rounded(Color.rgb(240, 240, 240), LINE, 999));
             btn.setEnabled(false);
         }
-        card.addView(btn);
+        card.addView(btn, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, dp(34)));
         return card;
+    }
+
+    private TextView singleLine(String s, int sp, int color, boolean bold) {
+        TextView t = text(s, sp, color, bold);
+        t.setSingleLine(true);
+        t.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        return t;
     }
 
     private TextView chip(String s) {
@@ -242,7 +257,7 @@ public class MainActivity extends Activity {
         return d;
     }
 
-    private void download(String name, String url) {
+    private void download(final String name, final String url, final Button btn, final ProgressBar bar) {
         try {
             File dir = new File(getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS), "ArtCraft");
             if (!dir.exists()) dir.mkdirs();
@@ -255,10 +270,68 @@ public class MainActivity extends Activity {
             req.setDestinationUri(Uri.fromFile(out));
             long id = dm.enqueue(req);
             pendingDownloads.put(id, out.getAbsolutePath());
+            downloadButtons.put(id, btn);
+            downloadBars.put(id, bar);
+            btn.setEnabled(false);
+            btn.setText("下载中 0%");
+            bar.setVisibility(View.VISIBLE);
+            bar.setProgress(0);
+            pollProgress(id, name, url);
             Toast.makeText(this, "开始下载 " + name, Toast.LENGTH_SHORT).show();
         } catch (Exception e) {
             Toast.makeText(this, "下载失败：" + e.getMessage(), Toast.LENGTH_LONG).show();
         }
+    }
+
+    private void pollProgress(final long id, final String name, final String url) {
+        handler.postDelayed(new Runnable() {
+            @Override public void run() {
+                if (!pendingDownloads.containsKey(id)) return;
+                DownloadManager dm = (DownloadManager) getSystemService(DOWNLOAD_SERVICE);
+                Cursor c = dm.query(new DownloadManager.Query().setFilterById(id));
+                boolean again = true;
+                if (c != null && c.moveToFirst()) {
+                    int status = c.getInt(c.getColumnIndexOrThrow(
+                            DownloadManager.COLUMN_STATUS));
+                    long done = c.getLong(c.getColumnIndexOrThrow(
+                            DownloadManager.COLUMN_BYTES_DOWNLOADED_SO_FAR));
+                    long total = c.getLong(c.getColumnIndexOrThrow(
+                            DownloadManager.COLUMN_TOTAL_SIZE_BYTES));
+                    Button b = downloadButtons.get(id);
+                    ProgressBar pb = downloadBars.get(id);
+                    if (status == DownloadManager.STATUS_FAILED) {
+                        again = false;
+                        pendingDownloads.remove(id);
+                        downloadButtons.remove(id);
+                        downloadBars.remove(id);
+                        if (pb != null) pb.setVisibility(View.GONE);
+                        if (b != null) {
+                            b.setEnabled(true);
+                            b.setText("失败重试");
+                            b.setOnClickListener(new View.OnClickListener() {
+                                @Override public void onClick(View v) {
+                                    download(name, url, b, pb);
+                                }
+                            });
+                        }
+                        Toast.makeText(MainActivity.this, name + " 下载失败",
+                                Toast.LENGTH_LONG).show();
+                    } else if (b != null) {
+                        if (status == DownloadManager.STATUS_PAUSED) {
+                            b.setText("已暂停");
+                        } else if (total > 0) {
+                            int pct = (int) (done * 100 / total);
+                            b.setText("下载中 " + pct + "%");
+                            if (pb != null) pb.setProgress(pct);
+                        } else {
+                            b.setText("下载中…");
+                        }
+                    }
+                }
+                if (c != null) c.close();
+                if (again) pollProgress(id, name, url);
+            }
+        }, 500);
     }
 
     private void installApk(File apk) {
