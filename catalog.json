@@ -48,9 +48,10 @@
       "upstream_repo": "storytold/pdfcraft",
       "upstream_version": "0.23.1",
       "package": "com.xiaojie.artcraft.pdfcraft",
-      "status": "pending_adapter",
+      "status": "adapter_pilot_unverified",
       "asset": "PdfCraft-0.23.1-zh50-arm64.apk",
-      "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/PdfCraft-0.23.1-zh50-arm64.apk"
+      "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/PdfCraft-0.23.1-zh50-arm64.apk",
+      "note": "Pinned upstream 793bab2 + patches/pdfcraft (new apps/pdfcraft-android crate over ui-egui, zh-hans forced, ui_scale 0.5). CI artifact first, not compiled/device-verified. zh catalog + LXGW WenKai Lite Hans face embedded from pinned craft-i18n/craft-fonts build inputs. No file dialogs in pilot."
     },
     {
       "id": "effectcraft",
@@ -68,10 +69,10 @@
       "upstream_repo": "storytold/designcraft",
       "upstream_version": "0.22.0",
       "package": "com.xiaojie.artcraft.designcraft",
-      "status": "adapter_pilot_unverified",
+      "status": "built_device_unverified",
       "asset": "DesignCraft-0.22.0-zh50-arm64.apk",
       "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/DesignCraft-0.22.0-zh50-arm64.apk",
-      "note": "Pinned upstream 5501b68 + patches/designcraft (new apps/designcraft-android crate over ui-egui). CI artifact first, not compiled/device-verified. Upstream built-in zh table; CJK font on device unverified. No file dialogs in pilot."
+      "note": "Pinned upstream 5501b68 + patches/designcraft (new apps/designcraft-android crate over ui-egui); CI run 49625665181 succeeded first try, artifact zh50-designcraft-apk (69.9 MB zip) awaiting device verification; not published to Release yet. Upstream built-in zh table; CJK font on device unverified. No file dialogs in pilot."
     },
     {
       "id": "figcraft",
@@ -89,9 +90,10 @@
       "upstream_repo": "storytold/wordcraft",
       "upstream_version": "0.21.0",
       "package": "com.xiaojie.artcraft.wordcraft",
-      "status": "pending_adapter",
+      "status": "adapter_pilot_unverified",
       "asset": "WordCraft-0.21.0-zh50-arm64.apk",
-      "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/WordCraft-0.21.0-zh50-arm64.apk"
+      "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/WordCraft-0.21.0-zh50-arm64.apk",
+      "note": "Pinned upstream 5c11a59 + patches/wordcraft (new apps/wordcraft-android crate over ui-egui, zh-hans forced, interface 50%). CI artifact first, not compiled/device-verified. zh catalog embedded from pinned craft-i18n; CJK face subset from pinned craft-fonts. No file dialogs in pilot."
     },
     {
       "id": "soundcraft",
@@ -99,9 +101,10 @@
       "upstream_repo": "storytold/soundcraft",
       "upstream_version": "0.21.0",
       "package": "com.xiaojie.artcraft.soundcraft",
-      "status": "pending_adapter",
+      "status": "adapter_pilot_unverified",
       "asset": "SoundCraft-0.21.0-zh50-arm64.apk",
-      "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/SoundCraft-0.21.0-zh50-arm64.apk"
+      "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/SoundCraft-0.21.0-zh50-arm64.apk",
+      "note": "Pinned upstream 3e19ffd + patches/soundcraft (new apps/soundcraft-android crate over ui-egui, zh-Hans forced, ui_scale 0.5, scale floor 75->50). CI artifact first, not compiled/device-verified. zh catalog compiled in upstream; bundled Noto Sans SC subset reused. No file dialogs, no audio player at startup in pilot."
     },
     {
       "id": "deckcraft",
@@ -129,10 +132,10 @@
       "upstream_repo": "storytold/gridcraft",
       "upstream_version": "0.20.0",
       "package": "com.xiaojie.artcraft.gridcraft",
-      "status": "adapter_pilot_unverified",
+      "status": "built_device_unverified",
       "asset": "GridCraft-0.20.0-zh50-arm64.apk",
       "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/GridCraft-0.20.0-zh50-arm64.apk",
-      "note": "Pinned upstream 9409474 + patches/gridcraft (new apps/gridcraft-android crate over ui-egui, INTERFACE_SCALE_MIN 75->50). CI artifact first, not compiled/device-verified. Upstream built-in zh table; CJK font on device unverified. No file dialogs in pilot."
+      "note": "Pinned upstream 9409474 + patches/gridcraft (new apps/gridcraft-android crate over ui-egui, INTERFACE_SCALE_MIN 75->50); CI run 49625682388 succeeded first try, artifact zh50-gridcraft-apk (24.5 MB zip) awaiting device verification; not published to Release yet. Upstream built-in zh table; CJK font on device unverified. No file dialogs in pilot."
     },
     {
       "id": "materialcraft",
