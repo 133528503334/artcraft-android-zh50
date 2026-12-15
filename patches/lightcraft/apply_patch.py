@@ -94,6 +94,14 @@ for rs in sorted((UP / "crates/ui-egui/src").rglob("*.rs")):
             raise SystemExit(f"DESKTOP/BROWSER API LEFT in {rs.relative_to(UP)}: {bad}")
 
 # --- 2. gate desktop deps -------------------------------------------------
+# DroppedFile trait shape differs wasm vs native; keep native impl.
+edit("crates/ui-egui/src/state.rs", [
+    (f'#[cfg(not({WIDENED}))]\n    fn bytes(&self)',
+     '#[cfg(not(target_arch = "wasm32"))]\n    fn bytes(&self)'),
+    (f'#[cfg({WIDENED})]\n    fn bytes_async(&self)',
+     '#[cfg(target_arch = "wasm32")]\n    fn bytes_async(&self)'),
+])
+
 edit("crates/ui-egui/Cargo.toml", [
     ("[target.'cfg(not(target_arch = \"wasm32\"))'.dependencies]",
      "[target.'cfg(not(any(target_arch = \"wasm32\", target_os = \"android\")))'.dependencies]"),
