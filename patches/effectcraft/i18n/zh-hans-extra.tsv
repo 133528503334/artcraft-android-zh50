@@ -1,0 +1,2660 @@
+# Simplified Chinese (zh-hans) completion for EffectCraft, translated by us
+# for the zh50 Android build. Columns: English source <TAB> translation.
+# Injected by apply_patch.py into the panel catalog (SIMPLIFIED_CHINESE in
+# crates/ui-egui/src/i18n/ui.rs). Covers what upstream zh-hans lacks:
+# panel strings, effect parameter names, parameter-group names and popup
+# option labels. {} placeholders must match the English source exactly.
+Active Camera ({})	活动摄像机 ({})
+Selector: Range	选择器: 范围
+Selector: Wiggly	选择器: 摆动
+Selector: Expression	选择器: 表达式
+Property: {}	属性: {}
+Variable Font Axes: {}	可变字体轴: {}
+Orbit Around Scene Tool	绕场景旋转工具
+Orbit Around Camera POI Tool	绕摄像机兴趣点旋转工具
+Pan Camera POI Tool	平移摄像机兴趣点工具
+Dolly to Cursor Tool	推拉至光标工具
+Dolly to Camera POI Tool	推拉至摄像机兴趣点工具
+Animate:	动画:
+Add property or selector	添加属性或选择器
+Animate text	为文本添加动画
+All	全部
+Available	可用
+Missing	缺失
+Filter by footage status	按素材状态筛选
+A built-in preset has this name	已有内置预设使用此名称
+Cannot import dropped files: {}	无法导入拖放的文件: {}
+Cannot open dropped project {}: {}	无法打开拖放的项目 {}: {}
+Imported footage has an unlabeled alpha channel: choose how to interpret it in File ▸ Interpret Footage ▸ Main…	导入的素材带有未标记的 Alpha 通道: 请在“文件 ▸ 解释素材 ▸ 主要…”中选择解释方式
+Skipped {} more file(s) while a dialog is open; import them again after it	对话框打开期间跳过了另外 {} 个文件; 请在关闭后重新导入
+Click in the Composition panel to sample text {}	在合成面板中单击以采样文本 {}
+Click to sample text {}	单击以采样文本 {}
+Comment of {}: {}	{} 的注释: {}
+Drop file to import	拖放文件以导入
+Drop {} files to import	拖放 {} 个文件以导入
+Label of {}: {}	{} 的标签: {}
+Only one project can be opened per drop; skipped {} more	每次拖放只能打开一个项目; 跳过了另外 {} 个
+Open in Essential Graphics	在动态图形中打开
+Original color: click to go back to it	原始颜色: 单击返回该颜色
+Project color depth: {}	项目颜色深度: {}
+Replaces your preset with this name	替换您使用此名称的预设
+Resize floating panel	调整浮动面板大小
+Skipped {} dropped file(s) without a local path. Use File ▸ Import ▸ File…	跳过了 {} 个没有本地路径的拖放文件。请使用“文件 ▸ 导入 ▸ 文件…”
+Sort by {}	按 {} 排序
+Sort by {}, {}	按 {}、{} 排序
+Video preview is off (Preview panel): audio only	视频预览已关闭 (预览面板): 仅音频
+Video preview off: audio only	视频预览关闭: 仅音频
+Check for Updates	检查更新
+Close font search	关闭字体搜索
+Update check is not supported in the web browser.	网页浏览器中不支持检查更新。
+Export Scene to Blender...	将场景导出到 Blender...
+Hands-on tutorials that run inside EffectCraft. Do each step yourself, or press Show me.	在 EffectCraft 内运行的实操教程。自己完成每一步，或按“演示给我看”。
+JavaScript with the After Effects scripting object model — try app.project.numItems	使用 After Effects 脚本对象模型的 JavaScript — 试试 app.project.numItems
+Label {} color	标签 {} 颜色
+Label {} name	标签 {} 名称
+Output file name template	输出文件名模板
+Output file: {}	输出文件: {}
+Preview	预览
+Stroke width presets	描边宽度预设
+Select an item to see its details	选择一个项目以查看其详细信息
+A/V Features	音视频功能
+Keys	关键帧
+Layer Name	图层名称
+Source Name	源名称
+Switches	开关
+Modes	模式
+Track Matte	轨道遮罩
+Parent & Link	父级和链接
+In	入点
+Out	出点
+Render every n-th pixel	每隔 n 个像素渲染
+Workspace	工作区
+Rename to	重命名为
+Open	打开
+Custom Resolution	自定义分辨率
+Panel Background Color	面板背景颜色
+New Workspace	新建工作区
+Edit Workspaces	编辑工作区
+A script wants to open a file	脚本想要打开一个文件
+Null Settings	空对象设置
+Change the frame rate, alpha and start frame later with File ▸ Interpret Footage.	稍后可通过“文件 ▸ 解释素材”更改帧速率、Alpha 和起始帧。
+Page	页面
+Smoothing	平滑
+Top	顶部
+Mode	模式
+Orientation	方向
+Create	创建
+Overlap	重叠
+Transition	过渡
+Depth	深度
+HDR on SDR displays and outputs	在 SDR 显示器和输出上显示 HDR
+Invert	反转
+Action	操作
+Data	数据
+Writes Final Cut Pro XML (.xml), which Premiere Pro opens with File ▸ Import. Native .prproj files are not written.	写入 Final Cut Pro XML (.xml)，Premiere Pro 可通过“文件 ▸ 导入”打开。不写入原生 .prproj 文件。
+File	文件
+Format	格式
+Pre-render (ProRes 4444)	预渲染 (ProRes 4444)
+Precomps	预合成
+Description	描述
+Category	类别
+Use the sRGB curve (ignore Gamma)	使用 sRGB 曲线 (忽略 Gamma)
+ICC profile (replaces the numbers)	ICC 配置文件 (替换数值)
+Rectangle	矩形
+Ellipse	椭圆
+Embedded / sRGB	嵌入 / sRGB
+Timecode	时间码
+Frames	帧
+Clip	剪辑
+Compand	压扩
+Luminance	明亮度
+CMX 3600 EDL (.edl, V1 only)	CMX 3600 EDL (.edl，仅 V1)
+OMF (.omf, audio)	OMF (.omf，音频)
+Layers Premiere can't show (text, shapes, effects…)	Premiere 无法显示的图层 (文本、形状、效果…)
+Pre-render	预渲染
+Puppet Follow-Through	木偶跟随
+Puppet Record Options	木偶录制选项
+Free Transform Points	自由变换点
+Mask Shape	蒙版形状
+Auto-Orientation	自动定向
+Go to Time	转到时间
+Add Guide	添加参考线
+Add Percentage Guide	添加百分比参考线
+New Composition from Selection	从所选内容新建合成
+Project Settings	项目设置
+Auto-trace	自动追踪
+Scene Edit Detection	场景编辑检测
+Align Video to Data	将视频与数据对齐
+Export Adobe Premiere Pro Project	导出 Adobe Premiere Pro 项目
+New Placeholder	新建占位符
+Solid Settings	纯色设置
+Save as Template	另存为模板
+My Custom RGB	我的自定义 RGB
+Start (s)	开始 (秒)
+Duration (s)	持续时间 (秒)
+Bottom	底部
+Bitrate (kbps)	比特率 (kbps)
+Frames between key frames (0 = every 2 s)	关键帧之间的帧数 (0 = 每 2 秒)
+Remove this object's strokes	移除此对象的描边
+Object {}	对象 {}
+Object {} ({})	对象 {} ({})
+Source	源
+Comment	注释
+Duration	持续时间
+Width	宽度
+Height	高度
+Shape	形状
+Frames per second	帧/秒
+Select a layer to lock Effect Controls	选择一个图层以锁定效果控件
+The community plug-in catalog is unavailable. To install a downloaded .wasm plug-in, choose {} ▸ {}	社区插件目录不可用。要安装已下载的 .wasm 插件，请选择 {} ▸ {}
+Some parts of this project cannot be exported exactly (left out or changed):	此项目的某些部分无法精确导出 (已省略或更改):
+Export Anyway	仍要导出
+Partial solve: {} of {} frames solved	部分解算: 已解算 {} / {} 帧
+Unpacking this pre-comp layer changes the picture or drops something:	解包此预合成图层会改变画面或丢失某些内容:
+What the pre-comp layer itself carries is dropped. You can undo this.	预合成图层本身携带的内容将被丢弃。您可以撤销此操作。
+Unpack Anyway	仍要解包
+Resize dialog	调整对话框大小
+Effect Controls is locked to {}	效果控件已锁定到 {}
+Use Full Layer Range	使用完整图层范围
+Set the segmentation span to the layer’s visible frames in this composition	将分割范围设置为此合成中图层的可见帧
+Restore the layer or composition timing, or clear the strokes outside the layer range	恢复图层或合成的时间，或清除图层范围外的描边
+Effect not installed	效果未安装
+Edit…	编辑…
+{} (effect not installed)	{} (效果未安装)
+Click IDs in the Composition panel: Shift adds, {} removes, Esc ends	在合成面板中单击 ID: Shift 添加，{} 移除，Esc 结束
+Solid	纯色
+Effect	效果
+{}, {}, uses {}	{}、{}，使用 {}
+{}, {}	{}、{}
+Item name	项目名称
+Add Item	添加项目
+Item {}	项目 {}
+{} {}, item {}	{} {}，项目 {}
+Red: {}	红: {}
+Green: {}	绿: {}
+Blue: {}	蓝: {}
+Alpha: {}	Alpha: {}
+X: {}	X: {}
+Y: {}	Y: {}
+Color under the pointer: {}	指针下的颜色: {}
+Selected layers: {}	所选图层: {}
+Collapse	折叠
+Expand	展开
+Composition: {}	合成: {}
+Resize the Name column	调整“名称”列大小
+Script Console output	脚本控制台输出
+No room left: nothing is written to the disk cache until disk space is freed.	空间已满: 在释放磁盘空间之前，不会向磁盘缓存写入任何内容。
+The Plug-in Library is available in the desktop app.	插件库在桌面应用中可用。
+Nothing is downloaded until you fetch the catalog.	在您获取目录之前不会下载任何内容。
+The catalog lists no plug-ins yet.	目录尚未列出任何插件。
+No plug-ins match the search.	没有与搜索匹配的插件。
+Search plug-ins and effects	搜索插件和效果
+Refresh	刷新
+Fetch Catalog	获取目录
+Restart EffectCraft to finish	重启 EffectCraft 以完成
+Needs a newer EffectCraft	需要更新版本的 EffectCraft
+Open on GitHub	在 GitHub 上打开
+Watch video	观看视频
+Hide Preview	隐藏预览
+Install	安装
+Update	更新
+Rendering a preview in the sandbox…	正在沙盒中渲染预览…
+Before	之前
+After	之后
+At its default settings this effect leaves the sample frame unchanged.	在默认设置下，此效果不会改变示例帧。
+These settings are saved as you change them; Cancel doesn't undo them.	这些设置会随更改保存; 取消不会撤销它们。
+Browse… isn't available on this page yet: type the folder's path.	此页面尚不支持“浏览…”: 请键入文件夹路径。
+Disk cache limit in effect: {} MB	当前磁盘缓存上限: {} MB
+Limited by free disk space: EffectCraft keeps {} GB of this disk free.	受可用磁盘空间限制: EffectCraft 在此磁盘上保留 {} GB 可用空间。
+Catalog fetched {} (UTC)	目录获取于 {} (UTC)
+Test catalog: {} (Refresh returns to the community catalog)	测试目录: {} (刷新将返回社区目录)
+Plug-ins folder: {}	插件文件夹: {}
+Update All ({})	全部更新 ({})
+Installed {}: update available	已安装 {}: 有可用更新
+Installed {}	已安装 {}
+By {}	作者 {}
+{} ({}) at default settings, on a sample frame	{} ({}) 默认设置，在示例帧上
+Parameters: {}	参数: {}
+Timeline outline width	时间轴大纲宽度
+Reset {}	重置 {}
+Effect: {}	效果: {}
+10 Bit Black Point	10 位黑场
+10 Bit White Point	10 位白场
+3D Channel	3D 通道
+3D Perspective	3D 透视
+3D Point	3D 点
+A & B Midpoint	A 与 B 中点
+Aberration (Blue)	像差 (蓝)
+Aberration (Green)	像差 (绿)
+Aberration (Red)	像差 (红)
+Absolute Difference	绝对差值
+Absolute Value	绝对值
+Action-safe Margin	动作安全边距
+Add Mode	添加模式
+Add Noise	添加噪点
+Add Phase	添加相位
+Add Phase From	添加相位来源
+Additional Edge Radius	附加边缘半径
+Additional Scale	附加缩放
+Adjust Time By	按此调整时间
+Adjust To Distance	调整到距离
+Alignment	对齐
+All Masks	所有蒙版
+Allow Brightening	允许增亮
+Alpha Bias	Alpha 偏移
+Alpha Blurriness	Alpha 模糊度
+Alpha Contrast	Alpha 对比度
+Alpha Obstacle	Alpha 障碍
+Ambient	环境
+Ambient Light	环境光
+Ambient Light Color	环境光颜色
+Amount	数量
+Amount 1	数量 1
+Amount 2	数量 2
+Amount of Noise	噪点数量
+Amount to Decolor	去色数量
+Amount to Equalize	均衡数量
+Amount to Tint	着色数量
+Amplitude	振幅
+Amplitude Modulation	振幅调制
+Anchor	锚点
+Angle	角度
+Angle Offset	角度偏移
+Angle of View	视角
+Animate Smoothly	平滑动画
+Animation	动画
+Animation Speed	动画速度
+Anti-alias	消除锯齿
+Antialiasing	消除锯齿
+Antialiasing (Best Qual Only)	消除锯齿 (仅最佳品质)
+Antialiasing (Best Quality)	消除锯齿 (最佳品质)
+Antialiasing for Best Quality	最佳品质消除锯齿
+Apply Phase Map To Alpha	将相位映射应用于 Alpha
+Arbitrary Map	任意映射
+Aspect Ratio	长宽比
+Attack (ms)	起音 (毫秒)
+Audio Duration (milliseconds)	音频持续时间 (毫秒)
+Audio Layer	音频图层
+Audio Offset (milliseconds)	音频偏移 (毫秒)
+Auto Amounts	自动数量
+Auto Focal Length	自动焦距
+Auto Release	自动释放
+Auto Softness	自动柔和度
+Auto-Orient Rotation	自动定向旋转
+Auto-delete Points Across Time	随时间自动删除点
+Aux. Channel	辅助通道
+Average Pixel Colors	平均像素颜色
+Axis	轴
+Axis X	X 轴
+Axis Y	Y 轴
+Axis Z	Z 轴
+Back Layer	背面图层
+Back Layer Is Self	背面图层为自身
+Back Mode	背面模式
+Back Opacity	背面不透明度
+Back Page	背面页面
+Background (Outside)	背景 (外部)
+Backside	背面
+Backward Steps	向后步数
+Balance	平衡
+Ball Size	球大小
+Barrel Radius	筒半径
+Base	基底
+Baseline Jitter Max	基线抖动最大值
+Baseline Shift	基线位移
+Bass	低音
+Bend	弯曲
+Bilinear	双线性
+Birth Color	生成颜色
+Birth Rate	生成速率
+Birth Size	生成大小
+Black Clip	黑场限幅
+Black Level	黑电平
+Black Point	黑场
+Black Softness	黑色柔和度
+Black Stretch	黑色拉伸
+Blacks	黑色
+Blend	混合
+Blend Borders	混合边界
+Blend Overlapping Colors	混合重叠颜色
+Blend Span	混合范围
+Blend With Layer	与图层混合
+Blend With Original	与原始图像混合
+Blend mode	混合模式
+Blend w. Original	与原始图像混合
+Blend with Original	与原始图像混合
+Blob Birth Size	团块生成大小
+Blob Death Size	团块消亡大小
+Blob Influence	团块影响
+Blob Layer	团块图层
+Block Height	块高度
+Block Size	块大小
+Block Width	块宽度
+Blue Balance	蓝色平衡
+Blue Blurriness	蓝色模糊度
+Blue Intensity	蓝色强度
+Blue Offset	蓝色偏移
+Blue Phase	蓝色相位
+Blue Size	蓝色大小
+Blue Threshold	蓝色阈值
+Blue Value	蓝色值
+Blue Weighting	蓝色权重
+Blues	蓝色
+Blur Before Difference	差值前模糊
+Blur Dimensions	模糊尺寸
+Blur Duration	模糊持续时间
+Blur Focal Distance	模糊焦距
+Blur Layer	模糊图层
+Blur Length	模糊长度
+Blur Matte	模糊遮罩
+Blur Radius	模糊半径
+Blurriness	模糊度
+Border	边框
+Border Softness	边框柔和度
+Bottom Crop	底部裁剪
+Bottom Left	左下
+Bottom Left Tangent	左下切线
+Bottom Right	右下
+Bottom Right Tangent	右下切线
+Bottom Right Vertex	右下顶点
+Boundary Mask	边界蒙版
+Box Bottom Right	框右下
+Box Color	框颜色
+Box Top Left	框左上
+Branch Angle	分支角度
+Branch Seg. Length	分支段长度
+Branch Segments	分支段数
+Branch Width	分支宽度
+Branching	分支
+Brights	亮部
+Broadcast Locale	广播区域
+Brush Hardness	画笔硬度
+Brush Opacity	画笔不透明度
+Brush Position	画笔位置
+Brush Pressure	画笔压力
+Brush Size	画笔大小
+Brush Spacing (secs)	画笔间距 (秒)
+Brush Time Properties	画笔时间属性
+Bubble Amount	气泡数量
+Bubble Growth Speed	气泡生长速度
+Bubble Orientation	气泡方向
+Bubble Size	气泡大小
+Bubble Speed	气泡速度
+Bubble Texture	气泡纹理
+Bubble Texture Layer	气泡纹理图层
+Build From One Image	从一张图像构建
+Bulge Center	凸起中心
+Bulge Height	凸起高度
+Bump Layer	凹凸图层
+Bump Map	凹凸贴图
+Burn	加深
+Burst	爆发
+Bypass Linear Light Conversion	绕过线性光转换
+CCC ID	CCC ID
+Calculate Edge Details	计算边缘细节
+Camera System	摄像机系统
+Cannon Enabled	大炮已启用
+Cannon Text	大炮文本
+Card Scale	卡片缩放
+Caustics Strength	焦散强度
+Cell Pattern	单元格图案
+Cells Horizontal	水平单元格数
+Cells Vertical	垂直单元格数
+Center	中心
+Center Pan	中心平移
+Center Subscale	中心子缩放
+Center Tilt	中心倾斜
+Center of Ripple	波纹中心
+Center of Sphere	球体中心
+Change	更改
+Change By	更改量
+Change Empty Pixels	更改空像素
+Channel Control	通道控制
+Channel Type	通道类型
+Channels	通道
+Character Rotation	字符旋转
+Character Shear	字符倾斜
+Chatter Reduction	颤动减少
+Checkbox	复选框
+Choke	收缩
+Choke 1	收缩 1
+Choke 2	收缩 2
+Choke Matte	收缩遮罩
+Chroma Suppression	色度抑制
+Clamp Output	钳制输出
+Clean Solid Areas	清理纯色区域
+Clip Black	限幅黑场
+Clip HDR Results	限幅 HDR 结果
+Clip HDR Values	限幅 HDR 值
+Clip Level	限幅电平
+Clip Method	限幅方法
+Clip Result Values	限幅结果值
+Clip Rollback	限幅回滚
+Clip To Output Black	限幅到输出黑场
+Clip To Output White	限幅到输出白场
+Clip White	限幅白场
+Clone Offset	仿制偏移
+Clone Position	仿制位置
+Clone Source	仿制源
+Clone Time	仿制时间
+Clone Time Shift	仿制时间位移
+Color 1	颜色 1
+Color 2	颜色 2
+Color 3	颜色 3
+Color 4	颜色 4
+Color A	颜色 A
+Color Accuracy	颜色精度
+Color B	颜色 B
+Color Correction	颜色校正
+Color Distortion	颜色扭曲
+Color Evolution	颜色演变
+Color Influence	颜色影响
+Color Inheritance	颜色继承
+Color Loop	颜色循环
+Color Looping	颜色循环
+Color Loops	颜色循环次数
+Color Matching Accuracy	颜色匹配精度
+Color Noise	颜色噪点
+Color Phase	颜色相位
+Color Space	颜色空间
+Color Symmetry	颜色对称
+Color To Change	要更改的颜色
+Color To Leave	要保留的颜色
+Color To Suppress	要抑制的颜色
+Color Tolerance	颜色容差
+Color from Source	源颜色
+Coloring	着色
+Colorize Hue	着色色相
+Colorize Lightness	着色明度
+Colorize Saturation	着色饱和度
+Colors	颜色
+Colour Balance Hue	颜色平衡色相
+Colour Balance Saturation	颜色平衡饱和度
+Colour Suppression	颜色抑制
+Combine Match and Mask Using	使用以下方式组合匹配和蒙版
+Compensate for Existing Noise	补偿现有噪点
+Completion	完成度
+Complexity	复杂度
+Composite	合成
+Composite Matte with Original	将遮罩与原始图像合成
+Composite On Original	在原始图像上合成
+Composite Original	合成原始图像
+Composite Over Layer	在图层上合成
+Composite With Original	与原始图像合成
+Composite on Original	在原始图像上合成
+Compression before Clipping	限幅前压缩
+Conductivity State	导电状态
+Config File (.ocio)	配置文件 (.ocio)
+Configuration	配置
+Constant Mass	恒定质量
+Contour	轮廓
+Contrast	对比度
+Convergence	汇聚
+Convergence Of	汇聚对象
+Convergence Z Offset	汇聚 Z 偏移
+Conversion Type	转换类型
+Core Color	核心颜色
+Core Drain	核心流失
+Core Opacity	核心不透明度
+Core Radius	核心半径
+Core Width	核心宽度
+Corner	边角
+Correct Luminance Changes	校正明亮度变化
+Correction	校正
+Correspondence Points	对应点
+Coverage	覆盖范围
+Crop Less <-> Smooth More	少裁剪 <-> 更平滑
+Current Time/Date	当前时间/日期
+Curve Size	曲线大小
+Curviness	弯曲度
+Curviness Variation	弯曲度变化
+Curvyness	弯曲度
+Custom Path	自定义路径
+Custom Shatter Map	自定义破碎贴图
+Cut Away	切除
+Cut Max	切除最大值
+Cut Min	切除最小值
+Cut Tiles	切割图块
+Cutoff Frequency	截止频率
+Cyans	青色
+Cycle	循环
+Cycle (in Revolutions)	循环 (转数)
+Cycle Evolution	循环演变
+Cycle Noise	循环噪点
+Cycle Offset	循环偏移
+Cycle Repetitions	循环重复次数
+Cycle Steps	循环步数
+Damping	阻尼
+Darks	暗部
+Darktones	暗调
+Death Color	消亡颜色
+Death Size	消亡大小
+Deblur Method	去模糊方法
+Decay	衰减
+Decay Main Core	衰减主核心
+Decimal Places	小数位数
+Decontaminate Edge Colors	净化边缘颜色
+Decontamination Amount	净化数量
+Deform	变形
+Delay Amount	延迟数量
+Delay Time (milliseconds)	延迟时间 (毫秒)
+Denoise	降噪
+Density	密度
+Desaturate	去饱和度
+Despill	去溢色
+Despill Bias	去溢色偏移
+Destination	目标
+Destination (config name)	目标 (配置名称)
+Destination Mask	目标蒙版
+Detail	细节
+Detail Amplitude	细节振幅
+Detail Level	细节级别
+Detail Radius	细节半径
+Detail Threshold	细节阈值
+Detailed Analysis	详细分析
+Diameter	直径
+Difference Layer	差值图层
+Diffraction Fringe	衍射条纹
+Diffuse	漫反射
+Diffuse Reflection	漫反射
+Diffusion	扩散
+Direction	方向
+Direction Random Spread	方向随机扩散
+Direction Randomness	方向随机性
+Disperse	分散
+Displace	置换
+Displace Property	置换属性
+Displacement	置换
+Displacement Amount	置换数量
+Displacement Map Behavior	置换贴图行为
+Displacement Map Layer	置换贴图图层
+Displacement Map Layer Source	置换贴图图层源
+Display (config name)	显示 (配置名称)
+Display Device	显示设备
+Display Format	显示格式
+Display Options	显示选项
+Displayed Samples	显示的采样
+Distance	距离
+Distance to Image	到图像的距离
+Distort	扭曲
+Distortion Complexity	扭曲复杂度
+Distortion Display Quality	扭曲显示品质
+Distortion Evolution	扭曲演变
+Distortion Mesh	扭曲网格
+Distortion Mesh Offset	扭曲网格偏移
+Distortion Percentage	扭曲百分比
+Distortion Rate	扭曲速率
+Don't Clip	不裁剪
+Don't Shrink Edges	不收缩边缘
+Downsample (x)	降采样 (x)
+Draw Preview Wireframe	绘制预览线框
+Drip Rate	滴落速率
+Drive	驱动
+Drops	液滴
+Dry Out	干燥
+Duration Averaging	持续时间平均
+Dust	灰尘
+Dynamic Hue Phase	动态色相相位
+Echo Time (seconds)	回声时间 (秒)
+Edge	边缘
+Edge Behavior	边缘行为
+Edge Black Level	边缘黑电平
+Edge Color	边缘颜色
+Edge Colour	边缘颜色
+Edge Colour Alpha	边缘颜色 Alpha
+Edge Contrast	边缘对比度
+Edge Enhancement	边缘增强
+Edge Feather	边缘羽化
+Edge Grow	边缘扩展
+Edge Hardness	边缘硬度
+Edge Highlight	边缘高光
+Edge Intensity	边缘强度
+Edge Radius	边缘半径
+Edge Sharpness	边缘锐度
+Edge Softness	边缘柔和度
+Edge Thickness	边缘厚度
+Edge Thin	边缘变细
+Edge Threshold	边缘阈值
+Edge Width	边缘宽度
+Elasticity	弹性
+Enable Colour Correction	启用颜色校正
+Enable Convergence	启用汇聚
+Enable Depth Sort	启用深度排序
+Enable Edge Colour Correction	启用边缘颜色校正
+Enable Motion Blur	启用运动模糊
+Enable Tiling	启用平铺
+Enabled	已启用
+End	结束
+End Cap	端盖
+End Color	结束颜色
+End Frequency	结束频率
+End Point	终点
+End Width	结束宽度
+End of Ramp	渐变结束
+Ending Point	终点
+Ending Thickness	结束厚度
+Environment	环境
+Environment Map	环境贴图
+Equalize	均衡
+Equation	方程
+Error Threshold	误差阈值
+Escape Limit	逃逸上限
+Evolution	演变
+Expand Down	向下扩展
+Expand Left	向左扩展
+Expand Output	扩展输出
+Expand Right	向右扩展
+Expand Up	向上扩展
+Expansion	扩展
+Explode Layer	爆炸图层
+Exposure	曝光度
+Extend Where Smoothed	在平滑处扩展
+Extent	范围
+Extra	额外
+Extra Angle	额外角度
+Extrusion Depth	挤出深度
+FOV	视场
+FOV Orientation	视场方向
+Fade Time	淡化时间
+Fade-in Time	淡入时间
+Fade-out Time	淡出时间
+Faded Film	褪色胶片
+Falloff Invert	衰减反转
+Fast Analysis	快速分析
+Feather	羽化
+Feather Inner Edge	羽化内边缘
+Feather Outer Edge	羽化外边缘
+Feather Softness	羽化柔和度
+Feedback	反馈
+Field Of View (FOV)	视场 (FOV)
+Fill Color	填充颜色
+Fill Mask	填充蒙版
+Fill Paths Sequentially	按顺序填充路径
+Fill Point	填充点
+Fill Selector	填充选择器
+Fill Type	填充类型
+Filter	滤镜
+Filter Environment	滤镜环境
+Filter Options	滤镜选项
+Filtering	过滤
+Finer Controls	更精细的控件
+Fixed Endpoint	固定端点
+Flakes	雪花
+Flare Brightness	光晕亮度
+Flare Center	光晕中心
+Flare Color	光晕颜色
+Flip Axis	翻转轴
+Flip Direction	翻转方向
+Floating Center	浮动中心
+Floor	地面
+Flow	流动
+Flow Layer	流动图层
+Flow Map	流动贴图
+Flow Map Fits	流动贴图适配
+Flow Map Steepness	流动贴图陡峭度
+Flow Steps	流动步数
+Focal Bias	焦点偏移
+Focal Length	焦距
+Focal Plane	焦平面
+Focal Plane Thickness	焦平面厚度
+Fog Color	雾颜色
+Fog End Depth	雾结束深度
+Fog Opacity	雾不透明度
+Fog Start Depth	雾开始深度
+Foggy Background	雾背景
+Fold Direction	折叠方向
+Fold Position	折叠位置
+Fold Radius	折叠半径
+Force	力
+Force Center	力中心
+Force Radius	力半径
+Force Random Spread	力随机扩散
+Foreground (Inside)	前景 (内部)
+Fork Strength	分叉强度
+Fork Variation	分叉变化
+Forking	分叉
+Forward Steps	向前步数
+Fractal Influence	分形影响
+Fractal Type	分形类型
+Frame Layout	帧布局
+Frame Offset	帧偏移
+Frames After	之后的帧数
+Frames Before	之前的帧数
+Framing	取景
+Freeze Area Mask	冻结区域蒙版
+Frequency	频率
+Frequency 1	频率 1
+Frequency 2	频率 2
+Frequency 3	频率 3
+Frequency 4	频率 4
+Frequency 5	频率 5
+Frequency bands	频带
+From	从
+Front Layer	正面图层
+Front Mode	正面模式
+Fuzziness	模糊度
+Gain	增益
+Gamma	Gamma
+Gamma Adjustment	Gamma 调整
+Gamut Warning	色域警告
+Gamut Warning Color	色域警告颜色
+Gel Layer	凝胶图层
+Geometric Distortion	几何扭曲
+Geometric Softness 1	几何柔和度 1
+Geometric Softness 2	几何柔和度 2
+Geometry Distortion X	几何扭曲 X
+Geometry Distortion Y	几何扭曲 Y
+Geometry Distortion Z	几何扭曲 Z
+Get Phase From	获取相位来源
+Global Smoothness	全局平滑度
+Glow Based On	发光依据
+Glow Brightness	发光亮度
+Glow Color	发光颜色
+Glow Colors	发光颜色
+Glow Dimensions	发光尺寸
+Glow Intensity	发光强度
+Glow Opacity	发光不透明度
+Glow Operation	发光操作
+Glow Radius	发光半径
+Glow Saturation	发光饱和度
+Glow Threshold	发光阈值
+Gradient Blend	渐变混合
+Gradient Layer	渐变图层
+Gradient Layer 1	渐变图层 1
+Gradient Layer 2	渐变图层 2
+Gradient Placement	渐变位置
+Gradient Power	渐变强度
+Grain	颗粒
+Grain Size	颗粒大小
+Gravity	重力
+Gravity Direction	重力方向
+Gravity Inclination	重力倾角
+Gravity X	重力 X
+Gravity Y	重力 Y
+Gravity Z	重力 Z
+Gray Level Softness 1	灰度级柔和度 1
+Gray Level Softness 2	灰度级柔和度 2
+Green Balance	绿色平衡
+Green Blurriness	绿色模糊度
+Green Intensity	绿色强度
+Green Offset	绿色偏移
+Green Phase	绿色相位
+Green Size	绿色大小
+Green Threshold	绿色阈值
+Green Value	绿色值
+Green Weighting	绿色权重
+Greens	绿色
+Grid Enabled	网格已启用
+Grid Res Downsamples	网格分辨率降采样
+Grid Resolution	网格分辨率
+Grid Spacing	网格间距
+Grid Text	网格文本
+Ground	地面
+H	H
+HDR Specular	HDR 镜面反射
+HDR White	HDR 白场
+Halo Alpha	光晕 Alpha
+Hardness	硬度
+Hide Warning Banner	隐藏警告横幅
+High Dynamic Range	高动态范围
+Higher Quality	更高品质
+Highlight Amount	高光数量
+Highlight Color	高光颜色
+Highlight Radius	高光半径
+Highlight Rolloff	高光衰减
+Highlight Sharpness	高光锐度
+Highlight Tint	高光色调
+Highlight Tonal Width	高光色调宽度
+Highlights	高光
+Highlights Balance	高光平衡
+Highlights Unbalance	高光不平衡
+Hold (ms)	保持 (毫秒)
+Horizontal Angle of View	水平视角
+Horizontal Blocks	水平块数
+Horizontal Displacement	水平置换
+Horizontal Distortion	水平扭曲
+Horizontal FOV	水平视场
+Horizontal Feather	水平羽化
+Horizontal Field of View	水平视场
+Horizontal Pan	水平平移
+Horizontal Phase Shift	水平相位偏移
+Horizontal Radius	水平半径
+Horizontal Rotation	水平旋转
+Horizontal Scale	水平缩放
+Horizontal Shear	水平倾斜
+Hue	色相
+Hue Center	色相中心
+Hue Interpolation	色相插值
+Hue Range	色相范围
+Hue Softness	色相柔和度
+Hue Transform	色相变换
+ID	ID
+ID Selection	ID 选择
+If Layer Size Differs	如果图层大小不同
+If Layer Sizes Differ	如果图层大小不同
+If Mask Size Differs	如果蒙版大小不同
+Image Contours: Channel	图像轮廓: 通道
+Image Contours: If Layer Sizes Differ	图像轮廓: 如果图层大小不同
+Image Contours: Input Layer	图像轮廓: 输入图层
+Image Contours: Invert Input	图像轮廓: 反转输入
+Image Contours: Pre-Blur	图像轮廓: 预模糊
+Image Contours: Render	图像轮廓: 渲染
+Image Contours: Selected Contour	图像轮廓: 所选轮廓
+Image Contours: Shorter Contours Have	图像轮廓: 较短轮廓具有
+Image Contours: Threshold	图像轮廓: 阈值
+Image Contours: Tolerance	图像轮廓: 容差
+In Front	在前面
+Increase Decontamination Radius	增大净化半径
+Inherit Velocity %	继承速度 %
+Initial Direction	初始方向
+Initial Rotation	初始旋转
+Initial Speed	初始速度
+Inner Radius	内半径
+Input Black	输入黑场
+Input Channel	输入通道
+Input Color Space	输入颜色空间
+Input Format	输入格式
+Input LUT	输入 LUT
+Input LUT File	输入 LUT 文件
+Input Profile	输入配置文件
+Input White	输入白场
+Inside Color	内部颜色
+Inside Mask	内部蒙版
+Inside Mask Softness	内部蒙版柔和度
+Intent	意图
+Internal Black Point	内部黑场
+Internal Shadows	内部阴影
+Internal White Point	内部白场
+Interpolate Palette	插值调色板
+Interpolation	插值
+Interpolation Method	插值方法
+Inverse Gradient	反转渐变
+Invert Blue Channel	反转蓝色通道
+Invert Blur	反转模糊
+Invert Blur Map	反转模糊贴图
+Invert Circle	反转圆
+Invert Color Correction Mask	反转颜色校正蒙版
+Invert Depth Map	反转深度贴图
+Invert Extraction	反转提取
+Invert Fill	反转填充
+Invert Gradient	反转渐变
+Invert Green Channel	反转绿色通道
+Invert Grid	反转网格
+Invert Input	反转输入
+Invert Mask	反转蒙版
+Invert Match	反转匹配
+Invert Matte	反转遮罩
+Invert Phase	反转相位
+Invert Red Channel	反转红色通道
+Invert Rotation	反转旋转
+Invert Second Layer	反转第二图层
+Iris Center	虹膜中心
+Iris Points	虹膜点数
+Iterations	迭代次数
+Jitter	抖动
+Jitter Speed	抖动速度
+Join	连接
+Kerning	字距调整
+Kerning Jitter Max	字距抖动最大值
+Key Color	键控颜色
+Key Operation	键控操作
+Key Type	键控类型
+Knee (dB)	拐点 (dB)
+Knot 1	结点 1
+Knot 2	结点 2
+L	L
+LUT	LUT
+Layer Contribution	图层贡献
+Layer Exploder Enabled	图层爆炸器已启用
+Layer Map Enabled	图层贴图已启用
+Layer to Reveal	要显示的图层
+Left Bottom Tangent	左下切线
+Left Bottom Vertex	左下顶点
+Left Crop	左侧裁剪
+Left Level	左电平
+Left Margin	左边距
+Left Pan	左平移
+Left Top Tangent	左上切线
+Left Twist	左扭转
+Left View	左视图
+Legacy Feather	旧版羽化
+Length	长度
+Lens Type	镜头类型
+Level	电平
+Lifespan	寿命
+Lifespan (sec)	寿命 (秒)
+Light Angle	光线角度
+Light Color	光线颜色
+Light Depth	光线深度
+Light Direction	光线方向
+Light Height	光线高度
+Light Intensity	光线强度
+Light Position	光线位置
+Light Reception	光线接收
+Light Source	光源
+Lightness	明度
+Lightness High	明度高
+Lightness Low	明度低
+Lightness Softness	明度柔和度
+Lightness Transform	明度变换
+Lightning Type	闪电类型
+Linearize Input Profile	线性化输入配置文件
+Linearize Output Profile	线性化输出配置文件
+Link	链接
+Local Smoothness	局部平滑度
+Lock Biases Together	锁定偏移
+Lock Center Tile	锁定中心图块
+Longevity (sec)	寿命 (秒)
+Look	外观
+Look File	外观文件
+Looks	外观
+Lower Left	左下
+Lower Left Corner	左下角
+Lower Right	右下
+Lower Right Corner	右下角
+Luma Correction	亮度校正
+Luma Threshold	亮度阈值
+Magentas	洋红
+Magnification	放大倍数
+Main Core Collision Only	仅主核心碰撞
+Maintain Original Alpha	保持原始 Alpha
+Makeup Gain (dB)	补偿增益 (dB)
+Map	贴图
+Map Black To	将黑场映射到
+Map Layer	贴图图层
+Map Softness	贴图柔和度
+Map Strength	贴图强度
+Map White To	将白场映射到
+Mapping	映射
+Mask	蒙版
+Mask Layer	蒙版图层
+Mask Offset	蒙版偏移
+Mask Rotation	蒙版旋转
+Mask Scale	蒙版缩放
+Mask Style	蒙版样式
+Mask/Path: Path	蒙版/路径: 路径
+Masking Mode	遮罩模式
+Mass Variance	质量变化
+Master Amplitude	主振幅
+Master Hue	主色相
+Master Lightness	主明度
+Master Saturation	主饱和度
+Match Color Using	使用以下方式匹配颜色
+Match Colors	匹配颜色
+Match colors	匹配颜色
+Matching Color	匹配颜色
+Matching Mode	匹配模式
+Matching Softness	匹配柔和度
+Matching Tolerance	匹配容差
+Matte Channel	遮罩通道
+Matte Gamma	遮罩 Gamma
+Matte In Black	黑色中的遮罩
+Matte In White	白色中的遮罩
+Matte Layer	遮罩图层
+Matte Only	仅遮罩
+Max (L, Y, R)	最大值 (L, Y, R)
+Max (a, U, G)	最大值 (a, U, G)
+Max (b, V, B)	最大值 (b, V, B)
+Max Displacement Time (sec)	最大置换时间 (秒)
+Max Horizontal Displacement	最大水平置换
+Max Opacity	最大不透明度
+Max Vertical Displacement	最大垂直置换
+Maximum Blur	最大模糊
+Maximum Height	最大高度
+Maximum Radius	最大半径
+Maximum Scale	最大缩放
+Maximum Signal Amplitude (IRE)	最大信号振幅 (IRE)
+Menu	菜单
+Mesh Color	网格颜色
+Mesh Rotation Refinement	网格旋转优化
+Mesh Size	网格大小
+Metal	金属
+Method	方法
+Mid Point	中点
+Midpoint	中点
+Midtone Contrast	中间调对比度
+Midtones	中间调
+Midtones Balance	中间调平衡
+Midtones Unbalance	中间调不平衡
+Min (L, Y, R)	最小值 (L, Y, R)
+Min (a, U, G)	最小值 (a, U, G)
+Min (b, V, B)	最小值 (b, V, B)
+Min Fork Distance	最小分叉距离
+Mirror Blend	镜像混合
+Mirror Edges	镜像边缘
+Mirroring	镜像
+Miter Limit	斜接限制
+Mix	混合
+Modify	修改
+Modify Alpha	修改 Alpha
+Modulation Depth	调制深度
+Modulation Rate	调制速率
+Modulation Type	调制类型
+Monochromatic	单色
+Monochrome	单色
+Motion Blur Levels	运动模糊级别
+Motion Blur Samples	运动模糊采样
+Motion Damping	运动阻尼
+Motion Sensitivity	运动灵敏度
+Motion Threshold	运动阈值
+Native Motion Blur	原生运动模糊
+Noise	噪点
+Noise Animation Speed	噪点动画速度
+Noise Evolution	噪点演变
+Noise Level	噪点电平
+Noise Phase	噪点相位
+Noise Quantity	噪点数量
+Noise Reduction	降噪
+Noise Scale	噪点缩放
+Noise Size Bias	噪点大小偏移
+Noise Source Layer	噪点源图层
+Noise Source Layer Source	噪点源图层源
+Noise Strength	噪点强度
+Noise Type	噪点类型
+Number Of Echoes	回声数量
+Number of Samples	采样数
+Object	对象
+Object Point	对象点
+Objective	目标
+Offset	偏移
+Offset (Turbulence)	偏移 (湍流)
+Offset Blue	偏移蓝色
+Offset Green	偏移绿色
+Offset Red	偏移红色
+Offset Turbulence	偏移湍流
+Opacity	不透明度
+Operate On Alpha Channel	在 Alpha 通道上操作
+Operate On Channels	在通道上操作
+Operation	操作
+Operator	运算符
+Optimal Pixels (Invalidates Resize)	最佳像素 (使调整大小失效)
+Origin	原点
+Original Alpha	原始 Alpha
+Outer Radius	外半径
+Output Black	输出黑场
+Output Frame Ratio	输出帧比率
+Output Frame Width	输出帧宽度
+Output Height	输出高度
+Output Limit (dB)	输出限制 (dB)
+Output Profile	输出配置文件
+Output White	输出白场
+Output Width	输出宽度
+Outside Color	外部颜色
+Outside Mask	外部蒙版
+Outside Mask Softness	外部蒙版柔和度
+Overflow	溢出
+Overflow Behavior	溢出行为
+Overlaps	重叠
+Override Shutter Angle	覆盖快门角度
+Oversample Factor	过采样因子
+Oversample Method	过采样方法
+POI Aspect	兴趣点长宽比
+POI Scale	兴趣点缩放
+Paint Style	绘画样式
+Paint Time Properties	绘画时间属性
+Paint on Transparent	在透明上绘画
+Palette	调色板
+Pan (Y Axis)	平移 (Y 轴)
+Paper Color	纸张颜色
+Parameters Are Set At	参数设置于
+Partial A Gamma	部分 A Gamma
+Partial A In Black	部分 A 输入黑场
+Partial A In White	部分 A 输入白场
+Partial A Out Black	部分 A 输出黑场
+Partial A Out White	部分 A 输出白场
+Partial B Gamma	部分 B Gamma
+Partial B In Black	部分 B 输入黑场
+Partial B In White	部分 B 输入白场
+Partial B Out Black	部分 B 输出黑场
+Partial B Out White	部分 B 输出白场
+Particle Radius	粒子半径
+Particle Type	粒子类型
+Particles Across	横向粒子数
+Particles Down	纵向粒子数
+Particles Per Second	粒子/秒
+Passes	遍数
+Patch Size	修补大小
+Path	路径
+Path Overlap	路径重叠
+Path Overlap Variation	路径重叠变化
+Pattern	图案
+Percent	百分比
+Persistent Property Mapper Enabled	持久属性映射器已启用
+Perspective	透视
+Perspective Offset	透视偏移
+Phase	相位
+Phase Shift	相位偏移
+Pin All Edges	固定所有边缘
+Pin Highlights	固定高光
+Pinning	固定
+Pixel Motion Detail	像素运动细节
+Pixels	像素
+Placement	放置
+Point	点
+Point 1	点 1
+Point 2	点 2
+Point 3	点 3
+Point 4	点 4
+Point A	点 A
+Point B	点 B
+Pop Velocity	弹出速度
+Position	位置
+Position X	位置 X
+Position Y	位置 Y
+Position Z	位置 Z
+Power Blue	蓝色幂
+Power Green	绿色幂
+Power Red	红色幂
+Pre-Blur	预模糊
+Pre-roll (seconds)	预卷 (秒)
+Premultiply Matte Layer	预乘遮罩图层
+Preserve Luminosity	保留明亮度
+Preserve Scale	保留缩放
+Preserve Transparency	保留透明度
+Producer	发射器
+Producer Orientation	发射器方向
+Producer Point	发射器点
+Producer X Size	发射器 X 大小
+Producer Y Size	发射器 Y 大小
+Production Rate	生产速率
+Profile	配置文件
+Projection Distance	投影距离
+Projection Pan (Y Axis)	投影平移 (Y 轴)
+Projection Roll (Z Axis)	投影滚动 (Z 轴)
+Projection Tilt (X Axis)	投影倾斜 (X 轴)
+Property	属性
+Proportional Spacing	比例间距
+Pull Direction	拉动方向
+Pull Force	拉动力
+Pulse Level (animate)	脉冲电平 (动画)
+Quality	品质
+RGB Only	仅 RGB
+Radius X	半径 X
+Radius Y	半径 Y
+Radius Z	半径 Z
+Radius of New Particles	新粒子半径
+Ramp Scatter	渐变散布
+Ramp Shape	渐变形状
+Random Initial Rotation	随机初始旋转
+Random Rotation Speed	随机旋转速度
+Random Seed	随机种子
+Random Seed (Analog)	随机种子 (模拟)
+Random Strobe Probability	随机频闪概率
+Random Values	随机值
+Randomness	随机性
+Ratio (x:1)	比率 (x:1)
+Ray Length	射线长度
+Reach	到达范围
+Reactor	反应器
+Reactor Layer	反应器图层
+Rebranching	重新分支
+Reconstruction Mode	重建模式
+Red Balance	红色平衡
+Red Blurriness	红色模糊度
+Red Intensity	红色强度
+Red Offset	红色偏移
+Red Phase	红色相位
+Red Size	红色大小
+Red Threshold	红色阈值
+Red Value	红色值
+Red Weighting	红色权重
+Reds	红色
+Reduce Chatter	减少颤动
+Reduce Noise	降噪
+Reference Frame	参考帧
+Reference Frame (s)	参考帧 (秒)
+Refine Edge Matte	优化边缘遮罩
+Reflect Edges	反射边缘
+Reflection	反射
+Reflection Angle	反射角度
+Reflection Center	反射中心
+Reflection Convergence	反射汇聚
+Reflection Map	反射贴图
+Reflection Strength	反射强度
+Reflection Type	反射类型
+Reflective	反射性
+Refractive Index	折射率
+Release (ms)	释放 (毫秒)
+Relief	浮雕
+Removal Style	移除样式
+Remove Color Matting	移除颜色遮罩
+Render Bump As Well	同时渲染凹凸
+Render Dry Areas As	将干燥区域渲染为
+Render Prestart	渲染预启动
+Render Quality	渲染品质
+Render Track Points	渲染跟踪点
+Render edge width	渲染边缘宽度
+Render type	渲染类型
+Rendering: Blend Mode	渲染: 混合模式
+Rendering: Color	渲染: 颜色
+Rendering: End Opacity	渲染: 结束不透明度
+Rendering: Hardness	渲染: 硬度
+Rendering: Mid-point Opacity	渲染: 中点不透明度
+Rendering: Mid-point Position	渲染: 中点位置
+Rendering: Start Opacity	渲染: 开始不透明度
+Rendering: Width	渲染: 宽度
+Repeat Edge Pixels	重复边缘像素
+Repeat Mode	重复模式
+Repetitions	重复次数
+Replace Colour	替换颜色
+Replace Method	替换方法
+Repulsion	排斥
+Rerun At Each Frame	在每一帧重新运行
+Resistance	阻力
+Resize	调整大小
+Resize Layer	调整图层大小
+Resolution (bit)	分辨率 (位)
+Result	结果
+Reverb Time (milliseconds)	混响时间 (毫秒)
+Reverse Lens Distortion	反转镜头扭曲
+Reverse Path	反转路径
+Reverse Transition	反转过渡
+Ridge Smoothness	脊线平滑度
+Right Bottom Tangent	右下切线
+Right Crop	右侧裁剪
+Right Level	右电平
+Right Margin	右边距
+Right Pan	右平移
+Right Top Tangent	右上切线
+Right Top Vertex	右上顶点
+Right Twist	右扭转
+Right View	右视图
+Ripple Height	波纹高度
+Ripple Phase	波纹相位
+Rippling	波纹
+Roll (Z Axis)	滚动 (Z 轴)
+Rolling Shutter Rate	卷帘快门速率
+Rolling Shutter Ripple	卷帘快门波纹
+Rot Jitter Speed	旋转抖动速度
+Rotate	旋转
+Rotation	旋转
+Rotation Axis	旋转轴
+Rotation Jitter Max	旋转抖动最大值
+Rotation Order	旋转顺序
+Rotation Speed	旋转速度
+Rotation Speed (°/s)	旋转速度 (°/秒)
+Rotation X	旋转 X
+Rotation Y	旋转 Y
+Rotation Z	旋转 Z
+Roto Brush Matte	Roto 笔刷遮罩
+Roughness	粗糙度
+Roundness	圆度
+Rows	行数
+Rows & Columns	行和列
+S	S
+Sample	采样
+Sample A	采样 A
+Sample B	采样 B
+Sample Box Color	采样框颜色
+Sample Point	采样点
+Sample Radius	采样半径
+Sample Size	采样大小
+Samples	采样
+Sampling	采样
+Sampling Process	采样过程
+Saturation	饱和度
+Saturation High	饱和度高
+Saturation Low	饱和度低
+Saturation Softness	饱和度柔和度
+Saturation Transform	饱和度变换
+Scale	缩放
+Scale (Degrees)	缩放 (度)
+Scale Height	缩放高度
+Scale Jitter Max	缩放抖动最大值
+Scale Width	缩放宽度
+Scale X	缩放 X
+Scale Y	缩放 Y
+Scale Z	缩放 Z
+Scaling	缩放
+Scan Direction	扫描方向
+Scanline Spacing	扫描线间距
+Scanlines	扫描线
+Scans	扫描
+Scatter	散布
+Scatter Amount	散布数量
+Scatter Motion	散布运动
+Scatter Randomness	散布随机性
+Scattering Density	散射密度
+Scene Convergence	场景汇聚
+Scene Depth	场景深度
+Scene Detect	场景检测
+Scene-ref. Profile Compensation	场景参考配置文件补偿
+Screen Balance	屏幕平衡
+Screen Colour	屏幕颜色
+Screen Despot Black	屏幕去斑黑场
+Screen Despot White	屏幕去斑白场
+Screen Gain	屏幕增益
+Screen Pre-blur	屏幕预模糊
+Screen Shrink/Grow	屏幕收缩/扩展
+Screen Softness	屏幕柔和度
+Scribble	涂抹
+Search Radius	搜索半径
+Search Range	搜索范围
+Second Layer	第二图层
+Second Layer Channel	第二图层通道
+Second Layer Opacity	第二图层不透明度
+Second Source Layer	第二源图层
+Segments	段
+Segments: Length	段: 长度
+Segments: Random Phase	段: 随机相位
+Segments: Random Seed	段: 随机种子
+Segments: Rotation	段: 旋转
+Segments: Segment Distribution	段: 段分布
+Segments: Segments	段: 段数
+Set Choice	设置选项
+Set Color	设置颜色
+Shading	着色
+Shading Smoothness	着色平滑度
+Shading Steps	着色步数
+Shading Type	着色类型
+Shadow Amount	阴影数量
+Shadow Color	阴影颜色
+Shadow Only	仅阴影
+Shadow Radius	阴影半径
+Shadow Tint	阴影色调
+Shadow Tonal Width	阴影色调宽度
+Shadowing	阴影
+Shadows Balance	阴影平衡
+Shadows Unbalance	阴影不平衡
+Shake Sensitivity	抖动灵敏度
+Shape Type	形状类型
+Shape colour	形状颜色
+Shape data	形状数据
+Sharp Colors	锐利颜色
+Sharpen	锐化
+Sharpen Amount	锐化数量
+Shatter Threshold	破碎阈值
+Shift Center To	将中心移至
+Shift Edge	偏移边缘
+Shot Type	镜头类型
+Show Blurry Frames	显示模糊帧
+Show Box	显示框
+Show Mask	显示蒙版
+Show Object	显示对象
+Show Track Points	显示跟踪点
+Shutter Control	快门控制
+Shutter Samples	快门采样
+Side Layer	侧面图层
+Side Mode	侧面模式
+Side Options	侧面选项
+Sides	边数
+Simulation Quality	模拟品质
+Single Mask Highlight Radius	单个蒙版高光半径
+Size From	大小来源
+Size Variance	大小变化
+Size Variation	大小变化
+Skew	倾斜
+Skew Axis	倾斜轴
+Sky	天空
+Slant	倾斜
+Slider	滑块
+Slope	斜率
+Slope Blue	蓝色斜率
+Slope Green	绿色斜率
+Slope Red	红色斜率
+Smearing	涂抹
+Smooth	平滑
+Smoothing Iterations	平滑迭代次数
+Smoothness	平滑度
+Snap Neutral Midtones	对齐中性中间调
+Soft Edges (Best Quality)	柔和边缘 (最佳品质)
+Softness	柔和度
+Solid Alpha	纯色 Alpha
+Solve Lens Distortion	解算镜头扭曲
+Solve Method	解算方法
+Source (config name)	源 (配置名称)
+Source Alpha	源 Alpha
+Source Center	源中心
+Source Frame	源帧
+Source FullDome FOV	源全穹顶视场
+Source Horizontal FOV	源水平视场
+Source Layer	源图层
+Source Layer 1	源图层 1
+Source Layer 2	源图层 2
+Source Layer 3	源图层 3
+Source Layer 4	源图层 4
+Source Layer Source	源图层源
+Source Mask	源蒙版
+Source Opacity	源不透明度
+Source Projection	源投影
+Spacing	间距
+Spacing Variation	间距变化
+Specular	镜面反射
+Specular Highlight	镜面高光
+Specular Reflection	镜面反射
+Speed	速度
+Speed Randomness	速度随机性
+Spike Color	尖刺颜色
+Spike Length	尖刺长度
+Spike Rotation	尖刺旋转
+Spill Color Correction	溢色校正
+Spill Range	溢色范围
+Spin	旋转
+Spinning	旋转
+Split	拆分
+Split 1	拆分 1
+Split 2	拆分 2
+Split Eyes	拆分双眼
+Spread	扩散
+Spread Radius	扩散半径
+Spreading	扩散
+Stability	稳定性
+Stabilize	稳定
+Star	星形
+Star Depth	星形深度
+Start	开始
+Start Angle	起始角度
+Start Cleared	开始时清除
+Start Color	开始颜色
+Start Frequency	开始频率
+Start Point	起点
+Start Time (sec)	开始时间 (秒)
+Start Width	开始宽度
+Start of Ramp	渐变开始
+Start/End Apply To	开始/结束应用于
+Starting Frame	起始帧
+Starting Intensity	起始强度
+Starting Point	起点
+Starting Thickness	开始厚度
+Steepness	陡峭度
+Stencil Original Alpha	模板原始 Alpha
+Stereo Disparity (Degrees)	立体视差 (度)
+Stereo Scene Depth	立体场景深度
+Stereo Voices	立体声部
+Stickiness	粘性
+Strength	强度
+Stretch Layers to Fit	拉伸图层以适配
+Stretch Map To Fit	拉伸贴图以适配
+Stretch Map to Fit	拉伸贴图以适配
+Stretch Matte to Fit	拉伸遮罩以适配
+Stretch Second Layer to Fit	拉伸第二图层以适配
+Stretch Second Source to Fit	拉伸第二源以适配
+Stretch Width or Height	拉伸宽度或高度
+Stretching	拉伸
+Strobe	频闪
+Strobe Color	频闪颜色
+Strobe Duration (secs)	频闪持续时间 (秒)
+Strobe Period (secs)	频闪周期 (秒)
+Stroke	描边
+Stroke Angle	描边角度
+Stroke Color	描边颜色
+Stroke Density	描边密度
+Stroke Length	描边长度
+Stroke Length (secs)	描边长度 (秒)
+Stroke Options	描边选项
+Stroke Randomness	描边随机性
+Stroke Sequentially	按顺序描边
+Sub Influence	子影响
+Sub Influence (%)	子影响 (%)
+Sub Offset	子偏移
+Sub Pan (Y Axis)	子平移 (Y 轴)
+Sub Roll (Z Axis)	子滚动 (Z 轴)
+Sub Rotation	子旋转
+Sub Scaling	子缩放
+Sub Tilt (X Axis)	子倾斜 (X 轴)
+Suppression	抑制
+Suppression Amount	抑制数量
+Suppression Balance	抑制平衡
+Surface Color	表面颜色
+Surface Opacity	表面不透明度
+Swap Channels	交换通道
+Swap Left-Right	交换左右
+Sweep Intensity	扫掠强度
+Swivel	旋转
+Synthesis Edge Feather	合成边缘羽化
+Synthesis Input Range (seconds)	合成输入范围 (秒)
+Take Matte From Layer	从图层获取遮罩
+Tangent 1/Circle Point	切线 1/圆点
+Tangent 2	切线 2
+Taper Radius	锥形半径
+Target	目标
+Target Feather	目标羽化
+Target FullDome FOV	目标全穹顶视场
+Target Horizontal FOV	目标水平视场
+Target Layer	目标图层
+Target Pan	目标平移
+Target Projection	目标投影
+Target Radius	目标半径
+Target Size	目标大小
+Target Tilt	目标倾斜
+Temperature	色温
+Temporal Smoothing (seconds)	时间平滑 (秒)
+Termination Threshold	终止阈值
+Text	文本
+Text Color	文本颜色
+Text Position	文本位置
+Text Size	文本大小
+Texture	纹理
+Texture Contrast	纹理对比度
+Texture Layer	纹理图层
+Texture Placement	纹理位置
+Thickness	厚度
+Threshold	阈值
+Threshold (dB)	阈值 (dB)
+Tile Center	图块中心
+Tile Edges	图块边缘
+Tile Height	图块高度
+Tile Size	图块大小
+Tile Width	图块宽度
+Tiles	图块
+Tiling	平铺
+Tilt	倾斜
+Tilt (X Axis)	倾斜 (X 轴)
+Time Displacement Layer	时间置换图层
+Time Offset	时间偏移
+Time Offset (sec)	时间偏移 (秒)
+Time Offset Type	时间偏移类型
+Time Resolution (fps)	时间分辨率 (fps)
+Time Source	时间源
+Time Span (sec)	时间跨度 (秒)
+Time Units	时间单位
+Timing Randomness	时间随机性
+Tint	色调
+Tint Amount	色调数量
+Tint Balance	色调平衡
+Tint Color	色调颜色
+Tip Type	尖端类型
+To	到
+Tolerance	容差
+Tones	色调
+Tool	工具
+Top Crop	顶部裁剪
+Top Layer	顶层
+Top Left	左上
+Top Left Tangent	左上切线
+Top Left Vertex	左上顶点
+Top Right	右上
+Top Right Tangent	右上切线
+Track Object	跟踪对象
+Track Point Size	跟踪点大小
+Tracking	跟踪
+Transfer Mode	传递模式
+Transform Order	变换顺序
+Transition Completion	过渡完成度
+Transition Softness	过渡柔和度
+Transition Width	过渡宽度
+Translate X	平移 X
+Translate Y	平移 Y
+Translate Z	平移 Z
+Transparency	透明度
+Transparency Falloff	透明度衰减
+Treble	高音
+Triangles	三角形
+Tumble Axis	翻滚轴
+Turbulence	湍流
+Turbulence Factor	湍流因子
+Turbulent Jitter	湍流抖动
+Twirl Center	扭转中心
+Twirl Radius	扭转半径
+Twist Angle	扭曲角度
+Twist Property	扭曲属性
+Type of Conversion	转换类型
+UnMult	UnMult
+Undistort Footage	去扭曲素材
+Uniform Scale	统一缩放
+Uniform Scaling	统一缩放
+Units	单位
+Universe Size	宇宙大小
+Unpremultiply Result	取消预乘结果
+Unstretch	取消拉伸
+Upper Left	左上
+Upper Left Corner	左上角
+Upper Right	右上
+Upper Right Corner	右上角
+Use 2nd Layer	使用第二图层
+Use Black Point Compensation	使用黑场补偿
+Use Box	使用框
+Use Color Noise	使用颜色噪点
+Use Composition's Shutter Angle	使用合成的快门角度
+Use Coverage	使用覆盖范围
+Use For Horizontal Displacement	用于水平置换
+Use For Vertical Displacement	用于垂直置换
+Use Inner Radius	使用内半径
+Use Layer	使用图层
+Use Layer As Map	使用图层作为贴图
+Use Legacy	使用旧版
+Use Linear Working Space	使用线性工作空间
+Use Motion Blur	使用运动模糊
+Use Polar Path	使用极坐标路径
+Use Preset Palette	使用预设调色板
+Use Tint Color	使用色调颜色
+Using	使用
+Value Channel	值通道
+Value Threshold	值阈值
+Value/Offset/Random Max	值/偏移/随机最大值
+Variation % (Amount)	变化 % (数量)
+Variation % (Frequency)	变化 % (频率)
+Variation % (Size)	变化 % (大小)
+Variation % (Speed)	变化 % (速度)
+Variation % (Wind)	变化 % (风)
+Vector Detail	矢量细节
+Vector Map	矢量贴图
+Velocity	速度
+Velocity Dispersion	速度分散
+Velocity Random Spread	速度随机扩散
+Version	版本
+Vertex 1/Circle Center	顶点 1/圆心
+Vertex 2/Line Right	顶点 2/线右端
+Vertical Alignment	垂直对齐
+Vertical Blocks	垂直块数
+Vertical Displacement	垂直置换
+Vertical Distortion	垂直扭曲
+Vertical Feather	垂直羽化
+Vertical Field of View	垂直视场
+Vertical Radius	垂直半径
+Vertical Rotation	垂直旋转
+Vertical Scale	垂直缩放
+Vibrance	自然饱和度
+View	视图
+View (config name)	视图 (配置名称)
+View Center	视图中心
+View Correction Matte	查看校正遮罩
+View Decontamination Map	查看净化贴图
+View Edge Region	查看边缘区域
+View Freeze Area Mask	查看冻结区域蒙版
+View Mesh	查看网格
+View Search Region	查看搜索区域
+View Threshold	查看阈值
+View Transform	视图变换
+Viewing Mode	查看模式
+Viscosity	粘度
+Visible Characters	可见字符
+Voice Phase Change	声部相位变化
+Voice Separation Time (ms)	声部分离时间 (毫秒)
+Voices	声部
+Volume	音量
+Warp Amount	变形数量
+Warp Axis	变形轴
+Warp Direction	变形方向
+Warp Layer	变形图层
+Warp Softness	变形柔和度
+Warp Style	变形样式
+Water Depth	水深
+Water Surface	水面
+Wave Height	波高
+Wave Speed	波速
+Wave Strength	波强度
+Wave Type	波类型
+Wave Width	波宽
+Waveform Options	波形选项
+Weight	权重
+Wet Out	湿润扩散
+White Clip	白场限幅
+White Level	白电平
+White Point	白场
+White Softness	白色柔和度
+White Tiles Fixed	固定白色图块
+Whites	白色
+Width Variation	宽度变化
+Wiggle Type	摆动类型
+Wiggles/Second	摆动/秒
+Wind	风
+Wind Direction	风向
+Wind Speed	风速
+Wipe	擦除
+Wipe Angle	擦除角度
+Wipe Center	擦除中心
+Wobble Amount	摇晃数量
+Wobble Amplitude	摇晃振幅
+Wobble Frequency	摇晃频率
+Wobble Height	摇晃高度
+Wobble Speed	摇晃速度
+Wobble Width	摇晃宽度
+Wrap Pixels Around	环绕像素
+X (Real)	X (实部)
+X Jitter Amount	X 抖动数量
+X Method	X 方法
+X Offset	X 偏移
+X Rot Jitter Amount	X 旋转抖动数量
+X Rotation	X 旋转
+X, Y Position	X、Y 位置
+Y (Imaginary)	Y (虚部)
+Y Jitter Amount	Y 抖动数量
+Y Jitter Speed	Y 抖动速度
+Y Method	Y 方法
+Y Offset	Y 偏移
+Y Rot Jitter Amount	Y 旋转抖动数量
+Y Rot Jitter Speed	Y 旋转抖动速度
+Y Rotation	Y 旋转
+Yellows	黄色
+Z Jitter Amount	Z 抖动数量
+Z Jitter Speed	Z 抖动速度
+Z Position	Z 位置
+Z Rot Jitter Amount	Z 旋转抖动数量
+Z Rot Jitter Speed	Z 旋转抖动速度
+Z Rotation	Z 旋转
+Zoom Producer Point	缩放发射器点
+Additional Background	附加背景
+Additional Foreground	附加前景
+Adjustments	调整
+Affects	影响
+Application	应用
+Basic Correction	基本校正
+Blur Map	模糊贴图
+Bubbles	气泡
+Camera Position	摄像机位置
+Cannon	大炮
+Channel Balance	通道平衡
+Channel Intensities	通道强度
+Channel Noise Reduction	通道降噪
+Channel Size	通道大小
+Character	字符
+Cleanup Background	清理背景
+Cleanup Background 1	清理背景 1
+Cleanup Background 10	清理背景 10
+Cleanup Background 2	清理背景 2
+Cleanup Background 3	清理背景 3
+Cleanup Background 4	清理背景 4
+Cleanup Background 5	清理背景 5
+Cleanup Background 6	清理背景 6
+Cleanup Background 7	清理背景 7
+Cleanup Background 8	清理背景 8
+Cleanup Background 9	清理背景 9
+Cleanup Foreground	清理前景
+Cleanup Foreground 1	清理前景 1
+Cleanup Foreground 10	清理前景 10
+Cleanup Foreground 2	清理前景 2
+Cleanup Foreground 3	清理前景 3
+Cleanup Foreground 4	清理前景 4
+Cleanup Foreground 5	清理前景 5
+Cleanup Foreground 6	清理前景 6
+Cleanup Foreground 7	清理前景 7
+Cleanup Foreground 8	清理前景 8
+Cleanup Foreground 9	清理前景 9
+Color Matching	颜色匹配
+Color Wheels	色轮
+Control Points	控制点
+Core Settings	核心设置
+Corner Pins	边角定位
+Creative	创意
+Curves	曲线
+Details	细节
+Direction Axis	方向轴
+Edge Options	边缘选项
+Effect Camera	效果摄像机
+Ephemeral Property Mapper	临时属性映射器
+Evolution Options	演变选项
+Expert Settings	专家设置
+Extras	额外
+Fill	填充
+Fill and Stroke	填充和描边
+Fine Tuning	微调
+Force 1	力 1
+Force 2	力 2
+Glow Settings	发光设置
+Gradient	渐变
+Gravity Vector	重力矢量
+HSL Secondary	HSL 辅助
+Hair Color	毛发颜色
+Hairfall Map	毛发掉落贴图
+Height Map Controls	高度贴图控件
+High Quality Settings	高品质设置
+Highlight	高光
+Hue Saturation Curves	色相饱和度曲线
+Image Contour	图像轮廓
+Input Phase	输入相位
+Iris Properties	虹膜属性
+Jitter Settings	抖动设置
+Julia	Julia
+Key	键控
+Layer Exploder	图层爆炸器
+Layer Map	图层贴图
+Lighting	光照
+Mandelbrot	Mandelbrot
+Masking	遮罩
+Masking Layer	遮罩图层
+Master	主
+Material	材质
+More Options	更多选项
+Neutrals	中性色
+Noise Options (Animation)	噪点选项 (动画)
+Noise Reduction Settings	降噪设置
+Noise Sample Points	噪点采样点
+Output Cycle	输出循环
+Paragraph	段落
+Particle	粒子
+Particle Exploder	粒子爆炸器
+Path Options	路径选项
+Persistent Property Mapper	持久属性映射器
+Physics	物理
+Pixel Selection	像素选择
+Polygon	多边形
+Position Jitter	位置抖动
+Positions & Colors	位置和颜色
+Post-Inversion Offset	反转后偏移
+Preview Region	预览区域
+Producer 1	发射器 1
+Producer 2	发射器 2
+RGB Curves	RGB 曲线
+Refine	优化
+Rendering	渲染
+Repel	排斥
+Rotate Projection	旋转投影
+Rotation Jitter	旋转抖动
+Simulation	模拟
+Source Crops	源裁剪
+Sub Settings	子设置
+Target Point	目标点
+Temporal Filtering	时间过滤
+Textures	纹理
+Tiling Options	平铺选项
+Tone	色调
+Tuning	调谐
+Tweaking	微调
+Ultra Settings	超高设置
+Unsharp Mask	钝化蒙版
+Vignette	暗角
+Wall	墙
+Water	水
+Wave Motion	波浪运动
+Weighting	权重
+White Balance	白平衡
+Wiggle	摆动
+Wireframe Controls	线框控件
+X Position	X 位置
+X Scale	X 缩放
+Y Position	Y 位置
+Y Scale	Y 缩放
+% of Source	源的百分比
+1	1
+1.0	1.0
+10	10
+10%	10%
+100%	100%
+105%	105%
+105mm Prime	105mm 定焦
+109%	109%
+1x	1x
+2	2
+2.0	2.0
+20%	20%
+2D Source	2D 源
+2x	2x
+3	3
+3%	3%
+3.0	3.0
+35mm Prime	35mm 定焦
+3D Solved	3D 已解算
+3x	3x
+4	4
+4x	4x
+5	5
+5%	5%
+50-300mm Zoom	50-300mm 变焦
+6	6
+7	7
+8	8
+9	9
+90%	90%
+95%	95%
+A & B Colors	A 与 B 颜色
+AE Lights	AE 灯光
+ARGB	ARGB
+ASC CDL v1.2	ASC CDL v1.2
+Above Average	高于平均
+Absolute	绝对
+Absolute Colorimetric	绝对色度
+Absolute Random	绝对随机
+Absolutely Normal	完全正常
+Add	相加
+Add to Inside Mask	添加到内部蒙版
+Affine	仿射
+All Contours	所有轮廓
+All Masks Using Modes	使用模式的所有蒙版
+All Premultiplied	全部预乘
+All Strokes	所有描边
+Allow HDR Results	允许 HDR 结果
+Alpha Add	Alpha 相加
+Alpha Channel	Alpha 通道
+Alpha Difference	Alpha 差值
+Alpha Difference Only	仅 Alpha 差值
+Alpha Matte	Alpha 遮罩
+Alpha and Color	Alpha 和颜色
+Amplitwist	振幅扭转
+Analog dots	模拟圆点
+Analog lines	模拟线条
+And	与
+Angular Velocity	角速度
+Antialias	消除锯齿
+Anywhere	任意位置
+April	四月
+Asymmetric	非对称
+August	八月
+Auto Detect	自动检测
+Automatic Reduction	自动减少
+Average	平均
+Away From Center	远离中心
+Background	背景
+Background Only	仅背景
+Background RGB	背景 RGB
+Balanced Colored Red Blue	平衡彩色红蓝
+Balanced Red Blue LR	平衡红蓝左右
+Balanced Red Green LR	平衡红绿左右
+Behind	后面
+Below Normal	低于正常
+Best	最佳
+Better	更好
+Bevel	斜面
+Bezier	贝塞尔
+Bicubic	双三次
+Birth	生成
+Black And White	黑白
+Black Matte	黑色遮罩
+Blending Matte	混合遮罩
+Bloat	膨胀
+Block	块
+Block Above	上方块
+Block Below	下方块
+Both	两者
+Bottom Left Corner	左下角
+Bottom Left to Top Right	左下到右上
+Bottom Right Corner	右下角
+Bottom Right to Top Left	右下到左上
+Bottom to Top	下到上
+Bottom → Top	下 → 上
+Bouncy	弹跳
+Boxer	拳击手
+Breaking	破碎
+Brightest	最亮
+Brute Force-Slow-Every Pixel	暴力搜索-慢-每像素
+Bubble Velocity	气泡速度
+Bubblegum	泡泡糖
+Built-in (EffectCraft minimal)	内置 (EffectCraft 精简)
+Bulge	凸起
+Bulge Smoother	凸起更平滑
+Bunched	成束
+Butt	平头
+Camera Point of Interest	摄像机兴趣点
+Camera Zoom Plane	摄像机变焦平面
+Center & Left	中心和左侧
+Center & Right	中心和右侧
+Center Gradient	中心渐变
+Center Map	中心贴图
+Center Texture	中心纹理
+Centered	居中
+Centered Edge	居中边缘
+Checker Flip	棋盘翻转
+Checker Flip H	棋盘水平翻转
+Checker Flip V	棋盘垂直翻转
+Chroma	色度
+Circle	圆形
+Clamp	钳制
+Classic UI	经典界面
+Clockwise	顺时针
+Clone	仿制
+Coarse 16mm	粗糙 16mm
+Color & Alpha	颜色和 Alpha
+Color Burn	颜色加深
+Color Channels	颜色通道
+Color Correction Mask	颜色校正蒙版
+Color Dodge	颜色减淡
+Color Only	仅颜色
+Color composite	颜色合成
+Color shape cutout	颜色形状抠图
+Color/Black	颜色/黑色
+Color/Gray	颜色/灰色
+Colour	颜色
+Colour Correction Edges	颜色校正边缘
+Columns Follows Rows	列跟随行
+Combined Matte	组合遮罩
+Comp Camera	合成摄像机
+Compensation Samples	补偿采样
+Composite In Back	在后面合成
+Composite In Front	在前面合成
+Compress Range	压缩范围
+Constant	恒定
+Constant Length	恒定长度
+Contrast Differences	对比度差值
+Corner Point	边角点
+Corrected Layer	校正后的图层
+Corrected Matte	校正后的遮罩
+Corrected Matte Partial A	校正后的遮罩部分 A
+Corrected Matte Partial B	校正后的遮罩部分 B
+Corrected Source	校正后的源
+Counterclockwise	逆时针
+Crisp	清晰
+Cross Displacement	交叉置换
+Crossfade	交叉淡化
+Crystallize	晶格化
+Crystallize HQ	晶格化 HQ
+Crystals	晶体
+Crystals HQ	晶体 HQ
+Cube-map 4:3	立方体贴图 4:3
+Cube-map EAC 3:2	立方体贴图 EAC 3:2
+Cube-map Facebook 3:2	立方体贴图 Facebook 3:2
+Cube-map GearVR 6:1	立方体贴图 GearVR 6:1
+Cube-map Pano2VR 3:2	立方体贴图 Pano2VR 3:2
+Cut	剪切
+Cutout	抠图
+Cyan	青色
+Darken	变暗
+Darken Only	仅变暗
+Darkest	最暗
+Decagon	十边形
+December	十二月
+Default Bubble	默认气泡
+Diagonal	对角线
+Difference	差值
+Digital	数字
+Direction Center	方向中心
+Direction Fading	方向淡化
+Discrete	离散
+Dishwater	洗碗水
+Displace Horizontal	水平置换
+Distant Light	远处光线
+Distant Source	远处源
+Doors	门
+Draft + Flow Map	草稿 + 流动贴图
+Duotone	双色调
+Each Frame	每一帧
+Each Stroke	每一描边
+Edge Detect-Fast-May Miss Pixels	边缘检测-快速-可能漏像素
+Edge Only	仅边缘
+Edges	边缘
+Effect Light	效果光线
+Effects & Masks	效果和蒙版
+Enhanced Reduction	增强减少
+Equirectangular 2:1	等距柱状 2:1
+Even	偶数
+Exclusion	排除
+Expand Range	扩展范围
+Extreme	极端
+Fade	淡化
+Fade Inwards	向内淡化
+Fade Outwards	向外淡化
+Fading Zoom	淡化变焦
+February	二月
+Fewer Segments	较少段数
+Fill & Edges	填充和边缘
+Fill Only	仅填充
+Film	胶片
+Final Output	最终输出
+Final Result	最终结果
+Fine 35mm	精细 35mm
+Fire	火焰
+First Comp Light	第一个合成灯光
+Fisheye (FullDome)	鱼眼 (全穹顶)
+Fixed	固定
+Fixed Angle of View	固定视角
+Flat	平坦
+Flow Field	流场
+Flower	花
+Foreground Only	仅前景
+Forward	向前
+Frame Mix	帧混合
+Free	自由
+Friday	星期五
+Front & Back Page	正面和背面页面
+Front Page	正面页面
+Full Off	完全关闭
+Full On	完全开启
+Fuzz	绒毛
+Glass Edge	玻璃边缘
+Glue Only	仅胶水
+Gradient Force	渐变力
+Gradient Velocity	渐变速度
+Gray	灰色
+HLS to RGB	HLS 到 RGB
+Half On	半开启
+Hard Clip	硬限幅
+Hard Colour	硬颜色
+Hard Light	强光
+Height Map	高度贴图
+Heptagon	七边形
+Hexagon	六边形
+High	高
+High Pass	高通
+High Quality (slower)	高品质 (较慢)
+Horizontal & Vertical	水平和垂直
+Horizontal and Vertical	水平和垂直
+Hue & Lightness	色相和明度
+Hue & Saturation	色相和饱和度
+Hue Cycle	色相循环
+Hue Wheel	色相轮
+Hue, Lightness & Saturation	色相、明度和饱和度
+Ice	冰
+Image Contours	图像轮廓
+In Back	在后面
+Including Alpha	包括 Alpha
+Independent	独立
+Individual Channels	单独通道
+Inside	内部
+Inside Edge	内边缘
+Intense	强烈
+Interlace Upper L Lower R	交错左上右下
+Intermediate Result	中间结果
+Intersect	相交
+Inverse	反转
+Inverted Alpha	反转 Alpha
+Inverted Luminance	反转明亮度
+Item 1	项目 1
+Item 2	项目 2
+Item 3	项目 3
+January	一月
+Joint	关节
+July	七月
+Jumpy	跳跃
+June	六月
+Just Horizontal	仅水平
+Just Vertical	仅垂直
+Keep Colors	保留颜色
+Key Colors	键控颜色
+Key Out Brighter	键控较亮
+Key Out Darker	键控较暗
+Key Out Dissimilar	键控不相似
+Key Out Safe	键控安全
+Key Out Similar	键控相似
+Key Out Unsafe	键控不安全
+Kinetic Friction	动摩擦
+Lab	Lab
+Large	大
+Last Stroke Only	仅最后描边
+Layer Source	图层源
+Layer Source & Paint	图层源和绘画
+Left Edge	左边缘
+Left to Right	左到右
+Left → Right	左 → 右
+Less Stiff	较不僵硬
+Levels	色阶
+Light Only	仅光线
+Lighten	变亮
+Lighten Only	仅变亮
+Lightness Gradient	明度渐变
+Lightness Of Result	结果明度
+Line	线条
+Linear	线性
+Linear Ramp	线性渐变
+Linear to Log	线性到对数
+Liquid	液体
+Local Differences	局部差值
+Log to Linear	对数到线性
+Log to Log	对数到对数
+Loose	松散
+Low	低
+Low Pass	低通
+Luma	亮度
+Luma Matte	亮度遮罩
+Luminescent Premul	发光预乘
+Luminosity	明亮度
+Magenta	洋红
+Makes Layer Transparent	使图层透明
+Manual	手动
+March	三月
+Marilyn	Marilyn
+Mask 1	蒙版 1
+Mask 10	蒙版 10
+Mask 2	蒙版 2
+Mask 3	蒙版 3
+Mask 4	蒙版 4
+Mask 5	蒙版 5
+Mask 6	蒙版 6
+Mask 7	蒙版 7
+Mask 8	蒙版 8
+Mask 9	蒙版 9
+Mask/Path	蒙版/路径
+Mass	质量
+Material ID	材质 ID
+Matte	遮罩
+Max	最大值
+Max 2X	最大 2X
+Max 4X	最大 4X
+Max Of Result	结果最大值
+Max RGB	最大 RGB
+Maximum	最大值
+Maximum Then Minimum	先最大值后最小值
+May	五月
+Medium	中
+Milky	乳白
+Min	最小值
+Min RGB	最小 RGB
+Minimum	最小值
+Minimum Then Maximum	先最小值后最大值
+Mirrored	镜像
+Miter	斜接
+Mixed Crystals HQ	混合晶体 HQ
+Monday	星期一
+Mono	单声道
+Monochrome High Speed	单色高速
+Monoscopic	单目
+Mostly Flat Scene	以平坦为主的场景
+Multichannel	多通道
+Multiply	正片叠底
+NTSC	NTSC
+Natural	自然
+Nearest	最近
+Negative	负
+No Clamp	不钳制
+No Motion	无运动
+Noise Samples	噪点采样
+Nonagon	九边形
+Normal	正常
+November	十一月
+Object ID	对象 ID
+Octagon	八边形
+October	十月
+Off for 32 bpc Color	32 bpc 颜色时关闭
+Omni	全向
+On	开启
+On Original Image	在原始图像上
+On Top	在顶部
+On Transparent	在透明上
+Once	一次
+Operates On Color Only	仅在颜色上操作
+Opposing	相对
+Or	或
+Original	原始
+Original Colors	原始颜色
+Outside	外部
+Outside Edge	外边缘
+Over	在上方
+Over Layer	在图层上方
+Over Under	上下
+Overlay Edge	叠加边缘
+PAL	PAL
+Paint On Black	在黑色上绘画
+Paint On Original Image	在原始图像上绘画
+Paint On Transparent	在透明上绘画
+Paint On White	在白色上绘画
+Paint Only	仅绘画
+Pastel Cycle	粉彩循环
+Pentagon	五边形
+Pentone	五色调
+Perceptual	感知
+Perpendicular	垂直
+Photocopy	影印
+Photocopy Color	影印颜色
+Photoshop Style	Photoshop 样式
+Physical Orientation	物理方向
+Pieces	碎片
+Pillow	枕形
+Pin All	固定全部
+Pin All Locked	固定全部锁定
+Pin Bottom	固定底部
+Pin Bottom Locked	固定底部锁定
+Pin Horizontal	固定水平
+Pin Horizontal Locked	固定水平锁定
+Pin Left	固定左侧
+Pin Left Locked	固定左侧锁定
+Pin Right	固定右侧
+Pin Right Locked	固定右侧锁定
+Pin Top	固定顶部
+Pin Top Locked	固定顶部锁定
+Pin Vertical	固定垂直
+Pin Vertical Locked	固定垂直锁定
+Pixel Motion	像素运动
+Plates	板片
+Plates HQ	板片 HQ
+Point Light	点光源
+Point Source	点源
+Polar to Rect	极坐标到矩形
+Polarize	极化
+Position, Rotate XYZ	位置、旋转 XYZ
+Position, Rotate XZY	位置、旋转 XZY
+Position, Rotate YXZ	位置、旋转 YXZ
+Position, Rotate YZX	位置、旋转 YZX
+Position, Rotate ZXY	位置、旋转 ZXY
+Position, Rotate ZYX	位置、旋转 ZYX
+Position, Scale, Rotation	位置、缩放、旋转
+Positive	正
+Preserve Length	保留长度
+Probe	探针
+Projecting	投影
+Pucker	收缩
+RGB to HLS	RGB 到 HLS
+RGB to YUV	RGB 到 YUV
+RGBA	RGBA
+Radial	径向
+Radial Ramp	径向渐变
+Ramp Blue	渐变蓝色
+Ramp Grayscale	渐变灰度
+Ramp Green	渐变绿色
+Ramp Red	渐变红色
+Random	随机
+Random Valued	随机值
+Raw	原始
+Reconstruction	重建
+Rect to Polar	矩形到极坐标
+Rectangular	矩形
+Red Blue LR	红蓝左右
+Red Green LR	红绿左右
+Reduce Luminance	降低明亮度
+Reduce Saturation	降低饱和度
+Reflect	反射
+Reflected	反射
+Refracting	折射
+Regular	常规
+Relative	相对
+Relative Colorimetric	相对色度
+Relative Random	相对随机
+Rendered	已渲染
+Repeat	重复
+Reveal Original Image	显示原始图像
+Revert	恢复
+Right Edge	右边缘
+Right to Left	右到左
+Right → Left	右 → 左
+Ring	圆环
+RoboJaw	RoboJaw
+Rotate Fading	旋转淡化
+Rotate XYZ, Position	旋转 XYZ、位置
+Rotate XZY, Position	旋转 XZY、位置
+Rotate YXZ, Position	旋转 YXZ、位置
+Rotate YZX, Position	旋转 YZX、位置
+Rotate ZXY, Position	旋转 ZXY、位置
+Rotate ZYX, Position	旋转 ZYX、位置
+Rotated	已旋转
+Roughen	粗糙化
+Roughen Color	粗糙化颜色
+Round	圆形
+Rounded	圆角
+Rusty	锈蚀
+Rusty Color	锈蚀颜色
+SMPTE HH:MM:SS:FF	SMPTE HH:MM:SS:FF
+Salt-and-Pepper	椒盐
+Same Number of Segments	相同段数
+Saturation 1	饱和度 1
+Saturation 2	饱和度 2
+Saturday	星期六
+Saw	锯齿
+Sawtooth	锯齿波
+Sawtooth A>B	锯齿波 A>B
+Sawtooth B>A	锯齿波 B>A
+Sawtooth In	锯齿波入
+Sawtooth Out	锯齿波出
+Scale Speed	缩放速度
+Screen	滤色
+Screen Matte	屏幕遮罩
+Screen Subtract	屏幕减去
+Selected Contour	所选轮廓
+Self	自身
+Semi-Linear	半线性
+Semicircle	半圆
+September	九月
+Set	设置
+Setting To Color	设置为颜色
+Shape cutout	形状抠图
+Sharp	锐利
+Shift Pixels	偏移像素
+Side A	A 面
+Side A & B	A 面和 B 面
+Side B	B 面
+Silhouette Alpha	轮廓 Alpha
+Silhouette Luma	轮廓亮度
+Sine	正弦
+Single Channel	单通道
+Single Frame	单帧
+Single Mask	单个蒙版
+Size & Feather To Magnification	大小和羽化随放大倍数
+Size & Hardness	大小和硬度
+Size To Magnification	大小随放大倍数
+Skip Empty	跳过空
+Slice	切片
+Small	小
+Smart Limit	智能限制
+Smooth Motion	平滑运动
+Smooth Noise	平滑噪点
+Soft	柔和
+Soft Clamp	柔和钳制
+Soft Clip	柔和限幅
+Soft Colour	柔和颜色
+Soft Light	柔光
+Soft Linear	柔和线性
+Soft Solid	柔和纯色
+Solarize	曝光过度
+Solid Color	纯色
+Solid New on Top	新纯色在上
+Solid Old on Top	旧纯色在上
+Source Only	仅源
+Specify Angle of View	指定视角
+Sphere-map	球面贴图
+Spherical	球面
+Spikes	尖刺
+Spiky	尖刺状
+Spit	喷吐
+Spline	样条
+Square	方形
+Squared	平方
+Squared Animation	平方动画
+Squared Random	平方随机
+Stabilize Only	仅稳定
+Stabilize Target Layer	稳定目标图层
+Stabilize This Layer	稳定此图层
+Stabilize, Crop	稳定、裁剪
+Stabilize, Crop, Auto-scale	稳定、裁剪、自动缩放
+Stabilize, Synthesize Edges	稳定、合成边缘
+Standard	标准
+Starlish	星形
+Static	静态
+Static Friction	静摩擦
+Static Plates	静态板片
+Static Plates HQ	静态板片 HQ
+Status	状态
+Stencil	模板
+Stencil Alpha	模板 Alpha
+Stencil Luma	模板亮度
+Stereo - Over/Under	立体 - 上下
+Stereo - Side by Side	立体 - 并排
+Stereo Pair (Left & Right)	立体对 (左右)
+Stereo Pair (Side by Side)	立体对 (并排)
+Stiff	僵硬
+Straight Color	直接颜色
+Straight Zoom	直接变焦
+Stretch Gradient to Fit	拉伸渐变以适配
+Stretch Texture to Fit	拉伸纹理以适配
+Stretch to Fit	拉伸以适配
+Strike	击打
+Strings	弦
+Stroke Only	仅描边
+Subspace Warp	子空间变形
+Subtract	相减
+Sunday	星期日
+Super Fluid	超流体
+Surface Normals	表面法线
+Symmetric	对称
+Taper Back	向后锥形
+Taper Both	两端锥形
+Taper Front	向前锥形
+Tetrahedral	四面体
+Texture UV	纹理 UV
+Textured Polygon	纹理多边形
+Textured Square	纹理方形
+Thaw	融化
+Thickness & Feather * Radius	厚度与羽化 * 半径
+Thickness * Radius	厚度 * 半径
+Thursday	星期四
+Tile Gradient	平铺渐变
+Tile Map	平铺贴图
+Tile Texture	平铺纹理
+Tiled	平铺
+Tint Only	仅色调
+Tinted Layer	着色图层
+Top Left Corner	左上角
+Top Left to Bottom Right	左上到右下
+Top Right Corner	右上角
+Top Right to Bottom Left	右上到左下
+Top to Bottom	上到下
+Top → Bottom	上 → 下
+Torque	扭矩
+Toward Center	朝向中心
+Transforming To Color	变换为颜色
+Transparent	透明
+Triangle	三角形
+Triangle A>B>A	三角波 A>B>A
+Triangle B>A>B	三角波 B>A>B
+Tripod Pan	三脚架平移
+Tritone	三色调
+Tube	管状
+Tubular	管状
+Tuesday	星期二
+Turbulent	湍流
+Turbulent Sharp	湍流锐利
+Turbulent Smoother	湍流更平滑
+Twirl Clockwise	顺时针扭转
+Twirl Counterclockwise	逆时针扭转
+Twist	扭曲
+Twist Smoother	扭曲更平滑
+Twisting	扭曲
+Two-Way Strike	双向击打
+Typical	典型
+Ultra	超高
+Uncircle	取消圆形
+Unclamped RGB	未钳制 RGB
+Uncorrected Matte	未校正遮罩
+Uncorrected Matte Partial A	未校正遮罩部分 A
+Uncorrected Matte Partial B	未校正遮罩部分 B
+Under	在下方
+Unfold	展开
+Uniform	均匀
+Uniform Animation	均匀动画
+Uniform Random	均匀随机
+Universe	宇宙
+Unlimited	无限制
+Use Project Setting	使用项目设置
+User Defined	用户定义
+Using Chroma	使用色度
+Using Hue	使用色相
+Using RGB	使用 RGB
+Value	值
+Variable Zoom	可变变焦
+Vertical Cross	垂直交叉
+Video Noise	视频噪点
+Vintage 8mm	复古 8mm
+Warp	变形
+Waves	波浪
+Wednesday	星期三
+Wheel	轮
+White Noise	白噪点
+White/Black	白色/黑色
+Whole Frames	整帧
+Width & Height Sliders	宽度和高度滑块
+Width Slider	宽度滑块
+Wireframe + Forces	线框 + 力
+Wireframe Front View	线框前视图
+Wireframe Front View + Forces	线框前视图 + 力
+Wireframe Preview	线框预览
+Wrap	环绕
+Wrap Back	向后环绕
+Write On	书写
+X	X
+X Axis	X 轴
+X Force	X 力
+X Speed	X 速度
+X, Y, Z	X, Y, Z
+X, Z, Y	X, Z, Y
+XY	XY
+XY Axis	XY 轴
+XYZ Axis	XYZ 轴
+XZ	XZ
+XZ Axis	XZ 轴
+Xor	异或
+Y	Y
+Y Axis	Y 轴
+Y Force	Y 力
+Y Speed	Y 速度
+Y, X, Z	Y, X, Z
+Y, Z, X	Y, Z, X
+YUV	YUV
+YUV to RGB	YUV 到 RGB
+YZ	YZ
+YZ Axis	YZ 轴
+Yellow	黄色
+Z	Z
+Z Axis	Z 轴
+Z, X, Y	Z, X, Y
+Z, Y, X	Z, Y, X
+Z-Depth	Z 深度
+Zero	零
+alpha	alpha
+blackPoint	blackPoint
+blacks	blacks
+blendWithOriginal	blendWithOriginal
+bloat	bloat
+blue	blue
+blues	blues
+channelBalance	channelBalance
+channelNoiseReduction	channelNoiseReduction
+chromaSuppression	chromaSuppression
+cleanSolidAreas	cleanSolidAreas
+clone	clone
+cyans	cyans
+ec.3d.channelextract	ec.3d.channelextract
+ec.3d.cryptomatte	ec.3d.cryptomatte
+ec.3d.depthmatte	ec.3d.depthmatte
+ec.3d.depthoffield	ec.3d.depthoffield
+ec.3d.extractor	ec.3d.extractor
+ec.3d.fog3d	ec.3d.fog3d
+ec.3d.identifier	ec.3d.identifier
+ec.3d.idmatte	ec.3d.idmatte
+ec.color.ociocolorspace	ec.color.ociocolorspace
+ec.color.ociodisplay	ec.color.ociodisplay
+ec.transition.ccglasswipe	ec.transition.ccglasswipe
+ec.transition.ccimagewipe	ec.transition.ccimagewipe
+ec.transition.ccjaws	ec.transition.ccjaws
+ec.transition.cclinesweep	ec.transition.cclinesweep
+ec.transition.cctwister	ec.transition.cctwister
+ec.transition.ccwarpomatic	ec.transition.ccwarpomatic
+fillAndStroke/	fillAndStroke/
+format/	format/
+freeze	freeze
+green	green
+greens	greens
+intensity	intensity
+k1	k1
+k2	k2
+k3	k3
+k4	k4
+k5	k5
+k6	k6
+k7	k7
+k8	k8
+k9	k9
+magentas	magentas
+midPoint	midPoint
+neutrals	neutrals
+noiseReductionSettings/channelNoiseReduction/blueNoiseReduction	noiseReductionSettings/channelNoiseReduction/blueNoiseReduction
+noiseReductionSettings/channelNoiseReduction/greenNoiseReduction	noiseReductionSettings/channelNoiseReduction/greenNoiseReduction
+noiseReductionSettings/channelNoiseReduction/redNoiseReduction	noiseReductionSettings/channelNoiseReduction/redNoiseReduction
+noiseSamplePoints	noiseSamplePoints
+noiseSizeBias	noiseSizeBias
+pucker	pucker
+reconstruction	reconstruction
+red	red
+reds	reds
+reflection	reflection
+sampling/intensity/intensity1	sampling/intensity/intensity1
+sampling/intensity/intensity10	sampling/intensity/intensity10
+sampling/intensity/intensity2	sampling/intensity/intensity2
+sampling/intensity/intensity3	sampling/intensity/intensity3
+sampling/intensity/intensity4	sampling/intensity/intensity4
+sampling/intensity/intensity5	sampling/intensity/intensity5
+sampling/intensity/intensity6	sampling/intensity/intensity6
+sampling/intensity/intensity7	sampling/intensity/intensity7
+sampling/intensity/intensity8	sampling/intensity/intensity8
+sampling/intensity/intensity9	sampling/intensity/intensity9
+sampling/noiseSamplePoints/point1	sampling/noiseSamplePoints/point1
+sampling/noiseSamplePoints/point10	sampling/noiseSamplePoints/point10
+sampling/noiseSamplePoints/point2	sampling/noiseSamplePoints/point2
+sampling/noiseSamplePoints/point3	sampling/noiseSamplePoints/point3
+sampling/noiseSamplePoints/point4	sampling/noiseSamplePoints/point4
+sampling/noiseSamplePoints/point5	sampling/noiseSamplePoints/point5
+sampling/noiseSamplePoints/point6	sampling/noiseSamplePoints/point6
+sampling/noiseSamplePoints/point7	sampling/noiseSamplePoints/point7
+sampling/noiseSamplePoints/point8	sampling/noiseSamplePoints/point8
+sampling/noiseSamplePoints/point9	sampling/noiseSamplePoints/point9
+shiftPixels	shiftPixels
+sourceFrame	sourceFrame
+sourceLayer1	sourceLayer1
+sourceLayer2	sourceLayer2
+sourceLayer3	sourceLayer3
+sourceLayer4	sourceLayer4
+thaw	thaw
+turbulence	turbulence
+twirlClockwise	twirlClockwise
+twirlCounterclockwise	twirlCounterclockwise
+warp	warp
+whitePoint	whitePoint
+whites	whites
+yellows	yellows
+z = z^2 + c	z = z^2 + c
+z = z^3 + c	z = z^3 + c
+z = z^4 + c	z = z^4 + c

@@ -38,7 +38,7 @@
       "upstream_repo": "storytold/lightcraft",
       "upstream_version": "0.23.0",
       "package": "com.xiaojie.artcraft.lightcraft",
-      "status": "pending_adapter",
+      "status": "adapter_pilot_unverified",
       "asset": "LightCraft-0.23.0-zh50-arm64.apk",
       "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/LightCraft-0.23.0-zh50-arm64.apk"
     },
@@ -59,7 +59,7 @@
       "upstream_repo": "storytold/effectcraft",
       "upstream_version": "0.26.0",
       "package": "com.xiaojie.artcraft.effectcraft",
-      "status": "pending_adapter",
+      "status": "adapter_pilot_unverified",
       "asset": "EffectCraft-0.26.0-zh50-arm64.apk",
       "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/EffectCraft-0.26.0-zh50-arm64.apk"
     },
@@ -80,7 +80,7 @@
       "upstream_repo": "storytold/figcraft",
       "upstream_version": "0.20.0",
       "package": "com.xiaojie.artcraft.figcraft",
-      "status": "pending_adapter",
+      "status": "adapter_pilot_unverified",
       "asset": "FigCraft-0.20.0-zh50-arm64.apk",
       "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/FigCraft-0.20.0-zh50-arm64.apk"
     },
@@ -122,7 +122,7 @@
       "upstream_repo": "storytold/cadcraft",
       "upstream_version": "0.22.1",
       "package": "com.xiaojie.artcraft.cadcraft",
-      "status": "pending_adapter",
+      "status": "adapter_pilot_unverified",
       "asset": "CADCraft-0.22.1-zh50-arm64.apk",
       "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/CADCraft-0.22.1-zh50-arm64.apk"
     },
@@ -153,7 +153,7 @@
       "upstream_repo": "storytold/texturecraft",
       "upstream_version": "0.7.4",
       "package": "com.xiaojie.artcraft.texturecraft",
-      "status": "pending_adapter",
+      "status": "adapter_pilot_unverified",
       "asset": "TextureCraft-0.7.4-zh50-arm64.apk",
       "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/TextureCraft-0.7.4-zh50-arm64.apk"
     },
