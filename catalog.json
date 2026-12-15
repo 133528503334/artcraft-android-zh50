@@ -38,9 +38,10 @@
       "upstream_repo": "storytold/lightcraft",
       "upstream_version": "0.23.0",
       "package": "com.xiaojie.artcraft.lightcraft",
-      "status": "adapter_pilot_unverified",
+      "status": "published",
       "asset": "LightCraft-0.23.0-zh50-arm64.apk",
-      "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/LightCraft-0.23.0-zh50-arm64.apk"
+      "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/LightCraft-0.23.0-zh50-arm64.apk",
+      "note": "zh50-latest asset 199623266 B; pilot signing (uninstall first on signature mismatch); original icon; device verification pending; zh-Hans catalog 2534+338; full craft-fonts embed (large APK); no file picker; demo library seeded"
     },
     {
       "id": "pdfcraft",
@@ -59,9 +60,10 @@
       "upstream_repo": "storytold/effectcraft",
       "upstream_version": "0.26.0",
       "package": "com.xiaojie.artcraft.effectcraft",
-      "status": "adapter_pilot_unverified",
+      "status": "published",
       "asset": "EffectCraft-0.26.0-zh50-arm64.apk",
-      "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/EffectCraft-0.26.0-zh50-arm64.apk"
+      "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/EffectCraft-0.26.0-zh50-arm64.apk",
+      "note": "zh50-latest asset 55419491 B; pilot signing (uninstall first on signature mismatch); original icon; device verification pending; zh completed by us: +2654 rows injected (panel/params/groups/popup), placeholder parity checked; LXGW WenKai Lite Hans; no file picker/audio/SAM2 in pilot"
     },
     {
       "id": "designcraft",
@@ -80,9 +82,10 @@
       "upstream_repo": "storytold/figcraft",
       "upstream_version": "0.20.0",
       "package": "com.xiaojie.artcraft.figcraft",
-      "status": "adapter_pilot_unverified",
+      "status": "published",
       "asset": "FigCraft-0.20.0-zh50-arm64.apk",
-      "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/FigCraft-0.20.0-zh50-arm64.apk"
+      "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/FigCraft-0.20.0-zh50-arm64.apk",
+      "note": "zh50-latest asset 59269728 B; pilot signing (uninstall first on signature mismatch); original icon; device verification pending; zh-Hans 2216/2352 (94.2% draft); Noto Sans CJK SC embedded; no file picker/collab in pilot"
     },
     {
       "id": "wordcraft",
@@ -122,9 +125,10 @@
       "upstream_repo": "storytold/cadcraft",
       "upstream_version": "0.22.1",
       "package": "com.xiaojie.artcraft.cadcraft",
-      "status": "adapter_pilot_unverified",
+      "status": "published",
       "asset": "CADCraft-0.22.1-zh50-arm64.apk",
-      "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/CADCraft-0.22.1-zh50-arm64.apk"
+      "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/CADCraft-0.22.1-zh50-arm64.apk",
+      "note": "zh50-latest asset 53326432 B; pilot signing (uninstall first on signature mismatch); original icon; device verification pending; zh in-repo 1529 rows; craft-fonts Hans; DWG in-process; no file picker/printer in pilot"
     },
     {
       "id": "gridcraft",
@@ -153,9 +157,10 @@
       "upstream_repo": "storytold/texturecraft",
       "upstream_version": "0.7.4",
       "package": "com.xiaojie.artcraft.texturecraft",
-      "status": "adapter_pilot_unverified",
+      "status": "published",
       "asset": "TextureCraft-0.7.4-zh50-arm64.apk",
-      "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/TextureCraft-0.7.4-zh50-arm64.apk"
+      "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/TextureCraft-0.7.4-zh50-arm64.apk",
+      "note": "zh50-latest asset 46183012 B; pilot signing (uninstall first on signature mismatch); original icon; device verification pending; zh 895+1273 (100% UI strings); full CJK font set (large); exports to app-private Downloads, SAF pending"
     },
     {
       "id": "anicraft",

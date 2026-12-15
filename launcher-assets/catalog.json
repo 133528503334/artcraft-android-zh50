@@ -1,0 +1,166 @@
+{
+  "title": "ArtCraft Launcher",
+  "subtitle": "全套 16 款 · 横屏 · 中文 · 界面50% · 无虚拟键盘 · 返回二次确认",
+  "apps": [
+    {
+      "id": "photocraft",
+      "name": "PhotoCraft",
+      "version": "0.24.6",
+      "size_mb": 320.4,
+      "package": "com.xiaojie.artcraft.photocraft",
+      "status": "待发布",
+      "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/PhotoCraft-0.24.6-zh50-arm64.apk",
+      "desc": "图像编辑"
+    },
+    {
+      "id": "vectorcraft",
+      "name": "VectorCraft",
+      "version": "0.25.3",
+      "size_mb": 366.2,
+      "package": "com.xiaojie.artcraft.vectorcraft",
+      "status": "待发布",
+      "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/VectorCraft-0.25.3-zh50-arm64.apk",
+      "desc": "矢量绘图"
+    },
+    {
+      "id": "filmcraft",
+      "name": "FilmCraft",
+      "version": "0.21.1",
+      "size_mb": 227.0,
+      "package": "com.xiaojie.artcraft.filmcraft",
+      "status": "待发布",
+      "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/FilmCraft-0.21.1-zh50-arm64.apk",
+      "desc": "视频剪辑"
+    },
+    {
+      "id": "lightcraft",
+      "name": "LightCraft",
+      "version": "0.23.0",
+      "size_mb": 190.4,
+      "package": "com.xiaojie.artcraft.lightcraft",
+      "status": "已发布",
+      "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/LightCraft-0.23.0-zh50-arm64.apk",
+      "desc": "照片调色"
+    },
+    {
+      "id": "pdfcraft",
+      "name": "PdfCraft",
+      "version": "0.23.1",
+      "size_mb": 91.9,
+      "package": "com.xiaojie.artcraft.pdfcraft",
+      "status": "已发布",
+      "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/PdfCraft-0.23.1-zh50-arm64.apk",
+      "desc": "PDF编辑"
+    },
+    {
+      "id": "effectcraft",
+      "name": "EffectCraft",
+      "version": "0.26.0",
+      "size_mb": 52.9,
+      "package": "com.xiaojie.artcraft.effectcraft",
+      "status": "已发布",
+      "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/EffectCraft-0.26.0-zh50-arm64.apk",
+      "desc": "特效合成"
+    },
+    {
+      "id": "designcraft",
+      "name": "DesignCraft",
+      "version": "0.22.0",
+      "size_mb": 67.1,
+      "package": "com.xiaojie.artcraft.designcraft",
+      "status": "已发布",
+      "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/DesignCraft-0.22.0-zh50-arm64.apk",
+      "desc": "平面排版"
+    },
+    {
+      "id": "figcraft",
+      "name": "FigCraft",
+      "version": "0.20.0",
+      "size_mb": 56.5,
+      "package": "com.xiaojie.artcraft.figcraft",
+      "status": "已发布",
+      "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/FigCraft-0.20.0-zh50-arm64.apk",
+      "desc": "界面设计"
+    },
+    {
+      "id": "wordcraft",
+      "name": "WordCraft",
+      "version": "0.21.0",
+      "size_mb": 108.3,
+      "package": "com.xiaojie.artcraft.wordcraft",
+      "status": "已发布",
+      "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/WordCraft-0.21.0-zh50-arm64.apk",
+      "desc": "文档写作"
+    },
+    {
+      "id": "soundcraft",
+      "name": "SoundCraft",
+      "version": "0.21.0",
+      "size_mb": 28.2,
+      "package": "com.xiaojie.artcraft.soundcraft",
+      "status": "已发布",
+      "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/SoundCraft-0.21.0-zh50-arm64.apk",
+      "desc": "音频编辑"
+    },
+    {
+      "id": "deckcraft",
+      "name": "DeckCraft",
+      "version": "0.20.0",
+      "size_mb": 188.5,
+      "package": "com.xiaojie.artcraft.deckcraft",
+      "status": "待发布",
+      "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/DeckCraft-0.20.0-zh50-arm64.apk",
+      "desc": "演示文稿"
+    },
+    {
+      "id": "cadcraft",
+      "name": "CADCraft",
+      "version": "0.22.1",
+      "size_mb": 50.9,
+      "package": "com.xiaojie.artcraft.cadcraft",
+      "status": "已发布",
+      "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/CADCraft-0.22.1-zh50-arm64.apk",
+      "desc": "CAD制图"
+    },
+    {
+      "id": "gridcraft",
+      "name": "GridCraft",
+      "version": "0.20.0",
+      "size_mb": 23.5,
+      "package": "com.xiaojie.artcraft.gridcraft",
+      "status": "已发布",
+      "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/GridCraft-0.20.0-zh50-arm64.apk",
+      "desc": "电子表格"
+    },
+    {
+      "id": "materialcraft",
+      "name": "MaterialCraft",
+      "version": "0.5.1",
+      "size_mb": 169.3,
+      "package": "com.xiaojie.artcraft.materialcraft",
+      "status": "待发布",
+      "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/MaterialCraft-0.5.1-zh50-arm64.apk",
+      "desc": "材质设计"
+    },
+    {
+      "id": "texturecraft",
+      "name": "TextureCraft",
+      "version": "0.7.4",
+      "size_mb": 44.0,
+      "package": "com.xiaojie.artcraft.texturecraft",
+      "status": "已发布",
+      "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/TextureCraft-0.7.4-zh50-arm64.apk",
+      "desc": "纹理绘制"
+    },
+    {
+      "id": "anicraft",
+      "name": "AniCraft",
+      "version": "0.3.0",
+      "size_mb": 26.4,
+      "package": "com.xiaojie.artcraft.anicraft",
+      "status": "已发布",
+      "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/AniCraft-0.3.0-zh50-arm64.apk",
+      "desc": "2D动画"
+    }
+  ]
+}
