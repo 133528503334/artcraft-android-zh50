@@ -48,10 +48,10 @@
       "upstream_repo": "storytold/pdfcraft",
       "upstream_version": "0.23.1",
       "package": "com.xiaojie.artcraft.pdfcraft",
-      "status": "adapter_pilot_unverified",
+      "status": "published",
       "asset": "PdfCraft-0.23.1-zh50-arm64.apk",
       "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/PdfCraft-0.23.1-zh50-arm64.apk",
-      "note": "Pinned upstream 793bab2 + patches/pdfcraft (new apps/pdfcraft-android crate over ui-egui, zh-hans forced, ui_scale 0.5). CI artifact first, not compiled/device-verified. zh catalog + LXGW WenKai Lite Hans face embedded from pinned craft-i18n/craft-fonts build inputs. No file dialogs in pilot."
+      "note": "zh50-latest asset 96326240 B; pilot signing (uninstall first on signature mismatch); original icon; device verification pending; zh-hans + Hans font embedded; no file dialogs in pilot"
     },
     {
       "id": "effectcraft",
@@ -101,10 +101,10 @@
       "upstream_repo": "storytold/soundcraft",
       "upstream_version": "0.21.0",
       "package": "com.xiaojie.artcraft.soundcraft",
-      "status": "adapter_pilot_unverified",
+      "status": "published",
       "asset": "SoundCraft-0.21.0-zh50-arm64.apk",
       "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/SoundCraft-0.21.0-zh50-arm64.apk",
-      "note": "Pinned upstream 3e19ffd + patches/soundcraft (new apps/soundcraft-android crate over ui-egui, zh-Hans forced, ui_scale 0.5, scale floor 75->50). CI artifact first, not compiled/device-verified. zh catalog compiled in upstream; bundled Noto Sans SC subset reused. No file dialogs, no audio player at startup in pilot."
+      "note": "zh50-latest asset 29618786 B; pilot signing (uninstall first on signature mismatch); original icon; device verification pending; zh-Hans catalog + bundled Noto Sans SC subset; no file dialogs, no audio player at startup in pilot"
     },
     {
       "id": "deckcraft",
