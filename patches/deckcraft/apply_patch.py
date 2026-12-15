@@ -182,9 +182,27 @@ def pct(s):
     return collections.Counter(re.findall(r"%(?:\d+\$)?[sdifouxXeEgGc%]", s))
 
 
+def positional(s):
+    # Unnamed placeholders ({} / {:?} / {:.2} ...) consume format args in
+    # order, so a translation may not reorder them relative to each other
+    # (named {name} and indexed {0} may move freely). Reordering unnamed
+    # ones either swaps values silently or, when the types differ, fails
+    # to compile (CI run 49674974598: {:?} list vs {} name swapped).
+    s2 = s.replace("{{", "").replace("}}", "")
+    out = []
+    for p in re.findall(r"\{[^{}]*\}", s2):
+        if not re.match(r"\{(?:[A-Za-z_][A-Za-z0-9_]*|\d+)(?::[^{}]*)?\}$", p):
+            out.append(p)
+    out += [t for t in re.findall(r"%(?:\d+\$)?[sdifouxXeEgGc%]", s)
+            if "$" not in t]
+    return out
+
+
 for en, zh in catalog.items():
     if placeholders(en) != placeholders(zh) or pct(en) != pct(zh):
         raise SystemExit(f"PLACEHOLDER MISMATCH: {en!r} -> {zh!r}")
+    if positional(en) != positional(zh):
+        raise SystemExit(f"POSITIONAL PLACEHOLDER ORDER: {en!r} -> {zh!r}")
     if ("…" in en) != ("…" in zh):
         raise SystemExit(f"ELLIPSIS MISMATCH: {en!r} -> {zh!r}")
 print(f"catalog: {len(catalog)} rows, placeholder parity OK")

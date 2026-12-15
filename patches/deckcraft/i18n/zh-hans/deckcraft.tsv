@@ -3,7 +3,9 @@
 #   context  usually empty. `@plural`, `@id` and `@msg` mean something to the apps; any other
 #            word is a label that tells apart two meanings of the same English.
 #   escapes  \n  \t  \\  inside a column. `{name}` placeholders must appear in both columns (in any
-#            order), and a trailing "…" in one needs one in the other.
+#            order), and a trailing "…" in one needs one in the other. Unnamed
+#            positional placeholders ({} / {:?}) must keep their relative order:
+#            they consume format arguments in sequence.
 #   @plural  English `one|other`; the translation lists this language's plural forms, `|`-separated.
 #   Lines starting with # and blank lines are ignored. A missing entry shows in English.
 #
@@ -1563,7 +1565,7 @@
 	Opens in PowerPoint and other presentation apps	可在 PowerPoint 和其他演示应用中打开
 	Opens on any device with a PDF viewer	可在任何带 PDF 查看器的设备上打开
 	Open…	打开…
-	option `{o}` is not one of {:?} for `{}`	选项 `{o}` 不是 `{}` 的 {:?} 之一
+	option `{o}` is not one of {:?} for `{}`	选项 `{o}` 不是 {:?} 之一（用于 `{}`）
 	Options	选项
 	Orbit	轨道
 	Order Objects	排列对象
