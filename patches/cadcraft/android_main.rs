@@ -59,7 +59,7 @@ impl eframe::App for AndroidShell {
         false
     }
 
-    fn on_exit(&mut self) {
+    fn on_exit(&mut self, _gl: Option<&eframe::glow::Context>) {
         self.app.cancel_screenshots();
         self.app.shutdown_autosave();
         if let Some(at_exit) = self.app.services.at_exit.take() {

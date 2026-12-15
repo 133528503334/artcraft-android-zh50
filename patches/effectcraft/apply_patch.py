@@ -268,6 +268,12 @@ edit("crates/ui-egui/src/theme.rs", [
 ])
 
 # --- 6. root: relax unsafe forbid ----------------------------------------
+# Android crate enables eframe glow -> on_exit takes the glow context.
+edit("crates/ui-egui/src/app.rs", [
+    ("    fn on_exit(&mut self) {",
+     "    fn on_exit(&mut self, _gl: Option<&eframe::glow::Context>) {"),
+])
+
 edit("Cargo.toml", [('unsafe_code = "forbid"', 'unsafe_code = "deny"')])
 
 # --- 7. install the Android crate ----------------------------------------

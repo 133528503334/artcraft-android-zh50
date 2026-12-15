@@ -103,6 +103,22 @@ edit("crates/ui-egui/src/app.rs", [
      f'let size = if cfg!({WASM}) {{ 1.0 }} else {{ self.session.prefs.ui_scale }};'),
 ])
 
+# Worker stays native-threaded on Android (render_worker not widened),
+# so the wasm-only texture_holds call and browser dropped-file path
+# must stay wasm-only; Android uses the native dropped_bytes.
+edit("crates/ui-egui/src/canvas.rs", [
+    (f"#[cfg({WIDENED})]\n    worker.texture_holds(",
+     '#[cfg(target_arch = "wasm32")]\n    worker.texture_holds('),
+])
+edit("crates/ui-egui/src/open.rs", [
+    (f"#[cfg({WIDENED})]\nuse super::services::browser_can_read;",
+     '#[cfg(target_arch = "wasm32")]\nuse super::services::browser_can_read;'),
+    (f"#[cfg(not({WIDENED}))]\npub(crate) fn dropped_bytes",
+     '#[cfg(not(target_arch = "wasm32"))]\npub(crate) fn dropped_bytes'),
+    (f"#[cfg({WIDENED})]\npub(crate) fn dropped_bytes",
+     '#[cfg(target_arch = "wasm32")]\npub(crate) fn dropped_bytes'),
+])
+
 # --- 2. gate desktop deps -------------------------------------------------
 edit("crates/ui-egui/Cargo.toml", [
     ("[target.'cfg(not(target_arch = \"wasm32\"))'.dependencies]",

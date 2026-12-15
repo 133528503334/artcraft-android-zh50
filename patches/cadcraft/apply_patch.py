@@ -88,6 +88,12 @@ for crate in ("ui-egui", "io"):
     ])
 
 # --- 3. house-rule defaults ----------------------------------------------
+# Autosave is native file I/O (fine on Android); widening gated it out.
+edit("crates/ui-egui/src/autosave.rs", [
+    (f'#[cfg(not({WIDENED}))]\n    pub fn enable_autosave',
+     '#[cfg(not(target_arch = "wasm32"))]\n    pub fn enable_autosave'),
+])
+
 edit("crates/ui-egui/src/lib.rs", [
     ("            interface_language: i18n::Preference::default(),",
      "            interface_language: if cfg!(target_os = \"android\") {\n"
