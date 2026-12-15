@@ -158,9 +158,10 @@
       "upstream_repo": "storytold/AniCraft",
       "upstream_version": "0.3.0",
       "package": "com.xiaojie.artcraft.anicraft",
-      "status": "pending_adapter",
+      "status": "adapter_pilot_unverified",
       "asset": "AniCraft-0.3.0-zh50-arm64.apk",
-      "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/AniCraft-0.3.0-zh50-arm64.apk"
+      "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/AniCraft-0.3.0-zh50-arm64.apk",
+      "note": "Pinned upstream 3466648 + patches/anicraft; CI artifact first, not device-verified. Upstream has no zh catalog yet: UI English until translation + CJK font land."
     }
   ]
 }

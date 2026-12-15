@@ -1,17 +1,24 @@
 name: Build ArtCraft Android (zh50)
 
 # Builds each app from the original author's open source (github.com/storytold)
-# with this repo's own Android shell. No third-party port code or APKs.
-# Manual dispatch first: one app at a time until its adapter is verified,
-# then the full 16-app matrix.
+# with this repo's own patch set + Android shell. No third-party port code.
+# Manual dispatch, one app at a time until its adapter is device-verified.
+# APKs are uploaded as workflow artifacts first; publishing to the
+# zh50-latest Release is opt-in per run (publish input) so an unverified
+# pilot never lands in the launcher's download path by accident.
 
 on:
   workflow_dispatch:
     inputs:
       app:
-        description: App id from catalog.json (or "all")
+        description: App id from catalog.json (or "all" = every app with an adapter)
         required: true
         default: anicraft
+      publish:
+        description: Also publish APKs to the zh50-latest Release
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: write
@@ -19,22 +26,67 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
+
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: "17"
-      - name: Set up Rust (aarch64-linux-android)
-        uses: dtolnay/rust-toolchain@stable
+
+      # Upstream rust-version = 1.95; pin a toolchain that satisfies it
+      # instead of floating stable.
+      - name: Set up Rust 1.95 (aarch64-linux-android)
+        uses: dtolnay/rust-toolchain@1.95.0
         with:
           targets: aarch64-linux-android
-      - name: Set up Android SDK/NDK
+
+      - name: Cache cargo registry + build
+        uses: Swatinem/rust-cache@v2
+        with:
+          key: ${{ inputs.app }}-arm64
+          workspaces: upstream/anicraft -> target
+
+      - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+
+      - name: Install SDK platform, build-tools and NDK r28
+        run: |
+          yes | sdkmanager --licenses >/dev/null || true
+          sdkmanager "platforms;android-35" "build-tools;35.0.0" "ndk;28.2.13676358"
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/28.2.13676358" >> "$GITHUB_ENV"
+
+      - name: Install cargo-ndk
+        run: cargo install cargo-ndk --locked
+
       - name: Build selected app(s)
-        run: bash scripts/build-app.sh "${{ inputs.app }}"
-      - name: Publish APKs to Release
+        env:
+          # Optional stable signing key (base64 keystore). Without it the
+          # build uses a throwaway pilot key — fine for an artifact,
+          # NOT for a Release users update from.
+          KEYSTORE_B64: ${{ secrets.ZH50_KEYSTORE_B64 }}
+          KEYSTORE_PASS: ${{ secrets.ZH50_KEYSTORE_PASS }}
+          KEYSTORE_ALIAS: ${{ secrets.ZH50_KEYSTORE_ALIAS }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/zh50.keystore"
+            export KEYSTORE="$RUNNER_TEMP/zh50.keystore"
+            export KEYSTORE_PASS="${KEYSTORE_PASS:-android}"
+            export KEYSTORE_ALIAS="${KEYSTORE_ALIAS:-artcraft}"
+          fi
+          bash scripts/build-app.sh "${{ inputs.app }}"
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: zh50-${{ inputs.app }}-apk
+          path: output/*.apk
+          if-no-files-found: error
+
+      - name: Publish APKs to Release (opt-in)
+        if: ${{ inputs.publish }}
         uses: softprops/action-gh-release@v2
         with:
           tag_name: zh50-latest

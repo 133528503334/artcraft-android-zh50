@@ -2,22 +2,24 @@ package __PACKAGE__;
 
 import android.app.AlertDialog;
 import android.app.NativeActivity;
+import android.content.Context;
 import android.content.DialogInterface;
 import android.content.pm.ActivityInfo;
 import android.os.Bundle;
-import android.util.DisplayMetrics;
 import android.view.KeyEvent;
 import android.view.WindowManager;
+import android.view.inputmethod.InputMethodManager;
 
 import java.util.Locale;
 
 /**
  * Our own Android shell for an upstream ArtCraft (storytold) egui/eframe app.
- * The app itself is built unchanged from the original author's open source;
- * this shell only supplies the Android activity and the house rules:
- * sensor landscape, default Simplified Chinese, interface at 50% (display
- * density halved before the native library loads), virtual keyboard never
- * shown, and back (key or edge-swipe gesture) requiring exit confirmation.
+ * The app itself is built from the original author's open source with our
+ * patch set; this shell supplies the Android activity and the house rules:
+ * sensor landscape, default Simplified Chinese, virtual keyboard blocked,
+ * and back (key or edge-swipe gesture) requiring exit confirmation.
+ * Interface 50% is set in the Rust patch (prefs ui_scale default 0.5):
+ * winit reads native density, so Java DisplayMetrics tricks don't reach it.
  * Bottom-swipe home is a system gesture and cannot be intercepted.
  */
 public class __CLASS__ extends NativeActivity {
@@ -26,12 +28,6 @@ public class __CLASS__ extends NativeActivity {
         // Default Simplified Chinese, before NativeActivity loads the Rust lib.
         Locale.setDefault(new Locale("zh", "CN"));
 
-        // Interface 50%: halve the display density the UI scales from.
-        DisplayMetrics metrics = getResources().getDisplayMetrics();
-        metrics.density *= 0.5f;
-        metrics.scaledDensity *= 0.5f;
-        metrics.densityDpi /= 2;
-
         super.onCreate(savedInstanceState);
 
         setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE);
@@ -39,6 +35,33 @@ public class __CLASS__ extends NativeActivity {
         getWindow().setSoftInputMode(
                 WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN
                         | WindowManager.LayoutParams.SOFT_INPUT_ADJUST_NOTHING);
+        hideSoftKeyboard();
+    }
+
+    @Override
+    public void onWindowFocusChanged(boolean hasFocus) {
+        super.onWindowFocusChanged(hasFocus);
+        if (hasFocus) {
+            // egui-winit may ask for the IME when a text field gains focus;
+            // the house rule blocks the virtual keyboard, so hide it again.
+            // (Needs on-device verification; text entry is via hardware
+            // keyboard / paste in this build.)
+            hideSoftKeyboard();
+        }
+    }
+
+    private void hideSoftKeyboard() {
+        try {
+            InputMethodManager imm = (InputMethodManager)
+                    getSystemService(Context.INPUT_METHOD_SERVICE);
+            if (imm != null && getWindow() != null
+                    && getWindow().getDecorView() != null) {
+                imm.hideSoftInputFromWindow(
+                        getWindow().getDecorView().getWindowToken(), 0);
+            }
+        } catch (Exception ignored) {
+            // Best effort only; softInputMode above is the primary block.
+        }
     }
 
     @Override

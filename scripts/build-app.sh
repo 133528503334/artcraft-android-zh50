@@ -1,18 +1,35 @@
 #!/usr/bin/env bash
-# Build one ArtCraft app from the original author's source with our Android shell.
+# Build one ArtCraft app from the original author's source with our shell.
 # Usage: scripts/build-app.sh <app-id|all>
-# Per-app adapters live in adapters/<app-id>/ (Rust android entry + build recipe).
-# An app without a verified adapter fails loudly instead of shipping a guess.
+# Per-app patch sets live in patches/<app-id>/ (pinned upstream + our patch
+# + packaging). An app without an adapter fails loudly instead of shipping
+# a guess. "all" builds every app that HAS an adapter and reports the rest.
 set -euo pipefail
+cd "$(dirname "$0")/.."
 APP="${1:?app id required}"
+
+build_one() {
+  local id="$1"
+  if [ ! -f "patches/$id/build.sh" ]; then
+    echo "::error::adapter for $id not written yet (upstream source + own shell, per-app entry point)" >&2
+    return 1
+  fi
+  echo "=== building $id ==="
+  bash "patches/$id/build.sh"
+}
+
 if [ "$APP" = "all" ]; then
+  built=() skipped=()
   for id in $(python3 -c "import json;print(' '.join(a['id'] for a in json.load(open('catalog.json'))['apps']))"); do
-    bash "$0" "$id"
+    if [ -f "patches/$id/build.sh" ]; then
+      build_one "$id" && built+=("$id")
+    else
+      skipped+=("$id")
+    fi
   done
-  exit 0
+  echo "built: ${built[*]:-none}"
+  echo "skipped (no adapter yet): ${skipped[*]:-none}"
+  [ "${#built[@]}" -gt 0 ]
+else
+  build_one "$APP"
 fi
-if [ ! -d "adapters/$APP" ]; then
-  echo "::error::adapter for $APP not written yet (upstream source + own shell, per-app entry point)" >&2
-  exit 1
-fi
-bash "adapters/$APP/build.sh"
