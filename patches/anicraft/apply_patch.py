@@ -131,6 +131,10 @@ print("installed web_stub.rs as src/web.rs")
 
 # --- 5. main.rs: web module on android too + android_main ----------------
 edit("src/main.rs", [
+    # gpu_watch is pure wgpu/std and gpu_stage/startup reference it
+    # unconditionally; step 2 gated it off Android. Keep it on Android.
+    ('#[cfg(not(any(target_arch = "wasm32", target_os = "android")))]\nmod gpu_watch;',
+     '#[cfg(not(target_arch = "wasm32"))]\nmod gpu_watch;'),
     # after step 2 this reads cfg(any(wasm32, android)) already for the
     # module decl; assert and keep. The wasm main() must stay wasm-only.
     ("""#[cfg(any(target_arch = "wasm32", target_os = "android"))]
