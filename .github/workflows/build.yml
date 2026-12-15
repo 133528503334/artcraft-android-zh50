@@ -47,10 +47,15 @@ jobs:
         uses: Swatinem/rust-cache@v2
         with:
           key: ${{ inputs.app }}-arm64
-          workspaces: upstream/anicraft -> target
+          # No workspaces: upstream is cloned during the build step, so
+          # the workspace dir does not exist when the cache step runs.
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          # Default packages include 'tools', which Google removed
+          # from the SDK repository; platform-tools is enough here.
+          packages: platform-tools
 
       - name: Install SDK platform, build-tools and NDK r28
         run: |
