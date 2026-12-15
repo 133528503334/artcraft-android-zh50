@@ -69,6 +69,10 @@ SKIP_WIDEN = {
     "crates/ui-egui/src/workflows/ocr_verify.rs",
     # print_ui widened would call web_print browser fns; native spooler path.
     "crates/ui-egui/src/workflows/print_ui.rs",
+    # print_ui/dialog.rs is print_ui's submodule: widening gated out its
+    # native show_chosen_printer/list_printers calls while the native
+    # print_ui.rs caller stayed (CI E0599). Keep it native too.
+    "crates/ui-egui/src/workflows/print_ui/dialog.rs",
     # fill_sign recover fn is native; settings.rs caller is native too.
     "crates/ui-egui/src/tools/fill_sign.rs",
     "crates/ui-egui/src/workflows/web_print.rs",
