@@ -36,9 +36,10 @@ fn android_main(app: winit::platform::android::activity::AndroidApp) {
         }
         settings = craft_settings::Location::Dir(dir.join(".config/materialcraft/settings"));
     }
-    // wgpu (Vulkan) only, like upstream desktop/web: the 3D/2D GPU
-    // attach in MaterialCraftApp::new needs the wgpu render state, and
+    // wgpu (Vulkan) only for the UI, like upstream desktop/web;
     // eframe's glow feature would change the App::on_exit signature.
+    // (The 2D/3D views take the web CPU rendering path in the pilot:
+    // no GPU attach, see patches/materialcraft/README.md.)
     let options = eframe::NativeOptions {
         android_app: Some(app),
         renderer: eframe::Renderer::Wgpu,

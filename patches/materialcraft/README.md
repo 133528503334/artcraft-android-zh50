@@ -10,8 +10,12 @@
   - `apply_patch.py`：ui-egui 的 wasm cfg 扩到 android（352 处中扩
     350 处，theme.rs 保留原生字体；agents/自动保存/更新/原生对话框/
     智能体控制一并 gate，文件流程走 web 版 host 路径），外科回退
-    GPU attach（3D/2D 视图 wgpu 设备）、`configure_material_device`、
-    `user_dir` 为原生路径；host 文件服务安卓上既非桌面面板也非
+    `configure_material_device`、`user_dir` 为原生路径；3D/2D 视图
+    的 GPU attach 不回退——扩 cfg 同时 gate 掉了 attach_gpu 定义、
+    gpu 状态字段与 gpu_view/device_display 模块，只回退调用点编
+    不过（CI 49666379564 实证），试点走 Web 版 CPU 视图渲染，
+    恢复原生 GPU 视图子系统是另一项大回退；host 文件服务安卓上
+    既非桌面面板也非
     浏览器 picker，试点由 host 默认服务应答（SAF 后续）；桌面依赖
     gate（craft update/dialogs/automation/control、
     materialcraft-automation；craft-atomic/png/sha2 与 default_fonts
@@ -44,12 +48,15 @@
   clamp 未验，真机确认）。
 - 试点限制：无文件选择器（host 默认文件服务应答，后续做 SAF）；
   无自动保存/更新检查/agent 控制（同 Web 版 gate）；cook 与缩略图
-  走 Web 版协作式路径（UI 线程分片，慢于桌面多线程）；无
-  display-loss 恢复；wgpu/Vulkan only（无 GLES 回退，设备不支持
-  Vulkan 时起不来）；缩略图持久化关闭（同 Web）。
-- 状态：静态验证通过（全新钉版树打补丁干净、TOML 解析、ui-egui
-  无 web_sys/js_sys/wasm_bindgen/rfd/arboard 残留、占位符校验、
-  bash -n、py_compile、图标字节一致），未编译、未真机验证
-  （craft-* 门面 crate、wgpu Vulkan + craft-gpu-device 3D 渲染、
-  mikktspace/harfrust、cap-std/rustix unix 路径、50%、中文、
-  虚拟键盘、返回确认都待 CI + 真机）。
+  走 Web 版协作式路径（UI 线程分片，慢于桌面多线程）；2D/3D 视图
+  走 Web 版 CPU 渲染（无 GPU attach/blur factory，慢于桌面 GPU
+  路径）；无 display-loss 恢复；UI 渲染 wgpu/Vulkan only（无 GLES
+  回退，设备不支持 Vulkan 时起不来）；缩略图持久化关闭（同 Web）。
+- 状态：CI 49666379564（约 15 分钟）依赖与 engine/render 等 crate
+  全部编过，`materialcraft-ui-egui` 仅 3 个补丁自造错误：GPU
+  attach 调用点回退而定义被 gate（已改为不回退、走 CPU 路径）、
+  Hans 字体以 `Arc<FontData>` 传给要 `FontData` 的
+  `Stack::insert`（已改直传）。修复后静态验证通过（py_compile、
+  bash -n、check_i18n），待 CI 复编；安卓入口 crate 本身与链接/
+  打包尚未被 CI 编到（上次在 ui-egui 处停下），真机未验（50%、
+  中文、虚拟键盘、返回确认、CPU 视图渲染性能）。

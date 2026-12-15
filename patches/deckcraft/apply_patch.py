@@ -86,19 +86,6 @@ def edit(rel, pairs):
     print(f"patched {rel}")
 
 
-def edit_all(rel, pairs):
-    """Replace every occurrence; each anchor must occur at least once."""
-    p = UP / rel
-    text = p.read_text(encoding="utf-8")
-    for old, new in pairs:
-        n = text.count(old)
-        if n == 0:
-            raise SystemExit(f"PATCH ANCHOR MISSING in {rel}: {old[:120]!r}")
-        text = text.replace(old, new)
-        print(f"patched {rel}: {n}x {old[:60]!r}")
-    p.write_text(text, encoding="utf-8")
-
-
 # --- 1. gate the updater + desktop framework install off Android ---------
 # Surgical widening only: every site below is update/window-system code.
 # Thread, filesystem and font sites keep the native path on Android.
@@ -555,8 +542,11 @@ if unrouted:
     print(f"WARNING: {len(unrouted)} catalog rows occur only in skipped "
           f"contexts (keys/comparisons/patterns), e.g. {unrouted[:8]!r}")
 
-# Ribbon tabs draw through tab_label; animation option suffixes are
-# format templates the catalog cannot carry ("{} In" / "{} Out").
+# Ribbon tabs draw through tab_label. Animation option suffixes
+# ("{} In" / "{} Out") are format templates the catalog does carry, so
+# routing above already rewrote them in place ("{} 进入" / "{} 退出");
+# assert that instead of re-anchoring the English forms, which no
+# longer exist at this point (CI run 49666366928 failed exactly there).
 edit("crates/ui-egui/src/ribbon.rs", [
     ('fn tab_label(id: &str) -> &str {\n    if id == DIAGRAM_TAB_ID { "Diagram Design" } else { id }\n}',
      'fn tab_label(id: &str) -> &str {\n    // zh50: tab ids stay English (stored/control keys); only the\n'
@@ -569,10 +559,14 @@ edit("crates/ui-egui/src/panels/fillui.rs", [
     ("if ui.selectable_label(kind == k, k).clicked() && kind != k {",
      "if ui.selectable_label(kind == k, crate::i18n::tr(k)).clicked() && kind != k {"),
 ])
-edit_all("crates/ui-egui/src/ribbon/animations.rs", [
-    ('format!("{} In",', 'format!("{} 向内",'),
-    ('format!("{} Out",', 'format!("{} 向外",'),
-])
+_animations = (UP / "crates/ui-egui/src/ribbon/animations.rs").read_text(
+    encoding="utf-8")
+for _tpl in ('format!("{} 进入",', 'format!("{} 退出",'):
+    if _tpl not in _animations:
+        raise SystemExit(
+            "PATCH ANCHOR MISSING in crates/ui-egui/src/ribbon/"
+            f"animations.rs: translated template {_tpl!r} "
+            "(catalog routing did not rewrite it)")
 
 # No browser APIs may remain reachable on Android in the UI crate.
 for rs in sorted((UP / "crates/ui-egui/src").rglob("*.rs")):

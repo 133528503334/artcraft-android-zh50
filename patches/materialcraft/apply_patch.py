@@ -24,15 +24,22 @@ What the patch does:
      Surgical reverts after widening, where Android is native:
        - lib.rs: `configure_material_device` and `user_dir` stay
          native (wgpu device + app-private folders exist on Android).
-       - material_craft_app.rs: the wgpu GPU attach for the 3D/2D
-         views stays native (minus display-loss watching, which is
-         gated out); the host file service is neither the desktop
-         craft-dialogs panels nor the browser picker on Android —
-         the host default answers picks in the pilot (SAF later),
-         while thumbnail persistence stays on.
+       - material_craft_app.rs: the host file service is neither the
+         desktop craft-dialogs panels nor the browser picker on
+         Android — the host default answers picks in the pilot (SAF
+         later), while thumbnail persistence stays off as on web.
+         The 3D/2D GPU attach is NOT reverted: widening also gates
+         out the attach_gpu definitions, the gpu state fields and
+         the gpu_view/device_display modules (and the frame/viewport
+         GPU paths that use them), so reverting only the call site
+         does not compile (CI run 49666379564). Android therefore
+         takes the web CPU rendering path for the 2D/3D views in
+         the pilot; restoring the native GPU view subsystem is a
+         separate, larger revert. eframe itself still renders the
+         UI through wgpu/Vulkan.
      Engine/eval/formats/nodes/render keep their native paths
-     untouched (threads, rayon, fs, embedded SBS library assets and
-     the wgpu/Vulkan 3D renderer are all native on Android).
+     untouched (threads, rayon, fs and embedded SBS library assets
+     are all native on Android).
   2. crates/ui-egui/Cargo.toml: the not-wasm table keeps eframe/egui
      default_fonts, craft-atomic, craft-png and sha2 for Android;
      craft-update, craft-dialogs, craft-automation (agents feature),
@@ -70,9 +77,14 @@ What the patch does:
 
 Every anchored edit asserts; if upstream moves, this fails loudly.
 First-compile unknowns (craft-* facade crates on Android, wgpu
-Vulkan + craft-gpu-device, mikktspace/harfrust, cap-std/rustix unix
+Vulkan UI rendering, mikktspace/harfrust, cap-std/rustix unix
 paths, feature unification pulling accesskit/clipboard) are expected
-CI iteration.
+CI iteration. CI run 49666379564 got through every dependency and
+the engine/render crates; materialcraft-ui-egui failed with exactly
+3 errors, both patch-made: the GPU attach call site reverted without
+its definitions (now left on the web CPU path, above) and the Hans
+face wrapped in Arc where Stack::insert takes FontData (the icon
+faces unwrap_or_clone first; ours now passes FontData directly).
 """
 import pathlib
 import re
@@ -137,19 +149,12 @@ edit("crates/ui-egui/src/user_directory.rs", [
      '#[cfg(not(target_arch = "wasm32"))]\npub fn user_dir'),
 ])
 
-# material_craft_app.rs: GPU attach stays native (display-loss watch
-# is gated out with its module); host files are neither desktop panels
-# nor the browser picker on Android.
+# material_craft_app.rs: host files are neither desktop panels nor
+# the browser picker on Android. The GPU attach block above it stays
+# widened (web CPU view rendering): its attach_gpu definitions, gpu
+# fields and gpu_view/device_display modules are gated out by the
+# same widening, so a call-site-only revert cannot compile.
 edit("crates/ui-egui/src/material_craft_app.rs", [
-    (f'''        #[cfg(not({WIDENED}))]
-        if let Some(display) = &cc.wgpu_render_state {{
-            let health = app.view3d.attach_gpu(display);
-            app.display_loss.watch(display, &cc.egui_ctx, health.clone());''',
-     '''        #[cfg(not(target_arch = "wasm32"))]
-        if let Some(display) = &cc.wgpu_render_state {
-            let health = app.view3d.attach_gpu(display);
-            #[cfg(not(target_os = "android"))]
-            app.display_loss.watch(display, &cc.egui_ctx, health.clone());'''),
     (f'''        let host = Self::host_builder().jobs(craft_host::default_jobs());
         #[cfg(not({WIDENED}))]
         let host = {{
@@ -270,7 +275,9 @@ edit("crates/ui-egui/src/appearance.rs", [
     #[cfg(target_os = "android")]
     {
         static ZH50_HANS: &[u8] = include_bytes!("../../../assets/fonts/zh50-hans.ttf");
-        let data = std::sync::Arc::new(egui::FontData::from_static(ZH50_HANS));
+        // Stack::insert takes FontData, not Arc<FontData> (the icon
+        // faces above unwrap_or_clone theirs first).
+        let data = egui::FontData::from_static(ZH50_HANS);
         for family in &families {
             stack.insert(family, 1, "zh50-hans", data.clone());
         }
@@ -316,8 +323,9 @@ crate = UP / "apps/materialcraft-android"
 (crate / "Cargo.toml").write_text(f'''# zh50 Android entry crate (ours, installed by patches/materialcraft).
 # Not upstream: upstream has no Android code. NativeActivity backend to
 # match our Java ShellActivity subclass. No accesskit (incompatible
-# with NativeActivity), no wayland/x11/links/clipboard, no glow (the
-# 3D/2D GPU attach needs wgpu; glow would change App::on_exit).
+# with NativeActivity), no wayland/x11/links/clipboard, no glow
+# (eframe renders the UI through wgpu/Vulkan; glow would also change
+# the App::on_exit signature).
 [package]
 name = "materialcraft-android"
 description = "MaterialCraft Android entry (zh50 patch)"
