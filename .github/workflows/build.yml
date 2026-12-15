@@ -11,9 +11,15 @@ on:
   workflow_dispatch:
     inputs:
       app:
-        description: App id from catalog.json (or "all" = every app with an adapter)
+        description: "App id (adapters: anicraft, designcraft, gridcraft; all = every adapter)"
         required: true
+        type: choice
         default: anicraft
+        options:
+          - anicraft
+          - designcraft
+          - gridcraft
+          - all
       publish:
         description: Also publish APKs to the zh50-latest Release
         type: boolean
