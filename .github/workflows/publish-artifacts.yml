@@ -1,0 +1,43 @@
+name: Publish existing artifacts to zh50-latest
+
+# Uploads already-built workflow artifacts to the zh50-latest Release
+# without rebuilding, so the exact CI-tested APKs (and their pilot
+# signatures) are what users download. Manual dispatch only.
+
+on:
+  workflow_dispatch:
+    inputs:
+      artifacts:
+        description: "Comma list of run-id:artifact-name pairs"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Download artifacts from prior runs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PAIRS: ${{ inputs.artifacts }}
+        run: |
+          mkdir -p out
+          IFS=',' read -ra ITEMS <<< "$PAIRS"
+          for item in "${ITEMS[@]}"; do
+            run_id="${item%%:*}"
+            name="${item#*:}"
+            echo "downloading $name from run $run_id"
+            gh run download "$run_id" --repo "$GITHUB_REPOSITORY" --name "$name" --dir "out/$name"
+          done
+          find out -name '*.apk' -exec ls -l {} \;
+
+      - name: Publish APKs to Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: zh50-latest
+          files: out/**/*.apk
