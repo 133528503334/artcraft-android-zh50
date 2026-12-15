@@ -5,10 +5,14 @@ import android.app.AlertDialog;
 import android.app.DownloadManager;
 import android.content.BroadcastReceiver;
 import android.content.Context;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.pm.PackageManager;
+import android.graphics.BitmapFactory;
 import android.graphics.Color;
+import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -18,6 +22,7 @@ import android.view.KeyEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
@@ -34,12 +39,39 @@ import java.util.Locale;
 import java.util.Map;
 
 /**
- * ArtCraft Launcher 平台: lists the full 16-app suite from a bundled catalog,
- * downloads the encapsulated (zh50) APKs and hands them to the system installer.
- * Rules: sensor landscape, Chinese UI, compact (50%-style) layout, no text input
- * so the virtual keyboard never appears, back requires exit confirmation.
+ * ArtCraft Launcher: black-and-white flat UI, landscape, Chinese,
+ * no text input (virtual keyboard never appears), back requires
+ * exit confirmation. Lists the 16-app suite, downloads the zh50
+ * APKs from the user's GitHub Release and hands them to the
+ * system installer; installed apps show 打开.
  */
 public class MainActivity extends Activity {
+    private static final int BLACK = Color.rgb(10, 10, 10);
+    private static final int WHITE = Color.WHITE;
+    private static final int GREY = Color.rgb(110, 110, 110);
+    private static final int LINE = Color.rgb(225, 225, 225);
+    private static final int BG = Color.rgb(250, 249, 246);
+
+    private static final Map<String, String> SYMBOL = new HashMap<>();
+    static {
+        SYMBOL.put("photocraft", "◉");
+        SYMBOL.put("vectorcraft", "✒");
+        SYMBOL.put("filmcraft", "▶");
+        SYMBOL.put("lightcraft", "☀");
+        SYMBOL.put("pdfcraft", "▤");
+        SYMBOL.put("effectcraft", "✦");
+        SYMBOL.put("designcraft", "▦");
+        SYMBOL.put("figcraft", "⌖");
+        SYMBOL.put("wordcraft", "☰");
+        SYMBOL.put("soundcraft", "∿");
+        SYMBOL.put("deckcraft", "▭");
+        SYMBOL.put("cadcraft", "⬡");
+        SYMBOL.put("gridcraft", "⊞");
+        SYMBOL.put("materialcraft", "●");
+        SYMBOL.put("texturecraft", "≋");
+        SYMBOL.put("anicraft", "✈");
+    }
+
     private final Map<Long, String> pendingDownloads = new HashMap<>();
     private BroadcastReceiver downloadReceiver;
 
@@ -51,18 +83,36 @@ public class MainActivity extends Activity {
 
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
-        root.setBackgroundColor(Color.rgb(18, 18, 22));
-        root.setPadding(dp(16), dp(12), dp(16), dp(12));
+        root.setBackgroundColor(BG);
+        root.setPadding(dp(18), dp(14), dp(18), dp(10));
 
-        TextView title = text("ArtCraft Launcher", 20, Color.WHITE, true);
-        root.addView(title);
-        TextView sub = text("全套 16 款 · 横屏 · 中文 · 界面50% · 无虚拟键盘 · 返回二次确认", 12, Color.rgb(170, 170, 180), false);
-        root.addView(sub);
+        LinearLayout header = new LinearLayout(this);
+        header.setOrientation(LinearLayout.HORIZONTAL);
+        header.setGravity(Gravity.CENTER_VERTICAL);
+        ImageView logo = new ImageView(this);
+        try {
+            InputStream in = getAssets().open("logo.png");
+            logo.setImageBitmap(BitmapFactory.decodeStream(in));
+            in.close();
+        } catch (Exception ignored) { }
+        header.addView(logo, new LinearLayout.LayoutParams(dp(52), dp(52)));
+
+        LinearLayout titles = new LinearLayout(this);
+        titles.setOrientation(LinearLayout.VERTICAL);
+        titles.setPadding(dp(12), 0, 0, 0);
+        titles.addView(text("ArtCraft Launcher", 24, BLACK, true));
+        titles.addView(text("全套 16 款 · 横屏 · 中文 · 界面50%", 12, GREY, false));
+        header.addView(titles, new LinearLayout.LayoutParams(0,
+                ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        header.addView(chip("创意套件"));
+        header.addView(chip("一站式创作"));
+        root.addView(header);
 
         ScrollView scroll = new ScrollView(this);
-        LinearLayout list = new LinearLayout(this);
-        list.setOrientation(LinearLayout.VERTICAL);
-        scroll.addView(list);
+        LinearLayout grid = new LinearLayout(this);
+        grid.setOrientation(LinearLayout.VERTICAL);
+        grid.setPadding(0, dp(12), 0, dp(6));
+        scroll.addView(grid);
         root.addView(scroll, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
         setContentView(root);
@@ -70,11 +120,19 @@ public class MainActivity extends Activity {
         try {
             JSONObject catalog = new JSONObject(readAsset("catalog.json"));
             JSONArray apps = catalog.getJSONArray("apps");
+            LinearLayout row = null;
             for (int i = 0; i < apps.length(); i++) {
-                list.addView(appRow(apps.getJSONObject(i)));
+                if (i % 4 == 0) {
+                    row = new LinearLayout(this);
+                    row.setOrientation(LinearLayout.HORIZONTAL);
+                    grid.addView(row);
+                }
+                row.addView(appCard(apps.getJSONObject(i)),
+                        new LinearLayout.LayoutParams(0,
+                                ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
             }
         } catch (Exception e) {
-            list.addView(text("目录读取失败：" + e.getMessage(), 13, Color.RED, false));
+            grid.addView(text("目录读取失败：" + e.getMessage(), 13, Color.RED, false));
         }
 
         downloadReceiver = new BroadcastReceiver() {
@@ -98,51 +156,90 @@ public class MainActivity extends Activity {
         super.onDestroy();
     }
 
-    private View appRow(final JSONObject app) throws Exception {
+    private View appCard(final JSONObject app) throws Exception {
+        final String id = app.getString("id");
         final String name = app.getString("name");
         final String pkg = app.getString("package");
         final String url = app.optString("download_url", "");
         final String status = app.optString("status", "");
 
-        LinearLayout row = new LinearLayout(this);
-        row.setOrientation(LinearLayout.HORIZONTAL);
-        row.setGravity(Gravity.CENTER_VERTICAL);
-        row.setPadding(dp(10), dp(8), dp(10), dp(8));
-        row.setBackgroundColor(Color.rgb(30, 30, 38));
-        LinearLayout.LayoutParams rp = new LinearLayout.LayoutParams(
+        LinearLayout card = new LinearLayout(this);
+        card.setOrientation(LinearLayout.HORIZONTAL);
+        card.setGravity(Gravity.CENTER_VERTICAL);
+        card.setPadding(dp(10), dp(10), dp(10), dp(10));
+        card.setBackground(rounded(WHITE, LINE, 16));
+        LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        rp.setMargins(0, dp(4), 0, dp(4));
-        row.setLayoutParams(rp);
+        cp.setMargins(dp(4), dp(4), dp(4), dp(4));
+        card.setLayoutParams(cp);
+
+        TextView icon = text(SYMBOL.containsKey(id) ? SYMBOL.get(id) : "✦", 20, WHITE, true);
+        icon.setGravity(Gravity.CENTER);
+        icon.setBackground(rounded(BLACK, BLACK, 12));
+        card.addView(icon, new LinearLayout.LayoutParams(dp(46), dp(46)));
 
         LinearLayout info = new LinearLayout(this);
         info.setOrientation(LinearLayout.VERTICAL);
-        info.addView(text(name + "  " + app.getString("version"), 15, Color.WHITE, true));
-        info.addView(text(app.getDouble("size_mb") + " MB · " + status, 11, Color.rgb(160, 160, 170), false));
-        row.addView(info, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        info.setPadding(dp(9), 0, dp(4), 0);
+        info.addView(text(name, 14, BLACK, true));
+        info.addView(text(app.optString("desc", ""), 11, GREY, false));
+        info.addView(text("v" + app.getString("version") + " · "
+                + app.getDouble("size_mb") + " MB", 10, GREY, false));
+        card.addView(info, new LinearLayout.LayoutParams(0,
+                ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
 
-        final boolean installed = isInstalled(pkg);
         Button btn = new Button(this);
-        btn.setTextSize(13);
-        if (installed) {
+        btn.setTextSize(12);
+        btn.setPadding(dp(12), dp(4), dp(12), dp(4));
+        btn.setMinWidth(0);
+        btn.setMinimumWidth(0);
+        if (isInstalled(pkg)) {
             btn.setText("打开");
+            btn.setTextColor(WHITE);
+            btn.setBackground(rounded(BLACK, BLACK, 999));
             btn.setOnClickListener(new View.OnClickListener() {
                 @Override public void onClick(View v) {
                     Intent launch = getPackageManager().getLaunchIntentForPackage(pkg);
                     if (launch != null) startActivity(launch);
-                    else Toast.makeText(MainActivity.this, "无法打开 " + name, Toast.LENGTH_SHORT).show();
+                    else Toast.makeText(MainActivity.this, "无法打开 " + name,
+                            Toast.LENGTH_SHORT).show();
                 }
             });
-        } else if (url.length() > 0) {
+        } else if (url.length() > 0 && "已发布".equals(status)) {
             btn.setText("下载");
+            btn.setTextColor(WHITE);
+            btn.setBackground(rounded(BLACK, BLACK, 999));
             btn.setOnClickListener(new View.OnClickListener() {
                 @Override public void onClick(View v) { download(name, url); }
             });
         } else {
             btn.setText("待发布");
+            btn.setTextColor(GREY);
+            btn.setBackground(rounded(Color.rgb(240, 240, 240), LINE, 999));
             btn.setEnabled(false);
         }
-        row.addView(btn);
-        return row;
+        card.addView(btn);
+        return card;
+    }
+
+    private TextView chip(String s) {
+        TextView t = text(s, 11, WHITE, true);
+        t.setGravity(Gravity.CENTER);
+        t.setPadding(dp(12), dp(5), dp(12), dp(5));
+        t.setBackground(rounded(BLACK, BLACK, 999));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.setMargins(dp(6), 0, 0, 0);
+        t.setLayoutParams(lp);
+        return t;
+    }
+
+    private GradientDrawable rounded(int fill, int stroke, int radiusDp) {
+        GradientDrawable d = new GradientDrawable();
+        d.setColor(fill);
+        d.setCornerRadius(dp(radiusDp));
+        d.setStroke(dp(1), stroke);
+        return d;
     }
 
     private void download(String name, String url) {
@@ -153,7 +250,8 @@ public class MainActivity extends Activity {
             DownloadManager dm = (DownloadManager) getSystemService(DOWNLOAD_SERVICE);
             DownloadManager.Request req = new DownloadManager.Request(Uri.parse(url));
             req.setTitle(name + "（中文50%封装版）");
-            req.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
+            req.setNotificationVisibility(
+                    DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
             req.setDestinationUri(Uri.fromFile(out));
             long id = dm.enqueue(req);
             pendingDownloads.put(id, out.getAbsolutePath());
@@ -171,7 +269,8 @@ public class MainActivity extends Activity {
         Uri uri = Uri.parse("content://com.xiaojie.artcraftlauncher.files/" + apk.getName());
         Intent intent = new Intent(Intent.ACTION_VIEW);
         intent.setDataAndType(uri, "application/vnd.android.package-archive");
-        intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
+        intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION
+                | Intent.FLAG_ACTIVITY_NEW_TASK);
         startActivity(intent);
     }
 
@@ -191,8 +290,8 @@ public class MainActivity extends Activity {
                 new AlertDialog.Builder(this)
                         .setTitle("退出 ArtCraft Launcher？")
                         .setMessage("确定要退出吗？")
-                        .setPositiveButton("退出", new android.content.DialogInterface.OnClickListener() {
-                            @Override public void onClick(android.content.DialogInterface d, int w) { finish(); }
+                        .setPositiveButton("退出", new DialogInterface.OnClickListener() {
+                            @Override public void onClick(DialogInterface d, int w) { finish(); }
                         })
                         .setNegativeButton("取消", null)
                         .show();
@@ -207,7 +306,7 @@ public class MainActivity extends Activity {
         t.setText(s);
         t.setTextSize(sp);
         t.setTextColor(color);
-        if (bold) t.setTypeface(t.getTypeface(), android.graphics.Typeface.BOLD);
+        if (bold) t.setTypeface(t.getTypeface(), Typeface.BOLD);
         return t;
     }
 
