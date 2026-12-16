@@ -39,3 +39,16 @@ TextureCraft、AniCraft。
 `<AppName>-<上游版本>-zh50-arm64.apk`（如 `AniCraft-0.3.0-zh50-arm64.apk`），
 构建产物放 `output/`。`catalog.json` 里每款的 `asset` 与 `download_url`
 已按此规则预填，ArtCraft Launcher 直接读目录下载，无需发布后再改。
+
+## 自动更新（launcher 不用重装）
+
+ArtCraft Launcher 0.3.0 起启动时（或点「刷新目录」）从
+`https://raw.githubusercontent.com/133528503334/artcraft-android-zh50/main/catalog.json`
+拉取远程目录，离线时用缓存/内置目录。每款条目含 versionCode，launcher 与已装版本
+比较：未装显示「下载」，已装旧版显示「更新」，最新显示「打开」；launcher 自身有
+新版时顶部出现更新横幅。
+
+以后更新某款软件只需：改 `patches/<app>/build.sh` 的 VERSION_NAME/VERSION_CODE →
+构建并 publish 到 `zh50-latest` Release。发布工作流会自动跑
+`scripts/update-catalog.py` 把新 versionCode/大小/链接写回 `catalog.json` 并提交，
+已装 launcher 下次打开即自动看到更新，无需重装 launcher。

@@ -37,7 +37,11 @@ import org.json.JSONObject;
 
 import java.io.ByteArrayOutputStream;
 import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
 import java.io.InputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
@@ -50,6 +54,14 @@ import java.util.Map;
  * system installer; installed apps show 打开.
  */
 public class MainActivity extends Activity {
+    // Remote catalog: app updates are published to the zh50-latest Release
+    // + catalog.json on main; the launcher fetches it on start / refresh,
+    // so updating an app never requires reinstalling the launcher.
+    private static final String CATALOG_URL =
+            "https://raw.githubusercontent.com/133528503334/artcraft-android-zh50/main/catalog.json";
+    private LinearLayout grid;
+    private TextView catalogStatus;
+    private JSONObject currentCatalog;
     private static final int BLACK = Color.rgb(10, 10, 10);
     private static final int WHITE = Color.WHITE;
     private static final int GREY = Color.rgb(110, 110, 110);
@@ -88,15 +100,20 @@ public class MainActivity extends Activity {
         titles.setOrientation(LinearLayout.VERTICAL);
         titles.setPadding(dp(12), 0, 0, 0);
         titles.addView(text("ArtCraft Launcher", 24, BLACK, true));
-        titles.addView(text("全套 16 款 · 横屏 · 中文 · 界面50%", 12, GREY, false));
+        titles.addView(text("全套 16 款 · 横屏 · 中文 · 自动获取更新", 12, GREY, false));
+        catalogStatus = text("目录：本地", 11, GREY, false);
+        titles.addView(catalogStatus);
         header.addView(titles, new LinearLayout.LayoutParams(0,
                 ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        header.addView(chip("创意套件"));
-        header.addView(chip("一站式创作"));
+        TextView refresh = chip("刷新目录");
+        refresh.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { fetchRemoteCatalog(); }
+        });
+        header.addView(refresh);
         root.addView(header);
 
         ScrollView scroll = new ScrollView(this);
-        LinearLayout grid = new LinearLayout(this);
+        grid = new LinearLayout(this);
         grid.setOrientation(LinearLayout.VERTICAL);
         grid.setPadding(0, dp(12), 0, dp(6));
         scroll.addView(grid);
@@ -105,22 +122,14 @@ public class MainActivity extends Activity {
         setContentView(root);
 
         try {
-            JSONObject catalog = new JSONObject(readAsset("catalog.json"));
-            JSONArray apps = catalog.getJSONArray("apps");
-            LinearLayout row = null;
-            for (int i = 0; i < apps.length(); i++) {
-                if (i % 4 == 0) {
-                    row = new LinearLayout(this);
-                    row.setOrientation(LinearLayout.HORIZONTAL);
-                    grid.addView(row);
-                }
-                row.addView(appCard(apps.getJSONObject(i)),
-                        new LinearLayout.LayoutParams(0,
-                                ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-            }
+            String cached = readCache();
+            currentCatalog = new JSONObject(cached != null ? cached : readAsset("catalog.json"));
+            catalogStatus.setText(cached != null ? "目录：缓存（正在检查更新…）" : "目录：本地（正在检查更新…）");
+            renderCatalog();
         } catch (Exception e) {
             grid.addView(text("目录读取失败：" + e.getMessage(), 13, Color.RED, false));
         }
+        fetchRemoteCatalog();
 
         downloadReceiver = new BroadcastReceiver() {
             @Override public void onReceive(Context ctx, Intent intent) {
@@ -141,6 +150,127 @@ public class MainActivity extends Activity {
         }
     }
 
+
+    private void renderCatalog() {
+        grid.removeAllViews();
+        try {
+            JSONArray apps = currentCatalog.getJSONArray("apps");
+            LinearLayout row = null;
+            for (int i = 0; i < apps.length(); i++) {
+                if (i % 4 == 0) {
+                    row = new LinearLayout(this);
+                    row.setOrientation(LinearLayout.HORIZONTAL);
+                    grid.addView(row);
+                }
+                row.addView(appCard(apps.getJSONObject(i)),
+                        new LinearLayout.LayoutParams(0,
+                                ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            }
+            JSONObject self = currentCatalog.optJSONObject("launcher");
+            if (self != null && self.optInt("versionCode", 0) > ownVersionCode()
+                    && self.optString("downloadUrl", "").length() > 0) {
+                final String url = self.getString("downloadUrl");
+                final String vn = self.optString("versionName", "");
+                TextView banner = text("ArtCraft Launcher 有新版 v" + vn + "，点此更新", 13, WHITE, true);
+                banner.setGravity(Gravity.CENTER);
+                banner.setPadding(dp(12), dp(8), dp(12), dp(8));
+                banner.setBackground(rounded(BLACK, BLACK, 12));
+                banner.setOnClickListener(new View.OnClickListener() {
+                    @Override public void onClick(View v) {
+                        download("ArtCraft-Launcher", url, null, null);
+                    }
+                });
+                grid.addView(banner, 0);
+            }
+        } catch (Exception e) {
+            grid.addView(text("目录读取失败：" + e.getMessage(), 13, Color.RED, false));
+        }
+    }
+
+    private int ownVersionCode() {
+        try {
+            return (int) getPackageManager().getPackageInfo(getPackageName(), 0)
+                    .getLongVersionCode();
+        } catch (Exception e) { return 0; }
+    }
+
+    private void fetchRemoteCatalog() {
+        catalogStatus.setText("目录：正在检查更新…");
+        new Thread(new Runnable() {
+            @Override public void run() {
+                String body = null;
+                try {
+                    HttpURLConnection c = (HttpURLConnection) new URL(
+                            CATALOG_URL + "?t=" + System.currentTimeMillis()).openConnection();
+                    c.setConnectTimeout(8000);
+                    c.setReadTimeout(8000);
+                    c.setRequestProperty("Cache-Control", "no-cache");
+                    if (c.getResponseCode() == 200) {
+                        InputStream in = c.getInputStream();
+                        ByteArrayOutputStream out = new ByteArrayOutputStream();
+                        byte[] buf = new byte[8192];
+                        int n;
+                        while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
+                        in.close();
+                        body = out.toString("UTF-8");
+                        new JSONObject(body).getJSONArray("apps"); // validate
+                    }
+                    c.disconnect();
+                } catch (Exception ignored) { body = null; }
+                final String result = body;
+                handler.post(new Runnable() {
+                    @Override public void run() {
+                        if (result != null) {
+                            try {
+                                currentCatalog = new JSONObject(result);
+                                writeCache(result);
+                                if (pendingDownloads.isEmpty()) renderCatalog();
+                                catalogStatus.setText("目录：已更新（远程）");
+                            } catch (Exception e) {
+                                catalogStatus.setText("目录：远程数据异常，用本地");
+                            }
+                        } else {
+                            catalogStatus.setText("目录：离线，用缓存/本地");
+                        }
+                    }
+                });
+            }
+        }).start();
+    }
+
+    private File cacheFile() { return new File(getFilesDir(), "catalog-cache.json"); }
+
+    private String readCache() {
+        try {
+            File f = cacheFile();
+            if (!f.exists()) return null;
+            InputStream in = new FileInputStream(f);
+            ByteArrayOutputStream out = new ByteArrayOutputStream();
+            byte[] buf = new byte[8192];
+            int n;
+            while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
+            in.close();
+            String s = out.toString("UTF-8");
+            new JSONObject(s).getJSONArray("apps");
+            return s;
+        } catch (Exception e) { return null; }
+    }
+
+    private void writeCache(String body) {
+        try {
+            FileOutputStream out = new FileOutputStream(cacheFile());
+            out.write(body.getBytes("UTF-8"));
+            out.close();
+        } catch (Exception ignored) { }
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // refresh 打开/更新 states after returning from installer
+        if (currentCatalog != null && pendingDownloads.isEmpty()) renderCatalog();
+    }
+
     @Override
     protected void onDestroy() {
         if (downloadReceiver != null) unregisterReceiver(downloadReceiver);
@@ -151,8 +281,15 @@ public class MainActivity extends Activity {
         final String id = app.getString("id");
         final String name = app.getString("name");
         final String pkg = app.getString("package");
-        final String url = app.optString("download_url", "");
+        final String url = app.has("downloadUrl") ? app.optString("downloadUrl", "")
+                : app.optString("download_url", "");
         final String status = app.optString("status", "");
+        final boolean published = "published".equals(status) || "已发布".equals(status);
+        final int catalogCode = app.optInt("versionCode", 0);
+        final String versionName = app.has("versionName")
+                ? app.optString("versionName", "") : app.optString("version", "");
+        final double sizeMb = app.has("sizeBytes")
+                ? app.optLong("sizeBytes", 0) / 1048576.0 : app.optDouble("size_mb", 0);
 
         LinearLayout card = new LinearLayout(this);
         card.setOrientation(LinearLayout.HORIZONTAL);
@@ -178,8 +315,8 @@ public class MainActivity extends Activity {
         info.setPadding(dp(9), 0, dp(4), 0);
         info.addView(singleLine(name, 13, BLACK, true));
         info.addView(singleLine(app.optString("desc", ""), 11, GREY, false));
-        info.addView(singleLine("v" + app.getString("version") + " · "
-                + app.getDouble("size_mb") + " MB", 10, GREY, false));
+        info.addView(singleLine("v" + versionName + " · "
+                + String.format(Locale.US, "%.1f", sizeMb) + " MB", 10, GREY, false));
         final ProgressBar bar = new ProgressBar(this, null,
                 android.R.attr.progressBarStyleHorizontal);
         bar.setMax(100);
@@ -200,7 +337,16 @@ public class MainActivity extends Activity {
         btn.setMinHeight(0);
         btn.setMinimumHeight(0);
         btn.setSingleLine(true);
-        if (isInstalled(pkg)) {
+        int installedCode = installedVersionCode(pkg);
+        if (installedCode >= 0 && catalogCode > installedCode && published
+                && url.length() > 0) {
+            btn.setText("更新");
+            btn.setTextColor(WHITE);
+            btn.setBackground(rounded(BLACK, BLACK, 999));
+            btn.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) { download(name, url, btn, bar); }
+            });
+        } else if (installedCode >= 0) {
             btn.setText("打开");
             btn.setTextColor(WHITE);
             btn.setBackground(rounded(BLACK, BLACK, 999));
@@ -212,7 +358,7 @@ public class MainActivity extends Activity {
                             Toast.LENGTH_SHORT).show();
                 }
             });
-        } else if (url.length() > 0 && "已发布".equals(status)) {
+        } else if (url.length() > 0 && published) {
             btn.setText("下载");
             btn.setTextColor(WHITE);
             btn.setBackground(rounded(BLACK, BLACK, 999));
@@ -270,12 +416,16 @@ public class MainActivity extends Activity {
             req.setDestinationUri(Uri.fromFile(out));
             long id = dm.enqueue(req);
             pendingDownloads.put(id, out.getAbsolutePath());
-            downloadButtons.put(id, btn);
-            downloadBars.put(id, bar);
-            btn.setEnabled(false);
-            btn.setText("下载中 0%");
-            bar.setVisibility(View.VISIBLE);
-            bar.setProgress(0);
+            if (btn != null) {
+                downloadButtons.put(id, btn);
+                btn.setEnabled(false);
+                btn.setText("下载中 0%");
+            }
+            if (bar != null) {
+                downloadBars.put(id, bar);
+                bar.setVisibility(View.VISIBLE);
+                bar.setProgress(0);
+            }
             pollProgress(id, name, url);
             Toast.makeText(this, "开始下载 " + name, Toast.LENGTH_SHORT).show();
         } catch (Exception e) {
@@ -347,12 +497,11 @@ public class MainActivity extends Activity {
         startActivity(intent);
     }
 
-    private boolean isInstalled(String pkg) {
+    private int installedVersionCode(String pkg) {
         try {
-            getPackageManager().getPackageInfo(pkg, 0);
-            return true;
+            return (int) getPackageManager().getPackageInfo(pkg, 0).getLongVersionCode();
         } catch (PackageManager.NameNotFoundException e) {
-            return false;
+            return -1;
         }
     }
 
