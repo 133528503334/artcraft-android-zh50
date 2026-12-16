@@ -1,0 +1,42 @@
+name: Publish launcher APK to zh50-latest
+
+# Uploads launcher/ArtCraft-Launcher-<ver>.apk (committed in repo) to the
+# zh50-latest Release, then refreshes catalog.json so installed launchers
+# show the self-update banner. Manual dispatch only.
+
+on:
+  workflow_dispatch:
+    inputs:
+      file:
+        description: "Launcher APK path in repo"
+        required: true
+        default: "launcher/ArtCraft-Launcher-0.3.0.apk"
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Upload to Release (replace same-name asset)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release upload zh50-latest "${{ inputs.file }}" --clobber
+      - name: Update remote catalog.json
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 scripts/update-catalog.py
+          if ! git diff --quiet catalog.json launcher-assets/catalog.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add catalog.json launcher-assets/catalog.json
+            git commit -m "catalog: launcher published, auto-update"
+            git push origin HEAD:main
+          fi
