@@ -6,6 +6,9 @@ import android.content.Context;
 import android.content.DialogInterface;
 import android.content.pm.ActivityInfo;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.view.MotionEvent;
 import android.view.KeyEvent;
 import android.view.WindowManager;
 import android.view.inputmethod.InputMethodManager;
@@ -23,6 +26,20 @@ import java.util.Locale;
  * Bottom-swipe home is a system gesture and cannot be intercepted.
  */
 public class __CLASS__ extends NativeActivity {
+    // Virtual-keyboard suppression (device feedback 2026-12-16: the old
+    // hide-on-focus approach did NOT block the IME; egui/winit raises it
+    // when a text field gains focus, after onWindowFocusChanged).
+    // Layered block: stateAlwaysHidden|adjustNothing (manifest+window),
+    // FLAG_ALT_FOCUSABLE_IM so this window is not an IME target, hide on
+    // every touch, and a 250ms hide loop while resumed as backstop.
+    private final Handler imeHandler = new Handler(Looper.getMainLooper());
+    private final Runnable imeBlocker = new Runnable() {
+        @Override public void run() {
+            hideSoftKeyboard();
+            imeHandler.postDelayed(this, 250);
+        }
+    };
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         // Default Simplified Chinese, before NativeActivity loads the Rust lib.
@@ -35,7 +52,33 @@ public class __CLASS__ extends NativeActivity {
         getWindow().setSoftInputMode(
                 WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN
                         | WindowManager.LayoutParams.SOFT_INPUT_ADJUST_NOTHING);
+        getWindow().addFlags(WindowManager.LayoutParams.FLAG_ALT_FOCUSABLE_IM);
         hideSoftKeyboard();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        imeHandler.removeCallbacks(imeBlocker);
+        imeHandler.post(imeBlocker);
+    }
+
+    @Override
+    protected void onPause() {
+        imeHandler.removeCallbacks(imeBlocker);
+        super.onPause();
+    }
+
+    @Override
+    public boolean dispatchTouchEvent(MotionEvent event) {
+        boolean handled = super.dispatchTouchEvent(event);
+        // A tap may focus an egui text field and raise the IME; hide it
+        // right after the tap is delivered, and again shortly after.
+        hideSoftKeyboard();
+        imeHandler.postDelayed(new Runnable() {
+            @Override public void run() { hideSoftKeyboard(); }
+        }, 120);
+        return handled;
     }
 
     @Override

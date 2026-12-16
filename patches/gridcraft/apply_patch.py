@@ -16,12 +16,9 @@ What the patch does:
   2. crates/ui-egui/Cargo.toml: drop desktop-only deps (craft-update,
      craft-automation, craft-control) from the not-wasm table; keep
      sys-locale (native language detection, harmless on Android).
-  3. Interface scale: INTERFACE_SCALE_MIN 75 -> 50 in crates/ui-egui.
-     The default is 100% (user feedback 2026-12-16: forced 50% was too
-     small); android_main applies it via a one-time marker-file migration
-     that resets only interface_scale on first launch / upgrade, and
-     forces language = Zh (upstream ships a zh interface table). The
-     widened floor stays so a smaller scale remains a user choice.
+  3. House rule 50%: INTERFACE_SCALE_MIN 75 -> 50 in crates/ui-egui
+     (android_main sets interface_scale = 50, language = Zh; upstream
+     ships a zh interface table).
   4. Root Cargo.toml: unsafe_code forbid -> deny (env::set_var).
   5. Install apps/gridcraft-android/{Cargo.toml,src/lib.rs}: cdylib,
      eframe android-native-activity (matches our ShellActivity),
@@ -86,7 +83,7 @@ for line_prefix in ("craft-update = ", "craft-automation = ", "craft-control = "
 cargo_path.write_text(cargo, encoding="utf-8")
 print("patched crates/ui-egui/Cargo.toml (desktop deps dropped, sys-locale kept)")
 
-# --- 3. interface scale floor 50 (default 100 via android_main) ----------
+# --- 3. house rule: interface scale floor 50 -----------------------------
 edit("crates/ui-egui/src/lib.rs", [
     ("pub const INTERFACE_SCALE_MIN: u16 = 75;",
      "pub const INTERFACE_SCALE_MIN: u16 = 50;"),
