@@ -8,8 +8,8 @@ ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 UPSTREAM_REPO="https://github.com/storytold/cadcraft"
 UPSTREAM_REV="8a193eabb444d06fe85340c44c8df22b85304816"  # v0.22.1
 PACKAGE="com.xiaojie.artcraft.cadcraft"
-VERSION_NAME="0.22.1-zh50.1"
-VERSION_CODE="22011"
+VERSION_NAME="0.22.1-zh50.2"
+VERSION_CODE="22012"
 ASSET="CADCraft-0.22.1-zh50-arm64.apk"
 WORK="$ROOT/upstream/cadcraft"
 OUT="$ROOT/output"
@@ -25,15 +25,21 @@ git -C "$WORK" clean -fd src crates apps Cargo.toml
 python3 "$ROOT/patches/cadcraft/apply_patch.py" "$WORK"
 
 # --- 1b. zh catalog + CJK font build inputs (storytold, pinned) ----------
-# The zh catalog is in-repo (crates/ui-egui/src/i18n/zh.tsv);
-# ui-egui/build.rs only verifies its shared-row projection against
-# the craft-i18n checkout in CRAFT_I18N_DIR (rev in upstream
-# craft-i18n.rev). The Hans glyphs come from crates/fonts/build.rs
-# embedding the craft-fonts faces in CRAFT_FONTS_DIR (rev pinned as
-# craft-fonts-ref in upstream .github/workflows/release.yml).
-# REQUIRED=1 makes a missing catalog check/Hans face a build error
-# instead of silently shipping English/tofu (upstream keeps the
-# interface English without a Hans face, theme::can_show).
+# The zh catalog is in-repo (crates/ui-egui/src/i18n/zh.tsv,
+# include_str! in i18n.rs); ui-egui/build.rs only verifies its
+# shared-row projection against the craft-i18n checkout in
+# CRAFT_I18N_DIR (rev in upstream craft-i18n.rev). The Hans glyphs
+# must come from crates/fonts/build.rs embedding craft-fonts faces
+# (rev pinned as craft-fonts-ref in upstream
+# .github/workflows/release.yml) — but upstream build.rs reads only
+# fonts/manifest.txt and bars its Hans/Hant faces (Noto Sans CJK
+# SC/TC), so no Hans face was embedded and, with the Android
+# system-font scan gated out, theme::can_show("zh") was false: the
+# app opened in English despite Preference::Chinese. apply_patch.py
+# step 3b also reads the opt-in native-only
+# fonts/simplified-chinese-manifest.txt (LXGW WenKai Lite, Hans).
+# REQUIRED=1 + the greps below make a missing catalog/Hans face a
+# build error instead of silently shipping English/tofu.
 CRAFT_FONTS_REV="b076417b5880bd4154bd22f00695b1d28c6bea83"
 CRAFT_I18N_REV="$(tr -d '[:space:]' < "$WORK/craft-i18n.rev")"
 for spec in "craft-i18n $CRAFT_I18N_REV" "craft-fonts $CRAFT_FONTS_REV"; do
@@ -49,6 +55,14 @@ export CRAFT_I18N_DIR="$ROOT/upstream/craft-i18n-cadcraft"
 export CRAFT_I18N_REQUIRED=1
 export CRAFT_FONTS_DIR="$ROOT/upstream/craft-fonts-cadcraft"
 export CRAFT_FONTS_REQUIRED=1
+# Evidence chain, fail loud: zh catalog in the pinned upstream, and
+# the Hans face the patched fonts/build.rs embeds from craft-fonts.
+test -s "$WORK/crates/ui-egui/src/i18n/zh.tsv"
+test -s "$CRAFT_FONTS_DIR/fonts/simplified-chinese-manifest.txt"
+grep -q "LXGW WenKai Lite" "$CRAFT_FONTS_DIR/fonts/simplified-chinese-manifest.txt"
+grep -q "Hans" "$CRAFT_FONTS_DIR/fonts/simplified-chinese-manifest.txt"
+test -s "$CRAFT_FONTS_DIR/fonts/lxgw-wenkai-lite/LXGWWenKaiLite-Regular.ttf"
+wc -l "$WORK/crates/ui-egui/src/i18n/zh.tsv"
 
 # --- 2. cross-compile the cdylib -----------------------------------------
 # Extra cargo features can be passed via CADCRAFT_FEATURES.

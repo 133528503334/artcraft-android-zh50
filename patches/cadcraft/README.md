@@ -20,17 +20,31 @@
     `*_REQUIRED=1` → cargo-ndk 编 arm64 `.so` → 无 Gradle 打包
     签名 APK，图标用上游原图（`scripts/prepare-icon.py cadcraft`）。
 - 中文：目录在上游仓库内（`crates/ui-egui/src/i18n/zh.tsv`，约
-  1500 行 + zh_shared 共享行），craft-i18n 只做共享行校验；
-  Hans 字形由 crates/fonts 的 build.rs 把 craft-fonts 的面嵌入
-  （非 wasm 嵌全部 manifest 面，包体积待 CI 看），入口强制简体
-  中文。无 Hans 面时上游会保持英文界面（`theme::can_show`），
-  所以 `CRAFT_FONTS_REQUIRED=1` 不能省。
+  1500 行 + zh_shared 共享行，`include_str!` 编入），craft-i18n
+  只做共享行校验。真机反馈「打开是英文」根因不在目录/语言偏好
+  （入口本就强制 `Preference::Chinese`），在字形门：上游
+  crates/fonts/build.rs 只读 craft-fonts 的 `fonts/manifest.txt`
+  且把其中唯一的 Hans/Hant 面 Noto Sans CJK SC/TC 列入禁用名单
+  跳过，补丁又把系统字体扫描（`theme::cjk_font`）在安卓上
+  gate 掉，于是 `theme::can_show("zh")` 为假、`CadApp::language()`
+  回退英文。修复（apply_patch.py 3b）：build.rs 另读 craft-fonts
+  的 opt-in 原生简体 manifest
+  `fonts/simplified-chinese-manifest.txt`，嵌入 LXGW WenKai Lite
+  Regular（Hans，OFL-1.1；deck/pdf 上游同款路线，wasm 不嵌）；
+  `CRAFT_FONTS_REQUIRED=1` 时缺 manifest/Hans 面直接构建失败，
+  build.sh 另 grep 断言目录与该面存在。语言默认：UiState 默认
+  中文 + 入口一次性迁移（存储标记
+  `cadcraft.zh50.language-default-zh.v1`）——新装与旧版升级
+  （已存 prefs 可能钉住英文）首次打开改中文并落标记，之后尊重
+  用户自己改的语言，不再每次强制。包体积因嵌入 LXGW 增大，
+  待 CI 看。
 - 界面 50%：UiOptions 默认 + 入口强制 `interface_scale = 0.5`
   （上游 `INTERFACE_SCALES` 下限本就是 0.5）。
 - 试点限制：无文件选择器（Save As 写应用私有 drawings 目录，
   Open 待 SAF）；无系统打印机（plot 只出 PDF/文件）；DWG 走
   in-process 桥（桌面版是子进程 worker，崩溃隔离没了）；
   canvas 后台重建走 wasm 同步路径，大图性能待真机看。
-- 状态：未编译、未真机验证（craft-* git 依赖、craft-dwg 桥、
-  wgpu 无 stencil 画布、启动、50%、中文、虚拟键盘、返回确认
-  都待 CI + 真机）。
+- 状态：zh50.2（versionCode 22012）为中文修复版，未编译、未
+  真机验证（craft-* git 依赖、craft-dwg 桥、wgpu 无 stencil
+  画布、启动、50%、中文新装/升级迁移、虚拟键盘、返回确认都待
+  CI + 真机）。

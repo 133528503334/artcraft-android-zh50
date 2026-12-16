@@ -13,16 +13,29 @@
 //! folder under the suggested name; Open needs the SAF bridge (future
 //! work), drawings otherwise start blank (`Session::new`).
 //!
-//! House rules: Simplified Chinese forced (in-repo zh catalog; the
-//! Hans face is embedded from craft-fonts at build time by build.sh
-//! via CRAFT_FONTS_DIR — without it upstream falls back to English),
-//! UI scale 50% default (upstream `INTERFACE_SCALES` floor is already
-//! 0.5), landscape + back-confirm + IME blocking live in the Java shell.
+//! House rules: Simplified Chinese by default (in-repo zh catalog;
+//! the Hans face — LXGW WenKai Lite from craft-fonts'
+//! simplified-chinese-manifest, see apply_patch.py step 3b — is
+//! embedded at build time by build.sh via CRAFT_FONTS_DIR; without a
+//! Hans face upstream `theme::can_show` falls back to English, which
+//! was the device-reported bug). The language is migrated to Chinese
+//! once (fresh install, or an upgrade whose stored prefs pin English
+//! from the pre-fix build) under a storage marker; after that the
+//! user's own language choice is respected. UI scale 50% default
+//! (upstream `INTERFACE_SCALES` floor is already 0.5), landscape +
+//! back-confirm + IME blocking live in the Java shell.
 
 use std::path::PathBuf;
 
 use cadcraft_engine::Session;
 use cadcraft_ui_egui::{CadApp, Services};
+
+/// Storage marker for the one-time zh50 language migration: absent on
+/// fresh installs and on upgrades from builds that opened in English
+/// (their stored prefs may pin English), present once this build has
+/// defaulted the interface language to Chinese. Written in `save()`
+/// after the migration decision, so later language changes stick.
+const LANGUAGE_MIGRATION_KEY: &str = "cadcraft.zh50.language-default-zh.v1";
 
 struct AndroidShell {
     app: CadApp,
@@ -53,6 +66,11 @@ impl eframe::App for AndroidShell {
             cadcraft_ui_egui::autosave::PREFS_KEY,
             cadcraft_ui_egui::autosave::prefs_json(),
         );
+        // The creation closure already made the one-time language
+        // decision; persisting the marker here (with the prefs above,
+        // which now carry the migrated language) means the user's
+        // later language choice is never re-forced.
+        storage.set_string(LANGUAGE_MIGRATION_KEY, "1".to_string());
     }
 
     fn persist_egui_memory(&self) -> bool {
@@ -160,6 +178,10 @@ fn android_main(app: winit::platform::android::activity::AndroidApp) {
                 };
                 let mut app = CadApp::new(Session::new(), services);
                 app.system_languages = vec!["zh-Hans".to_string()];
+                let language_migrated = cc
+                    .storage
+                    .and_then(|s| s.get_string(LANGUAGE_MIGRATION_KEY))
+                    .is_some();
                 if let Some(profile) =
                     cc.storage.and_then(|s| s.get_string(cadcraft_ui_egui::options::PROFILE_KEY))
                 {
@@ -184,8 +206,14 @@ fn android_main(app: winit::platform::android::activity::AndroidApp) {
                     }
                     app.session.set_lisp_support_dir(Some(support));
                 }
-                // House rules, after saved settings so they win on Android.
-                app.ui.interface_language = cadcraft_ui_egui::i18n::Preference::Chinese;
+                // House rules, after saved settings. Language: migrate
+                // to Chinese once (fresh install defaults to it via
+                // UiState; an upgrade's stored prefs may pin English
+                // from the pre-fix build), then respect the user's
+                // choice — the marker is persisted in save().
+                if !language_migrated {
+                    app.ui.interface_language = cadcraft_ui_egui::i18n::Preference::Chinese;
+                }
                 app.options.interface_scale = 0.5;
                 // GPU canvas when wgpu is up (no stencil buffer handed over,
                 // as on the web); the CPU canvas path otherwise.
