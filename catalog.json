@@ -8,9 +8,10 @@
       "upstream_repo": "storytold/photocraft",
       "upstream_version": "0.24.6",
       "package": "com.xiaojie.artcraft.photocraft",
-      "status": "adapter_pilot_unverified",
+      "status": "published",
       "asset": "PhotoCraft-0.24.6-zh50-arm64.apk",
-      "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/PhotoCraft-0.24.6-zh50-arm64.apk"
+      "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/PhotoCraft-0.24.6-zh50-arm64.apk",
+      "scale_percent": 50
     },
     {
       "id": "vectorcraft",
@@ -20,7 +21,8 @@
       "package": "com.xiaojie.artcraft.vectorcraft",
       "status": "published",
       "asset": "VectorCraft-0.25.3-zh50-arm64.apk",
-      "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/VectorCraft-0.25.3-zh50-arm64.apk"
+      "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/VectorCraft-0.25.3-zh50-arm64.apk",
+      "scale_percent": 50
     },
     {
       "id": "filmcraft",
@@ -30,7 +32,8 @@
       "package": "com.xiaojie.artcraft.filmcraft",
       "status": "published",
       "asset": "FilmCraft-0.21.1-zh50-arm64.apk",
-      "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/FilmCraft-0.21.1-zh50-arm64.apk"
+      "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/FilmCraft-0.21.1-zh50-arm64.apk",
+      "scale_percent": 50
     },
     {
       "id": "lightcraft",
@@ -41,7 +44,8 @@
       "status": "published",
       "asset": "LightCraft-0.23.0-zh50-arm64.apk",
       "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/LightCraft-0.23.0-zh50-arm64.apk",
-      "note": "zh50-latest asset 199623266 B; pilot signing (uninstall first on signature mismatch); original icon; device verification pending; zh-Hans catalog 2534+338; full craft-fonts embed (large APK); no file picker; demo library seeded"
+      "note": "zh50-latest asset 199623266 B; pilot signing (uninstall first on signature mismatch); original icon; device verification pending; zh-Hans catalog 2534+338; full craft-fonts embed (large APK); no file picker; demo library seeded",
+      "scale_percent": 50
     },
     {
       "id": "pdfcraft",
@@ -52,7 +56,8 @@
       "status": "published",
       "asset": "PdfCraft-0.23.1-zh50-arm64.apk",
       "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/PdfCraft-0.23.1-zh50-arm64.apk",
-      "note": "zh50-latest asset 96326240 B; pilot signing (uninstall first on signature mismatch); original icon; device verification pending; zh-hans + Hans font embedded; no file dialogs in pilot"
+      "note": "zh50-latest asset 96326240 B; pilot signing (uninstall first on signature mismatch); original icon; device verification pending; zh-hans + Hans font embedded; no file dialogs in pilot",
+      "scale_percent": 100
     },
     {
       "id": "effectcraft",
@@ -63,7 +68,8 @@
       "status": "published",
       "asset": "EffectCraft-0.26.0-zh50-arm64.apk",
       "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/EffectCraft-0.26.0-zh50-arm64.apk",
-      "note": "zh50-latest asset 55419491 B; pilot signing (uninstall first on signature mismatch); original icon; device verification pending; zh completed by us: +2654 rows injected (panel/params/groups/popup), placeholder parity checked; LXGW WenKai Lite Hans; no file picker/audio/SAM2 in pilot"
+      "note": "zh50-latest asset 55419491 B; pilot signing (uninstall first on signature mismatch); original icon; device verification pending; zh completed by us: +2654 rows injected (panel/params/groups/popup), placeholder parity checked; LXGW WenKai Lite Hans; no file picker/audio/SAM2 in pilot",
+      "scale_percent": 50
     },
     {
       "id": "designcraft",
@@ -74,7 +80,8 @@
       "status": "published",
       "asset": "DesignCraft-0.22.0-zh50-arm64.apk",
       "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/DesignCraft-0.22.0-zh50-arm64.apk",
-      "note": "zh50-latest asset 70337123 B; pilot signing (uninstall first on signature mismatch); original icon; device verification pending"
+      "note": "zh50-latest asset 70337123 B; pilot signing (uninstall first on signature mismatch); original icon; device verification pending",
+      "scale_percent": 50
     },
     {
       "id": "figcraft",
@@ -85,7 +92,8 @@
       "status": "published",
       "asset": "FigCraft-0.20.0-zh50-arm64.apk",
       "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/FigCraft-0.20.0-zh50-arm64.apk",
-      "note": "zh50-latest asset 59269728 B; pilot signing (uninstall first on signature mismatch); original icon; device verification pending; zh-Hans 2216/2352 (94.2% draft); Noto Sans CJK SC embedded; no file picker/collab in pilot"
+      "note": "zh50-latest asset 59269728 B; pilot signing (uninstall first on signature mismatch); original icon; device verification pending; zh-Hans 2216/2352 (94.2% draft); Noto Sans CJK SC embedded; no file picker/collab in pilot",
+      "scale_percent": 50
     },
     {
       "id": "wordcraft",
@@ -96,7 +104,8 @@
       "status": "published",
       "asset": "WordCraft-0.21.0-zh50-arm64.apk",
       "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/WordCraft-0.21.0-zh50-arm64.apk",
-      "note": "zh50-latest asset 113533537 B; pilot signing (uninstall first on signature mismatch); original icon; device verification pending"
+      "note": "zh50-latest asset 113533537 B; pilot signing (uninstall first on signature mismatch); original icon; device verification pending",
+      "scale_percent": 100
     },
     {
       "id": "soundcraft",
@@ -107,7 +116,8 @@
       "status": "published",
       "asset": "SoundCraft-0.21.0-zh50-arm64.apk",
       "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/SoundCraft-0.21.0-zh50-arm64.apk",
-      "note": "zh50-latest asset 29618786 B; pilot signing (uninstall first on signature mismatch); original icon; device verification pending; zh-Hans catalog + bundled Noto Sans SC subset; no file dialogs, no audio player at startup in pilot"
+      "note": "zh50-latest asset 29618786 B; pilot signing (uninstall first on signature mismatch); original icon; device verification pending; zh-Hans catalog + bundled Noto Sans SC subset; no file dialogs, no audio player at startup in pilot",
+      "scale_percent": 50
     },
     {
       "id": "deckcraft",
@@ -115,9 +125,10 @@
       "upstream_repo": "storytold/deckcraft",
       "upstream_version": "0.20.0",
       "package": "com.xiaojie.artcraft.deckcraft",
-      "status": "adapter_pilot_unverified",
+      "status": "published",
       "asset": "DeckCraft-0.20.0-zh50-arm64.apk",
-      "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/DeckCraft-0.20.0-zh50-arm64.apk"
+      "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/DeckCraft-0.20.0-zh50-arm64.apk",
+      "scale_percent": 50
     },
     {
       "id": "cadcraft",
@@ -128,7 +139,8 @@
       "status": "published",
       "asset": "CADCraft-0.22.1-zh50-arm64.apk",
       "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/CADCraft-0.22.1-zh50-arm64.apk",
-      "note": "zh50-latest asset 53326432 B; pilot signing (uninstall first on signature mismatch); original icon; device verification pending; zh in-repo 1529 rows; craft-fonts Hans; DWG in-process; no file picker/printer in pilot"
+      "note": "zh50-latest asset 53326432 B; pilot signing (uninstall first on signature mismatch); original icon; device verification pending; zh in-repo 1529 rows; craft-fonts Hans; DWG in-process; no file picker/printer in pilot",
+      "scale_percent": 50
     },
     {
       "id": "gridcraft",
@@ -139,7 +151,8 @@
       "status": "published",
       "asset": "GridCraft-0.20.0-zh50-arm64.apk",
       "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/GridCraft-0.20.0-zh50-arm64.apk",
-      "note": "zh50-latest asset 24650337 B; pilot signing (uninstall first on signature mismatch); original icon; device verification pending"
+      "note": "zh50-latest asset 24650337 B; pilot signing (uninstall first on signature mismatch); original icon; device verification pending",
+      "scale_percent": 50
     },
     {
       "id": "materialcraft",
@@ -147,9 +160,10 @@
       "upstream_repo": "storytold/materialcraft",
       "upstream_version": "0.5.1",
       "package": "com.xiaojie.artcraft.materialcraft",
-      "status": "adapter_pilot_unverified",
+      "status": "published",
       "asset": "MaterialCraft-0.5.1-zh50-arm64.apk",
-      "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/MaterialCraft-0.5.1-zh50-arm64.apk"
+      "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/MaterialCraft-0.5.1-zh50-arm64.apk",
+      "scale_percent": 50
     },
     {
       "id": "texturecraft",
@@ -160,7 +174,8 @@
       "status": "published",
       "asset": "TextureCraft-0.7.4-zh50-arm64.apk",
       "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/TextureCraft-0.7.4-zh50-arm64.apk",
-      "note": "zh50-latest asset 46183012 B; pilot signing (uninstall first on signature mismatch); original icon; device verification pending; zh 895+1273 (100% UI strings); full CJK font set (large); exports to app-private Downloads, SAF pending"
+      "note": "zh50-latest asset 46183012 B; pilot signing (uninstall first on signature mismatch); original icon; device verification pending; zh 895+1273 (100% UI strings); full CJK font set (large); exports to app-private Downloads, SAF pending",
+      "scale_percent": 50
     },
     {
       "id": "anicraft",
@@ -171,7 +186,8 @@
       "status": "published",
       "asset": "AniCraft-0.3.0-zh50-arm64.apk",
       "download_url": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/AniCraft-0.3.0-zh50-arm64.apk",
-      "note": "zh50-latest asset 27734624 B; pilot signing (uninstall first on signature mismatch); zh translation+original icon, device re-verify pending"
+      "note": "zh50-latest asset 27734624 B; pilot signing (uninstall first on signature mismatch); zh translation+original icon, device re-verify pending",
+      "scale_percent": 50
     }
   ]
 }
