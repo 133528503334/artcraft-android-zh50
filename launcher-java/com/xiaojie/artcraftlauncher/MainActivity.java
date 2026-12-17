@@ -346,6 +346,9 @@ public class MainActivity extends Activity {
         info.addView(singleLine(app.optString("desc", ""), 11, GREY, false));
         info.addView(singleLine("v" + versionName + " · "
                 + String.format(Locale.US, "%.1f", sizeMb) + " MB", 10, GREY, false));
+        String updated = formatUpdatedAt(app.optString("updatedAt", ""));
+        if (updated.length() > 0)
+            info.addView(singleLine("更新 " + updated, 10, GREY, false));
         final ProgressBar bar = new ProgressBar(this, null,
                 android.R.attr.progressBarStyleHorizontal);
         bar.setMax(100);
@@ -413,6 +416,22 @@ public class MainActivity extends Activity {
         t.setSingleLine(true);
         t.setEllipsize(android.text.TextUtils.TruncateAt.END);
         return t;
+    }
+
+    /** Catalog updatedAt (ISO UTC) -> "YYYY-MM-DD" in Asia/Shanghai. */
+    private String formatUpdatedAt(String iso) {
+        if (iso == null || iso.length() < 10) return "";
+        try {
+            java.text.SimpleDateFormat in = new java.text.SimpleDateFormat(
+                    "yyyy-MM-dd'T'HH:mm:ss'Z'", Locale.US);
+            in.setTimeZone(java.util.TimeZone.getTimeZone("UTC"));
+            java.text.SimpleDateFormat out = new java.text.SimpleDateFormat(
+                    "yyyy-MM-dd", Locale.CHINA);
+            out.setTimeZone(java.util.TimeZone.getTimeZone("Asia/Shanghai"));
+            return out.format(in.parse(iso));
+        } catch (Exception e) {
+            return iso.substring(0, 10);
+        }
     }
 
     private TextView chip(String s) {
@@ -634,6 +653,7 @@ public class MainActivity extends Activity {
         int percent;
         boolean installed;
         String url; long total;
+        String catalogUpdatedAt;
     }
 
     private LinearLayout downloadsList;
@@ -793,6 +813,11 @@ public class MainActivity extends Activity {
                     : ("ArtCraft-Launcher".equals(e.name) ? "launcher" : e.name);
             if (e.versionName == null || e.versionName.length() == 0)
                 e.versionName = app != null ? app.optString("versionName", "") : "";
+            if (app != null) e.catalogUpdatedAt = app.optString("updatedAt", "");
+            else if ("launcher".equals(e.id) && currentCatalog != null) {
+                JSONObject self = currentCatalog.optJSONObject("launcher");
+                if (self != null) e.catalogUpdatedAt = self.optString("updatedAt", "");
+            }
             int installedCode = -1, catalogCode = 0;
             if ("launcher".equals(e.id)) {
                 installedCode = ownVersionCode();
@@ -880,6 +905,9 @@ public class MainActivity extends Activity {
                         ? " · v" + e.versionName : "")
                 + " · " + fmtSize(e.bytes)
                 + (when.length() > 0 ? " · " + when : ""), 11, GREY, false));
+        String upd = formatUpdatedAt(e.catalogUpdatedAt);
+        if (upd.length() > 0)
+            info.addView(singleLine("更新 " + upd, 10, GREY, false));
         if (e.status == DownloadService.ST_RUNNING) {
             ProgressBar bar = new ProgressBar(this, null,
                     android.R.attr.progressBarStyleHorizontal);
