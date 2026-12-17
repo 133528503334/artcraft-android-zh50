@@ -178,6 +178,28 @@ public class MainActivity extends Activity {
                     }
                 });
                 grid.addView(banner, 0);
+                // Prominent prompt once per new launcher version;
+                // the banner above stays until updated.
+                final int selfCode = self.optInt("versionCode", 0);
+                android.content.SharedPreferences prefs =
+                        getSharedPreferences("launcher", MODE_PRIVATE);
+                if (prefs.getInt("promptedLauncherCode", 0) < selfCode) {
+                    prefs.edit().putInt("promptedLauncherCode", selfCode).apply();
+                    new AlertDialog.Builder(this)
+                            .setTitle("ArtCraft Launcher 有新版")
+                            .setMessage("新版 v" + vn + " 已发布，现在更新吗？"
+                                    + "更新后 16 款软件的更新照常自动获取。")
+                            .setPositiveButton("立即更新",
+                                    new DialogInterface.OnClickListener() {
+                                @Override public void onClick(DialogInterface d, int w) {
+                                    download("launcher", "ArtCraft-Launcher", url,
+                                            self.optLong("sizeBytes", 0), vn,
+                                            null, null);
+                                }
+                            })
+                            .setNegativeButton("稍后", null)
+                            .show();
+                }
             }
         } catch (Exception e) {
             grid.addView(text("目录读取失败：" + e.getMessage(), 13, Color.RED, false));
@@ -486,7 +508,47 @@ public class MainActivity extends Activity {
             }
         } else if (t.status == DownloadService.ST_DONE) {
             if (pb != null) pb.setVisibility(View.GONE);
-            if (b != null) {
+            // Priority: a newer catalog version beats an already
+            // downloaded older APK — show 更新, not 安装.
+            JSONObject catApp = catalogAppById(id);
+            int catalogCode = catApp != null ? catApp.optInt("versionCode", 0) : 0;
+            int downloadedCode = archiveVersionCode(
+                    DownloadService.apkFile(this, name));
+            int installedCode = "launcher".equals(id) ? ownVersionCode()
+                    : (catApp != null
+                            ? installedVersionCode(catApp.optString("package")) : -1);
+            if (b != null && catalogCode > installedCode
+                    && downloadedCode >= 0 && downloadedCode < catalogCode
+                    && catApp != null
+                    && catApp.optString("downloadUrl", "").length() > 0) {
+                final String newUrl = catApp.optString("downloadUrl", "");
+                final long newSize = catApp.optLong("sizeBytes", 0);
+                final String newVn = catApp.optString("versionName", "");
+                b.setEnabled(true);
+                b.setText("更新");
+                b.setTextColor(WHITE);
+                b.setBackground(rounded(BLACK, BLACK, 999));
+                b.setOnClickListener(new View.OnClickListener() {
+                    @Override public void onClick(View v) {
+                        download(id, name, newUrl, newSize, newVn, b, pb);
+                    }
+                });
+            } else if (b != null && installedCode >= catalogCode
+                    && catalogCode > 0 && downloadedCode <= installedCode) {
+                b.setEnabled(true);
+                b.setText("launcher".equals(id) ? "已最新" : "打开");
+                b.setTextColor(WHITE);
+                b.setBackground(rounded(BLACK, BLACK, 999));
+                b.setOnClickListener(new View.OnClickListener() {
+                    @Override public void onClick(View v) {
+                        if ("launcher".equals(id)) return;
+                        Intent launch = getPackageManager()
+                                .getLaunchIntentForPackage(
+                                        catApp.optString("package"));
+                        if (launch != null) startActivity(launch);
+                    }
+                });
+            } else if (b != null) {
                 b.setEnabled(true);
                 b.setText("安装");
                 b.setTextColor(WHITE);
@@ -497,7 +559,8 @@ public class MainActivity extends Activity {
                     }
                 });
             }
-            if (autoInstall && autoInstalled.add(id + ":" + t.done)) {
+            if (autoInstall && downloadedCode >= catalogCode
+                    && autoInstalled.add(id + ":" + t.done)) {
                 installApk(DownloadService.apkFile(this, name));
             }
         } else if (t.status == DownloadService.ST_FAILED) {
@@ -661,6 +724,28 @@ public class MainActivity extends Activity {
         return null;
     }
 
+    private JSONObject catalogAppById(String id) {
+        try {
+            if ("launcher".equals(id)) return currentCatalog.optJSONObject("launcher");
+            JSONArray apps = currentCatalog.getJSONArray("apps");
+            for (int i = 0; i < apps.length(); i++) {
+                JSONObject a = apps.getJSONObject(i);
+                if (id.equals(a.optString("id"))) return a;
+            }
+        } catch (Exception ignored) { }
+        return null;
+    }
+
+    /** versionCode inside a downloaded APK file, -1 if unreadable. */
+    private int archiveVersionCode(File apk) {
+        try {
+            if (apk == null || !apk.exists()) return -1;
+            android.content.pm.PackageInfo pi = getPackageManager()
+                    .getPackageArchiveInfo(apk.getAbsolutePath(), 0);
+            return pi == null ? -1 : (int) pi.getLongVersionCode();
+        } catch (Exception e) { return -1; }
+    }
+
     /** Tasks from downloads.json merged with a scan of the download dir,
      *  so orphan .apk/.part files are listed and cleanable too. */
     private java.util.List<DlEntry> collectDownloads() {
@@ -724,8 +809,14 @@ public class MainActivity extends Activity {
                 e.state = "下载中 " + e.percent + "%";
             else if (e.status == DownloadService.ST_FAILED)
                 e.state = "下载失败";
-            else if (apkLen > 0)
-                e.state = e.installed ? "已安装" : "已下载";
+            else if (apkLen > 0) {
+                int downloadedCode = archiveVersionCode(e.apk);
+                if (e.installed) e.state = "已安装";
+                else if (catalogCode > 0 && downloadedCode >= 0
+                        && downloadedCode < catalogCode)
+                    e.state = "已过时 · 有新版";
+                else e.state = "已下载";
+            }
             else
                 e.state = "未完成";
             out.add(e);
