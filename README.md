@@ -15,7 +15,7 @@
 2. 默认简体中文：壳层设置 `zh-CN`，Rust 入口强制 `zh-hans`。
    注意：AniCraft 上游尚无中文目录，试点版界面仍是英文，翻译 + 中文字体是后续工作，不冒充已完成。
 3. 界面默认 50%（补丁改 `ui_scale` 默认值并放宽缩放下限）；例外：PdfCraft、
-   WordCraft、PhotoCraft 默认 100%（真机反馈 50% 太小），一次性迁移只重置
+   WordCraft 默认 100%、PhotoCraft 默认 200%（真机反馈），一次性迁移只重置
    缩放，之后用户自选持久化。目录 `interfaceScale` 逐款记录。
 4. 屏蔽虚拟键盘：不调用系统输入法，`windowSoftInputMode=stateAlwaysHidden|adjustNothing`；
    代价是不能用手机输入法打字，实体键盘与粘贴可用。

@@ -21,9 +21,9 @@
 //! from craft-i18n + Hans faces from craft-fonts, both embedded at
 //! build time by build.sh via CRAFT_I18N_DIR/CRAFT_FONTS_DIR; the
 //! native CJK loader in ui-egui picks the Hans face for zh-hans),
-//! interface scale 100% default (user device feedback 2026-12-17:
-//! 50% too small, same exception as PdfCraft/WordCraft; apply_patch
-//! defaults Android to upstream's `P100` and keeps our added `P50`
+//! interface scale 200% default (user device feedback 2026-12-17;
+//! apply_patch defaults Android to upstream's `P200` (upstream
+//! already ships P200/P250/P300 choices) and keeps our added `P50`
 //! choice available; seeded/migrated once via marker below, then a
 //! scale the user picks persists), orientation policy +
 //! back-confirm + IME blocking live in the Java shell.
@@ -37,12 +37,13 @@ use photocraft_ui_egui::{FileDialogAnswer, FileDialogRequest, PhotocraftApp, Ser
 
 /// One-time UI-scale migration marker, in the app-private folder.
 /// The old build re-forced 50% after loading saved preferences on
-/// every launch, so an upgraded install may hold a stored 50% the
-/// user never chose. While this marker is absent the entry resets
-/// ONLY the scale to 100%; the marker is written after the app's
+/// every launch, and the next build migrated it to 100%, so an
+/// upgraded install may hold a stored 50%/100% the user never
+/// chose. While this v2 marker is absent the entry resets
+/// ONLY the scale to 200%; the marker is written after the app's
 /// save/exit path, so a process killed before saving re-migrates
 /// next launch. Once present, the saved scale wins.
-const UI_SCALE_MARKER: &str = "ui-scale-default-100.v1";
+const UI_SCALE_MARKER: &str = "ui-scale-default-200.v2";
 
 struct AndroidShell {
     app: Box<PhotocraftApp>,
@@ -185,7 +186,7 @@ fn android_main(app: winit::platform::android::activity::AndroidApp) {
                 );
                 // House rules, after saved preferences load inside
                 // with_context, so they win on Android. Language is
-                // forced every launch; scale is reset to 100% only
+                // forced every launch; scale is reset to 200% only
                 // while the one-time migration marker is absent.
                 let scale_marker = data_dir
                     .as_ref()
@@ -195,7 +196,7 @@ fn android_main(app: winit::platform::android::activity::AndroidApp) {
                 app.session.edit_prefs(|prefs| {
                     prefs.interface.language = "zh-hans".to_string();
                     if migrate_scale {
-                        prefs.interface.ui_scale = UiScale::P100;
+                        prefs.interface.ui_scale = UiScale::P200;
                     }
                 });
                 app.set_theme(&cc.egui_ctx, AppTheme::pro());
