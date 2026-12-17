@@ -1,6 +1,6 @@
 {
   "suite": "ArtCraft official 16",
-  "updatedAt": "2026-12-17T06:46:02Z",
+  "updatedAt": "2026-12-17T07:34:07Z",
   "launcher": {
     "name": "ArtCraft Launcher",
     "package": "com.xiaojie.artcraftlauncher",
@@ -31,14 +31,14 @@
       "name": "VectorCraft",
       "desc": "矢量绘图",
       "package": "com.xiaojie.artcraft.vectorcraft",
-      "versionName": "0.25.3-zh50.2",
-      "versionCode": 25033,
-      "sizeBytes": 152105571,
+      "versionName": "0.25.3-zh50.3",
+      "versionCode": 25034,
+      "sizeBytes": 152109667,
       "asset": "VectorCraft-0.25.3-zh50-arm64.apk",
       "downloadUrl": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/VectorCraft-0.25.3-zh50-arm64.apk",
       "status": "published",
       "interfaceScale": 65,
-      "updatedAt": "2026-12-17T05:31:26Z"
+      "updatedAt": "2026-12-17T07:34:05Z"
     },
     {
       "id": "filmcraft",
