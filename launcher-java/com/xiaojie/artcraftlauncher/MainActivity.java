@@ -56,7 +56,10 @@ public class MainActivity extends Activity {
     private static final String CATALOG_URL =
             "https://raw.githubusercontent.com/133528503334/artcraft-android-zh50/main/catalog.json";
     private LinearLayout grid;
+    private LinearLayout mainRoot;
     private TextView catalogStatus;
+    private TextView downloadsChip;
+    private boolean showingDownloads;
     private JSONObject currentCatalog;
     private static final int BLACK = Color.rgb(10, 10, 10);
     private static final int WHITE = Color.WHITE;
@@ -100,11 +103,23 @@ public class MainActivity extends Activity {
         titles.addView(catalogStatus);
         header.addView(titles, new LinearLayout.LayoutParams(0,
                 ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        LinearLayout chips = new LinearLayout(this);
+        chips.setOrientation(LinearLayout.VERTICAL);
         TextView refresh = chip("刷新目录");
         refresh.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { fetchRemoteCatalog(); }
         });
-        header.addView(refresh);
+        chips.addView(refresh);
+        downloadsChip = chip("下载管理");
+        LinearLayout.LayoutParams dcp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        dcp.setMargins(dp(6), dp(6), 0, 0);
+        downloadsChip.setLayoutParams(dcp);
+        downloadsChip.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { showDownloads(); }
+        });
+        chips.addView(downloadsChip);
+        header.addView(chips);
         root.addView(header);
 
         ScrollView scroll = new ScrollView(this);
@@ -114,7 +129,9 @@ public class MainActivity extends Activity {
         scroll.addView(grid);
         root.addView(scroll, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+        mainRoot = root;
         setContentView(root);
+        updateDownloadsBadge();
 
         try {
             String cached = readCache();
@@ -157,7 +174,7 @@ public class MainActivity extends Activity {
                 banner.setBackground(rounded(BLACK, BLACK, 12));
                 banner.setOnClickListener(new View.OnClickListener() {
                     @Override public void onClick(View v) {
-                        download("launcher", "ArtCraft-Launcher", url, self.optLong("sizeBytes", 0), null, null);
+                        download("launcher", "ArtCraft-Launcher", url, self.optLong("sizeBytes", 0), vn, null, null);
                     }
                 });
                 grid.addView(banner, 0);
@@ -248,10 +265,16 @@ public class MainActivity extends Activity {
     protected void onResume() {
         super.onResume();
         DownloadService.setListener(new DownloadService.Listener() {
-            @Override public void onDownloadsChanged() { refreshDownloadUi(); }
+            @Override public void onDownloadsChanged() {
+                updateDownloadsBadge();
+                if (showingDownloads) refreshDownloads();
+                else refreshDownloadUi();
+            }
         });
+        updateDownloadsBadge();
         // refresh 打开/更新 states after returning from installer
-        if (currentCatalog != null) renderCatalog();
+        if (showingDownloads) refreshDownloads();
+        else if (currentCatalog != null) renderCatalog();
     }
 
     @Override
@@ -328,7 +351,7 @@ public class MainActivity extends Activity {
             btn.setTextColor(WHITE);
             btn.setBackground(rounded(BLACK, BLACK, 999));
             btn.setOnClickListener(new View.OnClickListener() {
-                @Override public void onClick(View v) { download(id, name, url, app.optLong("sizeBytes", 0), btn, bar); }
+                @Override public void onClick(View v) { download(id, name, url, app.optLong("sizeBytes", 0), versionName, btn, bar); }
             });
         } else if (installedCode >= 0) {
             btn.setText("打开");
@@ -347,7 +370,7 @@ public class MainActivity extends Activity {
             btn.setTextColor(WHITE);
             btn.setBackground(rounded(BLACK, BLACK, 999));
             btn.setOnClickListener(new View.OnClickListener() {
-                @Override public void onClick(View v) { download(id, name, url, app.optLong("sizeBytes", 0), btn, bar); }
+                @Override public void onClick(View v) { download(id, name, url, app.optLong("sizeBytes", 0), versionName, btn, bar); }
             });
         } else {
             btn.setText("待发布");
@@ -391,7 +414,7 @@ public class MainActivity extends Activity {
     }
 
     private void download(final String id, final String name, final String url,
-                          long size, Button btn, ProgressBar bar) {
+                          long size, String versionName, Button btn, ProgressBar bar) {
         if (Build.VERSION.SDK_INT >= 33
                 && checkSelfPermission("android.permission.POST_NOTIFICATIONS")
                         != PackageManager.PERMISSION_GRANTED) {
@@ -405,6 +428,7 @@ public class MainActivity extends Activity {
         i.putExtra(DownloadService.EXTRA_NAME, name);
         i.putExtra(DownloadService.EXTRA_URL, url);
         i.putExtra(DownloadService.EXTRA_SIZE, size);
+        i.putExtra(DownloadService.EXTRA_VERSION, versionName == null ? "" : versionName);
         if (Build.VERSION.SDK_INT >= 26) startForegroundService(i);
         else startService(i);
         Toast.makeText(this, "开始下载 " + name + "（后台继续下载）",
@@ -485,7 +509,7 @@ public class MainActivity extends Activity {
                 final long total = t.total;
                 b.setOnClickListener(new View.OnClickListener() {
                     @Override public void onClick(View v) {
-                        download(id, name, url, total, b, pb);
+                        download(id, name, url, total, t.versionName, b, pb);
                     }
                 });
             }
@@ -516,6 +540,10 @@ public class MainActivity extends Activity {
     @Override
     public boolean dispatchKeyEvent(KeyEvent event) {
         if (event.getKeyCode() == KeyEvent.KEYCODE_BACK) {
+            if (showingDownloads) {
+                if (event.getAction() == KeyEvent.ACTION_DOWN) hideDownloads();
+                return true;
+            }
             if (event.getAction() == KeyEvent.ACTION_DOWN) {
                 new AlertDialog.Builder(this)
                         .setTitle("退出 ArtCraft Launcher？")
@@ -529,6 +557,359 @@ public class MainActivity extends Activity {
             return true;
         }
         return super.dispatchKeyEvent(event);
+    }
+
+
+    // ---- 下载管理 (downloads list + package cleanup) ----
+
+    private static class DlEntry {
+        String id, name, versionName, state;
+        File apk, part;
+        long bytes;          // apk + part on disk
+        long time;           // download / file time
+        int status = -1;     // DownloadService ST_* or -1 orphan
+        int percent;
+        boolean installed;
+        String url; long total;
+    }
+
+    private LinearLayout downloadsList;
+    private TextView downloadsSummary;
+
+    private void updateDownloadsBadge() {
+        if (downloadsChip == null) return;
+        long bytes = DownloadService.totalPackageBytes(this);
+        downloadsChip.setText(bytes > 0 ? "下载管理 · " + fmtSize(bytes) : "下载管理");
+    }
+
+    private String fmtSize(long bytes) {
+        if (bytes >= 1073741824L)
+            return String.format(Locale.US, "%.2f GB", bytes / 1073741824.0);
+        if (bytes >= 1048576L)
+            return String.format(Locale.US, "%.1f MB", bytes / 1048576.0);
+        if (bytes >= 1024L)
+            return String.format(Locale.US, "%.0f KB", bytes / 1024.0);
+        return bytes + " B";
+    }
+
+    private void showDownloads() {
+        showingDownloads = true;
+        LinearLayout root = new LinearLayout(this);
+        root.setOrientation(LinearLayout.VERTICAL);
+        root.setBackgroundColor(BG);
+        root.setPadding(dp(18), dp(14), dp(18), dp(10));
+
+        LinearLayout header = new LinearLayout(this);
+        header.setOrientation(LinearLayout.HORIZONTAL);
+        header.setGravity(Gravity.CENTER_VERTICAL);
+        TextView back = chip("‹ 返回");
+        back.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { hideDownloads(); }
+        });
+        header.addView(back);
+        LinearLayout titles = new LinearLayout(this);
+        titles.setOrientation(LinearLayout.VERTICAL);
+        titles.setPadding(dp(12), 0, 0, 0);
+        titles.addView(text("下载管理", 22, BLACK, true));
+        downloadsSummary = text("", 12, GREY, false);
+        titles.addView(downloadsSummary);
+        header.addView(titles, new LinearLayout.LayoutParams(0,
+                ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        root.addView(header);
+
+        LinearLayout actions = new LinearLayout(this);
+        actions.setOrientation(LinearLayout.HORIZONTAL);
+        actions.setPadding(0, dp(12), 0, dp(4));
+        TextView cleanAll = chip("清理全部安装包");
+        cleanAll.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { confirmClean(false); }
+        });
+        actions.addView(cleanAll);
+        TextView cleanInstalled = chip("清理已安装的包");
+        cleanInstalled.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { confirmClean(true); }
+        });
+        actions.addView(cleanInstalled);
+        root.addView(actions);
+
+        ScrollView scroll = new ScrollView(this);
+        downloadsList = new LinearLayout(this);
+        downloadsList.setOrientation(LinearLayout.VERTICAL);
+        downloadsList.setPadding(0, dp(8), 0, dp(6));
+        scroll.addView(downloadsList);
+        root.addView(scroll, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+        setContentView(root);
+        refreshDownloads();
+    }
+
+    private void hideDownloads() {
+        showingDownloads = false;
+        setContentView(mainRoot);
+        updateDownloadsBadge();
+        if (currentCatalog != null) renderCatalog();
+    }
+
+    private JSONObject catalogAppByName(String name) {
+        try {
+            JSONArray apps = currentCatalog.getJSONArray("apps");
+            for (int i = 0; i < apps.length(); i++) {
+                JSONObject a = apps.getJSONObject(i);
+                if (name.equals(a.optString("name"))) return a;
+            }
+        } catch (Exception ignored) { }
+        return null;
+    }
+
+    /** Tasks from downloads.json merged with a scan of the download dir,
+     *  so orphan .apk/.part files are listed and cleanable too. */
+    private java.util.List<DlEntry> collectDownloads() {
+        java.util.Map<String, DlEntry> byName = new java.util.LinkedHashMap<>();
+        for (DownloadService.Task t : DownloadService.snapshot(this)) {
+            DlEntry e = new DlEntry();
+            e.id = t.id; e.name = t.name; e.versionName = t.versionName;
+            e.status = t.status; e.percent = t.percent();
+            e.url = t.url; e.total = t.total; e.time = t.updatedAt;
+            e.apk = DownloadService.apkFile(this, t.name);
+            e.part = new File(e.apk.getAbsolutePath() + ".part");
+            byName.put(t.name, e);
+        }
+        File[] files = DownloadService.downloadDir(this).listFiles();
+        if (files != null) for (File f : files) {
+            String fn = f.getName();
+            String name = null;
+            if (fn.endsWith("-zh50.apk")) name = fn.substring(0, fn.length() - 9);
+            else if (fn.endsWith("-zh50.apk.part")) name = fn.substring(0, fn.length() - 14);
+            else if (fn.endsWith(".apk")) name = fn.substring(0, fn.length() - 4);
+            else if (fn.endsWith(".apk.part")) name = fn.substring(0, fn.length() - 9);
+            if (name == null || name.length() == 0) continue;
+            DlEntry e = byName.get(name);
+            if (e == null) {
+                e = new DlEntry();
+                e.name = name;
+                e.apk = new File(DownloadService.downloadDir(this), name + "-zh50.apk");
+                if (!e.apk.exists() && fn.endsWith(".apk")) e.apk = f;
+                e.part = new File(e.apk.getAbsolutePath() + ".part");
+                byName.put(name, e);
+            }
+        }
+        java.util.List<DlEntry> out = new java.util.ArrayList<>();
+        for (DlEntry e : byName.values()) {
+            long apkLen = e.apk.exists() ? e.apk.length() : 0;
+            long partLen = e.part.exists() ? e.part.length() : 0;
+            e.bytes = apkLen + partLen;
+            if (e.status != DownloadService.ST_RUNNING && e.bytes == 0) {
+                if (e.id != null) DownloadService.removeTask(this, e.id);
+                continue; // stale record, file already gone
+            }
+            if (e.time <= 0) e.time = Math.max(e.apk.lastModified(), e.part.lastModified());
+            JSONObject app = catalogAppByName(e.name);
+            if (e.id == null) e.id = app != null ? app.optString("id")
+                    : ("ArtCraft-Launcher".equals(e.name) ? "launcher" : e.name);
+            if (e.versionName == null || e.versionName.length() == 0)
+                e.versionName = app != null ? app.optString("versionName", "") : "";
+            int installedCode = -1, catalogCode = 0;
+            if ("launcher".equals(e.id)) {
+                installedCode = ownVersionCode();
+                JSONObject self = currentCatalog != null
+                        ? currentCatalog.optJSONObject("launcher") : null;
+                if (self != null) catalogCode = self.optInt("versionCode", 0);
+            } else if (app != null) {
+                installedCode = installedVersionCode(app.optString("package"));
+                catalogCode = app.optInt("versionCode", 0);
+            }
+            e.installed = installedCode >= 0 && catalogCode > 0
+                    && installedCode >= catalogCode;
+            if (e.status == DownloadService.ST_RUNNING)
+                e.state = "下载中 " + e.percent + "%";
+            else if (e.status == DownloadService.ST_FAILED)
+                e.state = "下载失败";
+            else if (apkLen > 0)
+                e.state = e.installed ? "已安装" : "已下载";
+            else
+                e.state = "未完成";
+            out.add(e);
+        }
+        java.util.Collections.sort(out, new java.util.Comparator<DlEntry>() {
+            @Override public int compare(DlEntry a, DlEntry b) {
+                return Long.compare(b.time, a.time);
+            }
+        });
+        return out;
+    }
+
+    private void refreshDownloads() {
+        if (downloadsList == null) return;
+        java.util.List<DlEntry> entries = collectDownloads();
+        long total = 0;
+        for (DlEntry e : entries) total += e.bytes;
+        downloadsSummary.setText(entries.isEmpty()
+                ? "暂无下载的安装包"
+                : entries.size() + " 个安装包 · 共 " + fmtSize(total));
+        downloadsList.removeAllViews();
+        if (entries.isEmpty()) {
+            TextView empty = text("还没有下载任何软件，下载后安装包会列在这里，可随时清理。",
+                    13, GREY, false);
+            empty.setPadding(dp(4), dp(16), dp(4), 0);
+            downloadsList.addView(empty);
+            return;
+        }
+        for (DlEntry e : entries) downloadsList.addView(downloadRow(e));
+    }
+
+    private View downloadRow(final DlEntry e) {
+        LinearLayout card = new LinearLayout(this);
+        card.setOrientation(LinearLayout.HORIZONTAL);
+        card.setGravity(Gravity.CENTER_VERTICAL);
+        card.setPadding(dp(10), dp(10), dp(10), dp(10));
+        card.setBackground(rounded(WHITE, LINE, 16));
+        LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        cp.setMargins(dp(2), dp(4), dp(2), dp(4));
+        card.setLayoutParams(cp);
+
+        ImageView icon = new ImageView(this);
+        try {
+            String path = "launcher".equals(e.id) ? "logo.png" : "icons/" + e.id + ".png";
+            InputStream in = getAssets().open(path);
+            icon.setImageBitmap(BitmapFactory.decodeStream(in));
+            in.close();
+        } catch (Exception ignored) { }
+        icon.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        card.addView(icon, new LinearLayout.LayoutParams(dp(42), dp(42)));
+
+        LinearLayout info = new LinearLayout(this);
+        info.setOrientation(LinearLayout.VERTICAL);
+        info.setPadding(dp(9), 0, dp(4), 0);
+        info.addView(singleLine(e.name, 14, BLACK, true));
+        String when = e.time > 0 ? new java.text.SimpleDateFormat("MM-dd HH:mm",
+                Locale.CHINA).format(new java.util.Date(e.time)) : "";
+        info.addView(singleLine(e.state
+                + (e.versionName != null && e.versionName.length() > 0
+                        ? " · v" + e.versionName : "")
+                + " · " + fmtSize(e.bytes)
+                + (when.length() > 0 ? " · " + when : ""), 11, GREY, false));
+        if (e.status == DownloadService.ST_RUNNING) {
+            ProgressBar bar = new ProgressBar(this, null,
+                    android.R.attr.progressBarStyleHorizontal);
+            bar.setMax(100);
+            bar.setProgress(e.percent);
+            LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, dp(4));
+            blp.setMargins(0, dp(5), dp(6), 0);
+            info.addView(bar, blp);
+        }
+        card.addView(info, new LinearLayout.LayoutParams(0,
+                ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+
+        if (e.status == DownloadService.ST_RUNNING) {
+            card.addView(rowButton("取消", new View.OnClickListener() {
+                @Override public void onClick(View v) {
+                    Intent i = new Intent(MainActivity.this, DownloadService.class);
+                    i.setAction(DownloadService.ACTION_CANCEL);
+                    i.putExtra(DownloadService.EXTRA_ID, e.id);
+                    startService(i);
+                    handler.postDelayed(new Runnable() {
+                        @Override public void run() { refreshDownloads(); }
+                    }, 400);
+                }
+            }));
+        } else {
+            if (e.apk.exists() && e.apk.length() > 0) {
+                card.addView(rowButton("安装", new View.OnClickListener() {
+                    @Override public void onClick(View v) { installApk(e.apk); }
+                }));
+            } else if (e.status == DownloadService.ST_FAILED && e.url != null) {
+                card.addView(rowButton("重试", new View.OnClickListener() {
+                    @Override public void onClick(View v) {
+                        download(e.id, e.name, e.url, e.total, e.versionName, null, null);
+                        handler.postDelayed(new Runnable() {
+                            @Override public void run() { refreshDownloads(); }
+                        }, 400);
+                    }
+                }));
+            }
+            card.addView(rowButton("删除", new View.OnClickListener() {
+                @Override public void onClick(View v) { confirmDelete(e); }
+            }));
+        }
+        return card;
+    }
+
+    private Button rowButton(String label, View.OnClickListener listener) {
+        Button b = new Button(this);
+        b.setText(label);
+        b.setTextSize(12);
+        b.setTextColor(WHITE);
+        b.setBackground(rounded(BLACK, BLACK, 999));
+        b.setPadding(dp(12), dp(4), dp(12), dp(4));
+        b.setMinWidth(0); b.setMinimumWidth(0);
+        b.setMinHeight(0); b.setMinimumHeight(0);
+        b.setSingleLine(true);
+        b.setOnClickListener(listener);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, dp(34));
+        lp.setMargins(dp(6), 0, 0, 0);
+        b.setLayoutParams(lp);
+        return b;
+    }
+
+    private long deleteEntry(DlEntry e) {
+        long freed = 0;
+        if (e.apk.exists()) { freed += e.apk.length(); e.apk.delete(); }
+        if (e.part.exists()) { freed += e.part.length(); e.part.delete(); }
+        if (e.id != null) DownloadService.removeTask(this, e.id);
+        return freed;
+    }
+
+    private void confirmDelete(final DlEntry e) {
+        new AlertDialog.Builder(this)
+                .setTitle("删除 " + e.name + " 安装包？")
+                .setMessage("将释放 " + fmtSize(e.bytes) + "，已安装的软件不受影响。")
+                .setPositiveButton("删除", new DialogInterface.OnClickListener() {
+                    @Override public void onClick(DialogInterface d, int w) {
+                        long freed = deleteEntry(e);
+                        Toast.makeText(MainActivity.this,
+                                "已删除，释放 " + fmtSize(freed), Toast.LENGTH_SHORT).show();
+                        updateDownloadsBadge();
+                        refreshDownloads();
+                    }
+                })
+                .setNegativeButton("取消", null)
+                .show();
+    }
+
+    private void confirmClean(final boolean installedOnly) {
+        java.util.List<DlEntry> targets = new java.util.ArrayList<>();
+        long total = 0;
+        for (DlEntry e : collectDownloads()) {
+            if (e.status == DownloadService.ST_RUNNING) continue;
+            if (installedOnly && !e.installed) continue;
+            targets.add(e);
+            total += e.bytes;
+        }
+        if (targets.isEmpty()) {
+            Toast.makeText(this, installedOnly ? "没有已安装软件的安装包可清理"
+                    : "没有可清理的安装包", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        final java.util.List<DlEntry> list = targets;
+        new AlertDialog.Builder(this)
+                .setTitle(installedOnly ? "清理已安装的安装包？" : "清理全部安装包？")
+                .setMessage("共 " + list.size() + " 个，将释放 " + fmtSize(total)
+                        + "。已安装的软件不受影响，正在下载的不会清理。")
+                .setPositiveButton("清理", new DialogInterface.OnClickListener() {
+                    @Override public void onClick(DialogInterface d, int w) {
+                        long freed = 0;
+                        for (DlEntry e : list) freed += deleteEntry(e);
+                        Toast.makeText(MainActivity.this,
+                                "已清理，释放 " + fmtSize(freed), Toast.LENGTH_SHORT).show();
+                        updateDownloadsBadge();
+                        refreshDownloads();
+                    }
+                })
+                .setNegativeButton("取消", null)
+                .show();
     }
 
     private TextView text(String s, int sp, int color, boolean bold) {

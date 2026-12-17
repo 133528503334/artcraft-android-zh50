@@ -26,8 +26,8 @@ ORDER = [
 ]
 SCALE = {"pdfcraft": 100, "wordcraft": 100, "photocraft": 100}  # rest 50 (user device feedback)
 LAUNCHER = {"name": "ArtCraft Launcher", "package": "com.xiaojie.artcraftlauncher",
-            "versionName": "0.3.1", "versionCode": 10,
-            "asset": "ArtCraft-Launcher-0.3.1.apk"}
+            "versionName": "0.3.2", "versionCode": 11,
+            "asset": "ArtCraft-Launcher-0.3.2.apk"}
 
 def build_sh(app_id):
     txt = (ROOT / "patches" / app_id / "build.sh").read_text()

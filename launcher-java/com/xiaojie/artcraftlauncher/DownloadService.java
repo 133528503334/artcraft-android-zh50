@@ -45,6 +45,7 @@ public class DownloadService extends Service {
     public static final String EXTRA_NAME = "name";
     public static final String EXTRA_URL = "url";
     public static final String EXTRA_SIZE = "size";
+    public static final String EXTRA_VERSION = "version";
 
     public static final int ST_RUNNING = 0;
     public static final int ST_DONE = 1;
@@ -54,8 +55,8 @@ public class DownloadService extends Service {
     private static final int FG_ID = 1000;
 
     public static class Task {
-        public String id, name, url;
-        public long total, done;
+        public String id, name, url, versionName;
+        public long total, done, updatedAt;
         public int status = ST_RUNNING;
         public volatile boolean cancelled;
         public int percent() {
@@ -81,11 +82,37 @@ public class DownloadService extends Service {
         return TASKS.get(id);
     }
 
-    public static File apkFile(Context ctx, String name) {
+    public static File downloadDir(Context ctx) {
         File dir = new File(ctx.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS),
                 "ArtCraft");
         if (!dir.exists()) dir.mkdirs();
-        return new File(dir, name + "-zh50.apk");
+        return dir;
+    }
+
+    public static File apkFile(Context ctx, String name) {
+        return new File(downloadDir(ctx), name + "-zh50.apk");
+    }
+
+    /** Forget a finished/failed task (after its package is deleted) so the
+     *  card button reverts to 下载/打开/更新. Running tasks are untouched. */
+    public static synchronized void removeTask(Context ctx, String id) {
+        if (TASKS.isEmpty()) loadPersisted(ctx);
+        Task t = TASKS.get(id);
+        if (t != null && t.status != ST_RUNNING) {
+            TASKS.remove(id);
+            persistLocked(ctx);
+        }
+    }
+
+    /** Total bytes of downloaded packages (.apk + .part) on disk. */
+    public static long totalPackageBytes(Context ctx) {
+        long sum = 0;
+        File[] files = downloadDir(ctx).listFiles();
+        if (files != null) for (File f : files) {
+            String n = f.getName();
+            if (n.endsWith(".apk") || n.endsWith(".apk.part")) sum += f.length();
+        }
+        return sum;
     }
 
     private ExecutorService pool;
@@ -120,14 +147,16 @@ public class DownloadService extends Service {
             t.id = intent.getStringExtra(EXTRA_ID);
             t.name = intent.getStringExtra(EXTRA_NAME);
             t.url = intent.getStringExtra(EXTRA_URL);
+            t.versionName = intent.getStringExtra(EXTRA_VERSION);
             t.total = intent.getLongExtra(EXTRA_SIZE, 0);
+            t.updatedAt = System.currentTimeMillis();
             synchronized (DownloadService.class) {
                 Task old = TASKS.get(t.id);
                 if (old != null && old.status == ST_RUNNING) {
                     return START_STICKY; // already downloading
                 }
                 TASKS.put(t.id, t);
-                persistLocked();
+                persistLocked(this);
             }
             startForegroundWith(summaryNotification());
             submit(t);
@@ -137,7 +166,7 @@ public class DownloadService extends Service {
             Task t;
             synchronized (DownloadService.class) {
                 t = TASKS.remove(id);
-                persistLocked();
+                persistLocked(this);
             }
             if (t != null) {
                 t.cancelled = true;
@@ -170,7 +199,8 @@ public class DownloadService extends Service {
                 t.done = dest.length();
                 if (t.total <= 0) t.total = t.done;
                 t.status = ST_DONE;
-                synchronized (DownloadService.class) { persistLocked(); }
+                t.updatedAt = System.currentTimeMillis();
+                synchronized (DownloadService.class) { persistLocked(this); }
                 showDoneNotification(t);
                 notifyListener();
                 maybeStop();
@@ -180,7 +210,8 @@ public class DownloadService extends Service {
                 attempts++;
                 if (attempts >= 6) {
                     t.status = ST_FAILED;
-                    synchronized (DownloadService.class) { persistLocked(); }
+                    t.updatedAt = System.currentTimeMillis();
+                    synchronized (DownloadService.class) { persistLocked(this); }
                     showFailedNotification(t);
                     notifyListener();
                     maybeStop();
@@ -200,7 +231,7 @@ public class DownloadService extends Service {
         c.setConnectTimeout(20000);
         c.setReadTimeout(60000);
         c.setInstanceFollowRedirects(true);
-        c.setRequestProperty("User-Agent", "ArtCraftLauncher/0.3.1");
+        c.setRequestProperty("User-Agent", "ArtCraftLauncher/0.3.2");
         if (have > 0) c.setRequestProperty("Range", "bytes=" + have + "-");
         int code = c.getResponseCode();
         boolean append = false;
@@ -239,7 +270,7 @@ public class DownloadService extends Service {
                 lastNotify = now;
                 showProgressNotification(t);
                 updateSummary();
-                synchronized (DownloadService.class) { persistLocked(); }
+                synchronized (DownloadService.class) { persistLocked(this); }
                 notifyListener();
             }
         }
@@ -424,13 +455,15 @@ public class DownloadService extends Service {
                 t.total = o.optLong("total", 0);
                 t.done = o.optLong("done", 0);
                 t.status = o.optInt("status", ST_RUNNING);
+                t.versionName = o.optString("versionName", "");
+                t.updatedAt = o.optLong("updatedAt", 0);
                 if (t.status == ST_DONE && !apkFile(ctx, t.name).exists()) continue;
                 if (!TASKS.containsKey(t.id)) TASKS.put(t.id, t);
             }
         } catch (Exception ignored) { }
     }
 
-    private void persistLocked() {
+    private static void persistLocked(Context ctx) {
         try {
             JSONArray arr = new JSONArray();
             for (Task t : TASKS.values()) {
@@ -441,9 +474,11 @@ public class DownloadService extends Service {
                 o.put("total", t.total);
                 o.put("done", t.done);
                 o.put("status", t.status);
+                o.put("versionName", t.versionName == null ? "" : t.versionName);
+                o.put("updatedAt", t.updatedAt);
                 arr.put(o);
             }
-            FileOutputStream out = new FileOutputStream(stateFile(this));
+            FileOutputStream out = new FileOutputStream(stateFile(ctx));
             out.write(arr.toString().getBytes("UTF-8"));
             out.close();
         } catch (Exception ignored) { }
