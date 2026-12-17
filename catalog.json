@@ -1,6 +1,6 @@
 {
   "suite": "ArtCraft official 16",
-  "updatedAt": "2026-12-17T06:00:19Z",
+  "updatedAt": "2026-12-17T06:46:02Z",
   "launcher": {
     "name": "ArtCraft Launcher",
     "package": "com.xiaojie.artcraftlauncher",
@@ -17,14 +17,14 @@
       "name": "PhotoCraft",
       "desc": "图像编辑",
       "package": "com.xiaojie.artcraft.photocraft",
-      "versionName": "0.24.6-zh50.2",
-      "versionCode": 24063,
+      "versionName": "0.24.6-zh50.3",
+      "versionCode": 24064,
       "sizeBytes": 128176738,
       "asset": "PhotoCraft-0.24.6-zh50-arm64.apk",
       "downloadUrl": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/PhotoCraft-0.24.6-zh50-arm64.apk",
       "status": "published",
       "interfaceScale": 200,
-      "updatedAt": "2026-12-17T05:31:26Z"
+      "updatedAt": "2026-12-17T06:45:58Z"
     },
     {
       "id": "vectorcraft",
