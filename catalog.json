@@ -1,15 +1,15 @@
 {
   "suite": "ArtCraft official 16",
-  "updatedAt": "2026-12-17T05:31:33Z",
+  "updatedAt": "2026-12-17T06:00:19Z",
   "launcher": {
     "name": "ArtCraft Launcher",
     "package": "com.xiaojie.artcraftlauncher",
-    "versionName": "0.3.1",
-    "versionCode": 10,
-    "asset": "ArtCraft-Launcher-0.3.1.apk",
-    "sizeBytes": 988936,
-    "downloadUrl": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/ArtCraft-Launcher-0.3.1.apk",
-    "updatedAt": "2026-12-17T03:34:18Z"
+    "versionName": "0.3.2",
+    "versionCode": 11,
+    "asset": "ArtCraft-Launcher-0.3.2.apk",
+    "sizeBytes": 997128,
+    "downloadUrl": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/ArtCraft-Launcher-0.3.2.apk",
+    "updatedAt": "2026-12-17T06:00:19Z"
   },
   "apps": [
     {
