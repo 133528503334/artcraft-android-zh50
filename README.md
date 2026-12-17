@@ -10,10 +10,13 @@
 
 ## 统一规则（每一款都一样）
 
-1. 横屏：`sensorLandscape`，左右横屏随重力切换。
+1. 方向：手机小屏锁定横屏（`sensorLandscape`）；大屏（折叠屏内屏/平板，
+   `smallestScreenWidthDp >= 600`）自由旋转，竖屏可用。折叠/展开不重启应用。
 2. 默认简体中文：壳层设置 `zh-CN`，Rust 入口强制 `zh-hans`。
    注意：AniCraft 上游尚无中文目录，试点版界面仍是英文，翻译 + 中文字体是后续工作，不冒充已完成。
-3. 界面 50%：补丁把应用 `ui_scale` 默认值改 0.5 并放宽缩放下限（上游下限 75%），需真机确认效果。
+3. 界面默认 50%（补丁改 `ui_scale` 默认值并放宽缩放下限）；例外：PdfCraft、
+   WordCraft、PhotoCraft 默认 100%（真机反馈 50% 太小），一次性迁移只重置
+   缩放，之后用户自选持久化。目录 `interfaceScale` 逐款记录。
 4. 屏蔽虚拟键盘：不调用系统输入法，`windowSoftInputMode=stateAlwaysHidden|adjustNothing`；
    代价是不能用手机输入法打字，实体键盘与粘贴可用。
 5. 返回二次确认：返回键与全面屏侧边滑动返回先弹退出确认。

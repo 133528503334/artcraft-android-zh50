@@ -178,7 +178,7 @@ edit("crates/engine-core/src/prefs.rs", [
     ('choice!(UiScale { Auto = "auto", P75 = "75",',
      'choice!(UiScale { Auto = "auto", P50 = "50", P75 = "75",'),
     ("            ui_scale: UiScale::Auto,\n            language: \"auto\".into(),",
-     "            ui_scale: if cfg!(target_os = \"android\") { UiScale::P50 } else { UiScale::Auto },\n"
+     "            ui_scale: if cfg!(target_os = \"android\") { UiScale::P100 } else { UiScale::Auto },\n"
      "            language: if cfg!(target_os = \"android\") { \"zh-hans\".into() } else { \"auto\".into() },"),
 ])
 

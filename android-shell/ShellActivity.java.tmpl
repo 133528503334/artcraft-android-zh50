@@ -5,6 +5,7 @@ import android.app.NativeActivity;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.pm.ActivityInfo;
+import android.content.res.Configuration;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -19,7 +20,8 @@ import java.util.Locale;
  * Our own Android shell for an upstream ArtCraft (storytold) egui/eframe app.
  * The app itself is built from the original author's open source with our
  * patch set; this shell supplies the Android activity and the house rules:
- * sensor landscape, default Simplified Chinese, virtual keyboard blocked,
+ * orientation by screen size (below), default Simplified Chinese,
+ * virtual keyboard blocked,
  * and back (key or edge-swipe gesture) requiring exit confirmation.
  * Interface 50% is set in the Rust patch (prefs ui_scale default 0.5):
  * winit reads native density, so Java DisplayMetrics tricks don't reach it.
@@ -47,13 +49,35 @@ public class __CLASS__ extends NativeActivity {
 
         super.onCreate(savedInstanceState);
 
-        setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE);
+        applyOrientationPolicy(getResources().getConfiguration());
         // Never show the soft keyboard; do not resize for it.
         getWindow().setSoftInputMode(
                 WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN
                         | WindowManager.LayoutParams.SOFT_INPUT_ADJUST_NOTHING);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_ALT_FOCUSABLE_IM);
         hideSoftKeyboard();
+    }
+
+    // Orientation policy (user device feedback 2026-12-17): phone-size
+    // screens lock sensor-landscape as before; large screens (foldable
+    // inner display / tablet, smallestScreenWidthDp >= 600) rotate
+    // freely, portrait included. Manifest is "unspecified" so a
+    // foldable never starts locked; configChanges covers fold/unfold
+    // and rotation, so the app is not restarted, and this re-evaluates
+    // the policy on every configuration change.
+    private void applyOrientationPolicy(Configuration config) {
+        int sw = config.smallestScreenWidthDp;
+        if (sw >= 600) {
+            setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_FULL_SENSOR);
+        } else {
+            setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE);
+        }
+    }
+
+    @Override
+    public void onConfigurationChanged(Configuration newConfig) {
+        super.onConfigurationChanged(newConfig);
+        applyOrientationPolicy(newConfig);
     }
 
     @Override

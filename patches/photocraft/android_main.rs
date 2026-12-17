@@ -21,9 +21,11 @@
 //! from craft-i18n + Hans faces from craft-fonts, both embedded at
 //! build time by build.sh via CRAFT_I18N_DIR/CRAFT_FONTS_DIR; the
 //! native CJK loader in ui-egui picks the Hans face for zh-hans),
-//! interface scale 50% default (apply_patch adds the `P50` UiScale
-//! choice below upstream's 75% floor and defaults it on Android;
-//! forced again here after saved preferences load), landscape +
+//! interface scale 100% default (user device feedback 2026-12-17:
+//! 50% too small, same exception as PdfCraft/WordCraft; apply_patch
+//! defaults Android to upstream's `P100` and keeps our added `P50`
+//! choice available; seeded/migrated once via marker below, then a
+//! scale the user picks persists), orientation policy +
 //! back-confirm + IME blocking live in the Java shell.
 
 use std::path::PathBuf;
@@ -33,8 +35,26 @@ use photocraft_engine::prefs::UiScale;
 use photocraft_ui_egui::theme::AppTheme;
 use photocraft_ui_egui::{FileDialogAnswer, FileDialogRequest, PhotocraftApp, Services};
 
+/// One-time UI-scale migration marker, in the app-private folder.
+/// The old build re-forced 50% after loading saved preferences on
+/// every launch, so an upgraded install may hold a stored 50% the
+/// user never chose. While this marker is absent the entry resets
+/// ONLY the scale to 100%; the marker is written after the app's
+/// save/exit path, so a process killed before saving re-migrates
+/// next launch. Once present, the saved scale wins.
+const UI_SCALE_MARKER: &str = "ui-scale-default-100.v1";
+
 struct AndroidShell {
     app: Box<PhotocraftApp>,
+    scale_marker: Option<PathBuf>,
+}
+
+impl AndroidShell {
+    fn write_scale_marker(&self) {
+        if let Some(path) = &self.scale_marker {
+            let _ = std::fs::write(path, b"1\n");
+        }
+    }
 }
 
 impl eframe::App for AndroidShell {
@@ -52,10 +72,12 @@ impl eframe::App for AndroidShell {
 
     fn save(&mut self, storage: &mut dyn eframe::Storage) {
         self.app.save(storage);
+        self.write_scale_marker();
     }
 
     fn on_exit(&mut self, gl: Option<&eframe::glow::Context>) {
         self.app.on_exit(gl);
+        self.write_scale_marker();
     }
 }
 
@@ -162,17 +184,25 @@ fn android_main(app: winit::platform::android::activity::AndroidApp) {
                     services(data_dir.clone()),
                 );
                 // House rules, after saved preferences load inside
-                // with_context, so they win on Android. The frame syncs
-                // language and zoom from the prefs every pass.
+                // with_context, so they win on Android. Language is
+                // forced every launch; scale is reset to 100% only
+                // while the one-time migration marker is absent.
+                let scale_marker = data_dir
+                    .as_ref()
+                    .map(|dir| dir.join(UI_SCALE_MARKER))
+                    .filter(|path| !path.exists());
+                let migrate_scale = scale_marker.is_some();
                 app.session.edit_prefs(|prefs| {
                     prefs.interface.language = "zh-hans".to_string();
-                    prefs.interface.ui_scale = UiScale::P50;
+                    if migrate_scale {
+                        prefs.interface.ui_scale = UiScale::P100;
+                    }
                 });
                 app.set_theme(&cc.egui_ctx, AppTheme::pro());
                 if let Some(rs) = cc.wgpu_render_state.clone() {
                     app.set_wgpu(rs);
                 }
-                Ok(Box::new(AndroidShell { app }))
+                Ok(Box::new(AndroidShell { app, scale_marker }))
             }),
         );
         if result.is_ok() {

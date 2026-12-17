@@ -22,7 +22,7 @@
     做 GLES 回退，特性统一后 trait 多一个 glow context 参数，上游
     wgpu-only 的两个 impl + 转发调用与入口一并改）、UiScale 新增 P50
     档（上游下限 75%）+ 安卓默认
-    中文/50%、unsafe forbid→deny、安装安卓 crate。引擎及以下不扩 cfg，
+    中文/100%、unsafe forbid→deny、安装安卓 crate。引擎及以下不扩 cfg，
     走原生路径（文件系统、rayon、插件线程）。
   - `build.sh`：克隆钉版 → 打补丁 → 克隆 craft-i18n（上游
     `craft-i18n.rev` = `e56d2624`）与 craft-fonts（上游 release.yml 钉版
@@ -36,9 +36,10 @@
   `complete_menus: true`，缺译回退英文；Hans 字体由 crates/text 的
   build.rs 从 craft-fonts 全量内嵌（原生目标同路，APK 偏大），入口强制
   `zh-hans`。
-- 界面 50%：UiScale 新增 `P50 = "50"` 档（display_scale 按名解析，
-  首选项列表与 prefs.set 校验同读一张表），安卓默认 P50，入口在已存
-  偏好加载后再强制一次；用户之后可在首选项里改（下次启动仍强制）。
+- 界面 100%（2026-12-17 真机反馈，例外同 Pdf/Word）：安卓默认上游
+  `P100` 档；我们新增的 `P50 = "50"` 档保留可选。入口一次性迁移
+  （marker `ui-scale-default-100.v1`）只把旧版强制的 50% 重置为 100%，
+  之后用户自选持久化。
 - 试点限制：无文件选择器（Open/Folder 答 Cancel，后续做 SAF），保存/
   导出只落应用私有 `files/`；无系统剪贴板图片、无数位板、无打印、
   无 agents/更新检查；glow 为我们加的 GLES 回退（上游只有 wgpu），
@@ -47,5 +48,5 @@
   1.95 工具链与 zh-hans 目录断言通过，依赖与 engine/io/gpu 等
   编到 ui-egui 时因 on_exit glow 签名失败（E0050×2 + E0061），
   已在本地修复待重跑；安卓 crate 本身尚未编到。未真机验证
-  （wgpu Vulkan、启动、50%、中文、虚拟键盘、返回确认都待
+  （wgpu Vulkan、启动、100%、中文、虚拟键盘、返回确认都待
   CI + 真机）。
