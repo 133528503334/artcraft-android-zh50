@@ -59,18 +59,25 @@ public class __CLASS__ extends NativeActivity {
     }
 
     // Orientation policy (user device feedback 2026-12-17): phone-size
-    // screens lock sensor-landscape as before; large screens (foldable
-    // inner display / tablet, smallestScreenWidthDp >= 600) rotate
-    // freely, portrait included. Manifest is "unspecified" so a
-    // foldable never starts locked; configChanges covers fold/unfold
-    // and rotation, so the app is not restarted, and this re-evaluates
-    // the policy on every configuration change.
+    // screens lock sensor-landscape; large screens (foldable inner
+    // display / tablet, smallestScreenWidthDp >= 600) rotate freely,
+    // portrait included. The manifest starts sensorLandscape (the
+    // known-good phone start) and runtime only UNLOCKS on large
+    // screens: with manifest "unspecified" a phone started portrait
+    // and the forced flip to landscape during native startup crashed
+    // VectorCraft on a foldable outer screen (inner screen was fine).
+    // setRequestedOrientation is only called when the target actually
+    // changes, so configuration changes never churn the surface.
+    private int lastRequestedOrientation =
+            ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE;
+
     private void applyOrientationPolicy(Configuration config) {
-        int sw = config.smallestScreenWidthDp;
-        if (sw >= 600) {
-            setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_FULL_SENSOR);
-        } else {
-            setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE);
+        int target = config.smallestScreenWidthDp >= 600
+                ? ActivityInfo.SCREEN_ORIENTATION_FULL_SENSOR
+                : ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE;
+        if (target != lastRequestedOrientation) {
+            lastRequestedOrientation = target;
+            setRequestedOrientation(target);
         }
     }
 
