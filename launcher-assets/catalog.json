@@ -1,6 +1,6 @@
 {
   "suite": "ArtCraft official 16",
-  "updatedAt": "2026-12-17T08:56:34Z",
+  "updatedAt": "2026-12-17T08:57:55Z",
   "launcher": {
     "name": "ArtCraft Launcher",
     "package": "com.xiaojie.artcraftlauncher",
@@ -178,7 +178,7 @@
       "downloadUrl": "https://github.com/133528503334/artcraft-android-zh50/releases/download/zh50-latest/CADCraft-0.22.1-zh50-arm64.apk",
       "status": "published",
       "interfaceScale": 50,
-      "updatedAt": "2026-12-17T05:31:23Z"
+      "updatedAt": "2026-12-17T08:57:53Z"
     },
     {
       "id": "gridcraft",
