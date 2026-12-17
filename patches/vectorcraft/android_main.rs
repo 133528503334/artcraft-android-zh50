@@ -14,9 +14,11 @@
 //! `crates/ui-egui/src/i18n/zh-hans.tsv` catalog is compiled in; the
 //! Hans face is Noto Sans CJK SC embedded from the pinned craft-fonts
 //! input by build.sh, which upstream's native builds do the same
-//! way), interface scale 50% default (apply_patch widens the 75%
-//! floor to 50% and defaults the pref to 0.5 on Android; forced here
-//! again after saved settings load), landscape + back-confirm + IME
+//! way), interface scale 65% default (user device feedback
+//! 2026-12-17; apply_patch widens the 75% floor to 50% and defaults
+//! the pref to 0.65 on Android; seeded/migrated once via marker
+//! below, then a scale the user picks persists), orientation policy
+//! + back-confirm + IME
 //! blocking live in the Java shell.
 
 use std::path::PathBuf;
@@ -32,11 +34,21 @@ use craft::window::system::SystemWindows;
 use vectorcraft_engine::Session;
 use vectorcraft_ui_egui::{AppSettings, Services, VectorcraftApp, from_app};
 
+/// One-time UI-scale migration marker, in the app-private folder.
+/// The old build re-forced 50% after loading saved settings on every
+/// launch, so an upgraded install may hold a stored 50% the user
+/// never chose. While this marker is absent the entry resets ONLY
+/// the scale to 65%; the marker is written after settings save, so
+/// a process killed before saving re-migrates next launch. Once
+/// present, the saved scale wins.
+const UI_SCALE_MARKER: &str = "ui-scale-default-65.v1";
+
 struct AndroidShell {
     app: VectorcraftApp,
     /// The settings store in the app-private folder (`None`: no folder,
     /// preferences live for the session only, as on the web).
     settings: Option<SharedSettings<AppSettings>>,
+    scale_marker: Option<PathBuf>,
     last_save: Instant,
 }
 
@@ -52,8 +64,15 @@ impl AndroidShell {
             let mut store = settings.lock();
             if store.is_persistent() {
                 store.set(from_app(&self.app));
+                self.write_scale_marker();
             }
             store.tick(now);
+        }
+    }
+
+    fn write_scale_marker(&self) {
+        if let Some(path) = &self.scale_marker {
+            let _ = std::fs::write(path, b"1\n");
         }
     }
 
@@ -62,6 +81,7 @@ impl AndroidShell {
             let mut store = settings.lock();
             if store.is_persistent() {
                 store.set(from_app(&self.app));
+                self.write_scale_marker();
                 if let Err(e) = store.flush() {
                     log::warn!("the preferences were not saved: {e}");
                 }
@@ -145,9 +165,17 @@ fn android_main(app: winit::platform::android::activity::AndroidApp) {
                     app.ui = settings.lock().get().ui.clone().sanitized();
                     vectorcraft_ui_egui::prefs_dialog::restore(&mut app);
                 }
-                // House rules, after saved settings so they win on Android.
+                // House rules, after saved settings so they win on
+                // Android. Language is forced every launch; scale is
+                // reset to 65% only while the migration marker is absent.
+                let scale_marker = data_dir
+                    .as_ref()
+                    .map(|dir| dir.join(UI_SCALE_MARKER))
+                    .filter(|path| !path.exists());
                 app.session.prefs.interface_language = "zh-hans".to_string();
-                app.session.prefs.ui_scaling = 0.5;
+                if scale_marker.is_some() {
+                    app.session.prefs.ui_scaling = 0.65;
+                }
                 let fonts = vectorcraft_ui_egui::configure_ui_fonts(ctx, app.ui_language(), None);
                 let spec = InstallSpec::new(ShellInfo::current(), Arc::new(SystemWindows))
                     .app_id(vectorcraft_ui_egui::os_window::app_id());
@@ -156,7 +184,7 @@ fn android_main(app: winit::platform::android::activity::AndroidApp) {
                 host.clone().install(ctx);
                 app.host = Arc::new(host);
                 app.adopt_context(ctx);
-                Ok(Box::new(AndroidShell { app, settings, last_save: Instant::now() }))
+                Ok(Box::new(AndroidShell { app, settings, scale_marker, last_save: Instant::now() }))
             }),
         );
         if result.is_ok() {

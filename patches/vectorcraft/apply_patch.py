@@ -141,7 +141,7 @@ edit("crates/ui-egui/Cargo.toml", [
 # --- 3. house-rule defaults + scale floor --------------------------------
 edit("crates/engine/src/prefs.rs", [
     ("            ui_scaling: 1.0,",
-     "            ui_scaling: if cfg!(target_os = \"android\") { 0.5 } else { 1.0 },"),
+     "            ui_scaling: if cfg!(target_os = \"android\") { 0.65 } else { 1.0 },"),
     ('            interface_language: s("auto"),',
      '            interface_language: if cfg!(target_os = "android") { s("zh-hans") } else { s("auto") },'),
 ])

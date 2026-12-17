@@ -17,7 +17,7 @@
     其中 ui_fonts/i18n 两处改回原生分支（Android 走内嵌 craft 字体 +
     系统字体回退，不引用 wasm 专属的 SERVED_FONTS）；craft
     dialogs/update/agents 依赖 gate、web-time 扩到 android（状态栏 UTC
-    时钟）、默认中文 + 50%、75% 缩放下限三处（clamp/滑杆/偏好命令范围）
+    时钟）、默认中文 + 65%、75% 缩放下限三处（clamp/滑杆/偏好命令范围）
     扩到 50%、安装安卓 crate。引擎及以下不扩 cfg，走原生路径。
   - `build.sh`：克隆钉版 → 打补丁 → 克隆 craft-fonts（上游 release.yml
     钉版 `16bbfc3d`）设 `CRAFT_FONTS_DIR` + `CRAFT_FONTS_REQUIRED=1` →
@@ -28,12 +28,14 @@
   语言目录中最大）已由 ui-egui 的 build.rs 编译进 ui-egui，缺译回退英文；
   Hans 字体 Noto Sans CJK SC 由 text 的 build.rs 从 craft-fonts 构建输入
   内嵌（原生目标全量内嵌，上游正式版同路），入口强制简体中文。
-- 界面 50%：引擎偏好 `ui_scaling` 安卓默认 0.5，入口加载已存设置后再强制
-  一次；75% 下限已扩到 50%，用户之后可在首选项里改。
+- 界面 65%（2026-12-17 真机反馈）：引擎偏好 `ui_scaling` 安卓默认 0.65；
+  入口一次性迁移（marker `ui-scale-default-65.v1`）只把旧版强制的 50%
+  重置为 65%，之后用户自选持久化；75% 下限已扩到 50%（滑杆步进 0.05，
+  0.65 在范围内）。
 - 试点限制：无文件选择器/系统剪贴板/下载（Services 默认空实现），后续做
   SAF；语言包安装、agents、更新检查按 Web 配置关闭；状态栏时钟显示 UTC
   （同 Web 版）。
 - 状态：未编译、未真机验证（craft facade 特性在 Android 上的 gating、
   platform-clipboard/font-catalog-system、引擎 getrandom/keyring-core、
-  heic-rs、wgpu Vulkan、启动、50%、中文、虚拟键盘、返回确认都待
+  heic-rs、wgpu Vulkan、启动、65%、中文、虚拟键盘、返回确认都待
   CI + 真机）。

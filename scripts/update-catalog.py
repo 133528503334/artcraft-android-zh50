@@ -24,7 +24,7 @@ ORDER = [
     ("gridcraft", "GridCraft", "电子表格"), ("materialcraft", "MaterialCraft", "材质设计"),
     ("texturecraft", "TextureCraft", "纹理绘制"), ("anicraft", "AniCraft", "2D动画"),
 ]
-SCALE = {"pdfcraft": 100, "wordcraft": 100, "photocraft": 200}  # rest 50 (user device feedback)
+SCALE = {"pdfcraft": 100, "wordcraft": 100, "photocraft": 200, "vectorcraft": 65}  # rest 50 (user device feedback)
 LAUNCHER = {"name": "ArtCraft Launcher", "package": "com.xiaojie.artcraftlauncher",
             "versionName": "0.3.2", "versionCode": 11,
             "asset": "ArtCraft-Launcher-0.3.2.apk"}
