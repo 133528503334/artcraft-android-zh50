@@ -10,7 +10,7 @@ on:
       file:
         description: "Launcher APK path in repo"
         required: true
-        default: "launcher/ArtCraft-Launcher-0.3.0.apk"
+        default: "launcher/ArtCraft-Launcher-0.3.1.apk"
         type: string
 
 permissions:

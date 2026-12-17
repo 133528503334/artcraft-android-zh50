@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.xiaojie.artcraftlauncher">
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC"/>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <uses-permission android:name="android.permission.WAKE_LOCK"/>
+    <queries>
+        <package android:name="com.xiaojie.artcraft.photocraft"/> 
+        <package android:name="com.xiaojie.artcraft.vectorcraft"/> 
+        <package android:name="com.xiaojie.artcraft.filmcraft"/> 
+        <package android:name="com.xiaojie.artcraft.lightcraft"/> 
+        <package android:name="com.xiaojie.artcraft.pdfcraft"/> 
+        <package android:name="com.xiaojie.artcraft.effectcraft"/> 
+        <package android:name="com.xiaojie.artcraft.designcraft"/> 
+        <package android:name="com.xiaojie.artcraft.figcraft"/> 
+        <package android:name="com.xiaojie.artcraft.wordcraft"/> 
+        <package android:name="com.xiaojie.artcraft.soundcraft"/> 
+        <package android:name="com.xiaojie.artcraft.deckcraft"/> 
+        <package android:name="com.xiaojie.artcraft.cadcraft"/> 
+        <package android:name="com.xiaojie.artcraft.gridcraft"/> 
+        <package android:name="com.xiaojie.artcraft.materialcraft"/> 
+        <package android:name="com.xiaojie.artcraft.texturecraft"/> 
+        <package android:name="com.xiaojie.artcraft.anicraft"/> 
+    </queries>
+    <application android:label="ArtCraft Launcher"
+        android:icon="@drawable/ic_launcher"
+        android:theme="@android:style/Theme.Material.NoActionBar"
+        android:enableOnBackInvokedCallback="false"
+        android:usesCleartextTraffic="false">
+        <activity android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="stateAlwaysHidden|adjustNothing"
+            android:configChanges="orientation|screenSize|keyboardHidden|density|locale">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <service android:name=".DownloadService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync"/>
+        <provider android:name=".ApkProvider"
+            android:authorities="com.xiaojie.artcraftlauncher.files"
+            android:exported="false"
+            android:grantUriPermissions="true"/>
+    </application>
+</manifest>

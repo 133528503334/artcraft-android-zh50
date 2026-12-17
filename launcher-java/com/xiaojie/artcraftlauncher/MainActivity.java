@@ -2,12 +2,9 @@ package com.xiaojie.artcraftlauncher;
 
 import android.app.Activity;
 import android.app.AlertDialog;
-import android.app.DownloadManager;
-import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
-import android.content.IntentFilter;
 import android.content.pm.PackageManager;
 import android.graphics.BitmapFactory;
 import android.graphics.Color;
@@ -24,7 +21,6 @@ import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.ProgressBar;
-import android.database.Cursor;
 import android.os.Handler;
 import android.os.Looper;
 import android.widget.LinearLayout;
@@ -48,7 +44,7 @@ import java.util.Map;
 
 /**
  * ArtCraft Launcher: black-and-white flat UI, landscape, Chinese,
- * no text input (virtual keyboard never appears), back requires
+ * portrait, no text input (virtual keyboard never appears), back requires
  * exit confirmation. Lists the 16-app suite, downloads the zh50
  * APKs from the user's GitHub Release and hands them to the
  * system installer; installed apps show 打开.
@@ -68,11 +64,10 @@ public class MainActivity extends Activity {
     private static final int LINE = Color.rgb(225, 225, 225);
     private static final int BG = Color.rgb(250, 249, 246);
 
-    private final Map<Long, String> pendingDownloads = new HashMap<>();
-    private final Map<Long, Button> downloadButtons = new HashMap<>();
-    private final Map<Long, ProgressBar> downloadBars = new HashMap<>();
+    private final Map<String, Button> downloadButtons = new HashMap<>();
+    private final Map<String, ProgressBar> downloadBars = new HashMap<>();
     private final Handler handler = new Handler(Looper.getMainLooper());
-    private BroadcastReceiver downloadReceiver;
+    private final java.util.Set<String> autoInstalled = new java.util.HashSet<>();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -100,7 +95,7 @@ public class MainActivity extends Activity {
         titles.setOrientation(LinearLayout.VERTICAL);
         titles.setPadding(dp(12), 0, 0, 0);
         titles.addView(text("ArtCraft Launcher", 24, BLACK, true));
-        titles.addView(text("全套 16 款 · 横屏 · 中文 · 自动获取更新", 12, GREY, false));
+        titles.addView(text("全套 16 款 · 中文 · 自动获取更新", 12, GREY, false));
         catalogStatus = text("目录：本地", 11, GREY, false);
         titles.addView(catalogStatus);
         header.addView(titles, new LinearLayout.LayoutParams(0,
@@ -131,23 +126,8 @@ public class MainActivity extends Activity {
         }
         fetchRemoteCatalog();
 
-        downloadReceiver = new BroadcastReceiver() {
-            @Override public void onReceive(Context ctx, Intent intent) {
-                long id = intent.getLongExtra(DownloadManager.EXTRA_DOWNLOAD_ID, -1);
-                String file = pendingDownloads.remove(id);
-                Button b = downloadButtons.remove(id);
-                ProgressBar pb = downloadBars.remove(id);
-                if (pb != null) { pb.setProgress(100); pb.setVisibility(View.GONE); }
-                if (b != null) { b.setEnabled(true); b.setText("安装"); }
-                if (file != null) installApk(new File(file));
-            }
-        };
-        IntentFilter filter = new IntentFilter(DownloadManager.ACTION_DOWNLOAD_COMPLETE);
-        if (Build.VERSION.SDK_INT >= 33) {
-            registerReceiver(downloadReceiver, filter, Context.RECEIVER_EXPORTED);
-        } else {
-            registerReceiver(downloadReceiver, filter);
-        }
+        // resume any download left incomplete (background / process death)
+        startService(new Intent(this, DownloadService.class));
     }
 
 
@@ -157,7 +137,7 @@ public class MainActivity extends Activity {
             JSONArray apps = currentCatalog.getJSONArray("apps");
             LinearLayout row = null;
             for (int i = 0; i < apps.length(); i++) {
-                if (i % 4 == 0) {
+                if (i % 2 == 0) {
                     row = new LinearLayout(this);
                     row.setOrientation(LinearLayout.HORIZONTAL);
                     grid.addView(row);
@@ -177,7 +157,7 @@ public class MainActivity extends Activity {
                 banner.setBackground(rounded(BLACK, BLACK, 12));
                 banner.setOnClickListener(new View.OnClickListener() {
                     @Override public void onClick(View v) {
-                        download("ArtCraft-Launcher", url, null, null);
+                        download("launcher", "ArtCraft-Launcher", url, self.optLong("sizeBytes", 0), null, null);
                     }
                 });
                 grid.addView(banner, 0);
@@ -224,7 +204,7 @@ public class MainActivity extends Activity {
                             try {
                                 currentCatalog = new JSONObject(result);
                                 writeCache(result);
-                                if (pendingDownloads.isEmpty()) renderCatalog();
+                                renderCatalog();
                                 catalogStatus.setText("目录：已更新（远程）");
                             } catch (Exception e) {
                                 catalogStatus.setText("目录：远程数据异常，用本地");
@@ -267,14 +247,18 @@ public class MainActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
+        DownloadService.setListener(new DownloadService.Listener() {
+            @Override public void onDownloadsChanged() { refreshDownloadUi(); }
+        });
         // refresh 打开/更新 states after returning from installer
-        if (currentCatalog != null && pendingDownloads.isEmpty()) renderCatalog();
+        if (currentCatalog != null) renderCatalog();
     }
 
     @Override
-    protected void onDestroy() {
-        if (downloadReceiver != null) unregisterReceiver(downloadReceiver);
-        super.onDestroy();
+    protected void onPause() {
+        // downloads keep running in DownloadService; only detach UI updates
+        DownloadService.setListener(null);
+        super.onPause();
     }
 
     private View appCard(final JSONObject app) throws Exception {
@@ -308,7 +292,7 @@ public class MainActivity extends Activity {
             in.close();
         } catch (Exception ignored) { }
         icon.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        card.addView(icon, new LinearLayout.LayoutParams(dp(48), dp(48)));
+        card.addView(icon, new LinearLayout.LayoutParams(dp(42), dp(42)));
 
         LinearLayout info = new LinearLayout(this);
         info.setOrientation(LinearLayout.VERTICAL);
@@ -344,7 +328,7 @@ public class MainActivity extends Activity {
             btn.setTextColor(WHITE);
             btn.setBackground(rounded(BLACK, BLACK, 999));
             btn.setOnClickListener(new View.OnClickListener() {
-                @Override public void onClick(View v) { download(name, url, btn, bar); }
+                @Override public void onClick(View v) { download(id, name, url, app.optLong("sizeBytes", 0), btn, bar); }
             });
         } else if (installedCode >= 0) {
             btn.setText("打开");
@@ -363,7 +347,7 @@ public class MainActivity extends Activity {
             btn.setTextColor(WHITE);
             btn.setBackground(rounded(BLACK, BLACK, 999));
             btn.setOnClickListener(new View.OnClickListener() {
-                @Override public void onClick(View v) { download(name, url, btn, bar); }
+                @Override public void onClick(View v) { download(id, name, url, app.optLong("sizeBytes", 0), btn, bar); }
             });
         } else {
             btn.setText("待发布");
@@ -373,6 +357,9 @@ public class MainActivity extends Activity {
         }
         card.addView(btn, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, dp(34)));
+        downloadButtons.put(id, btn);
+        downloadBars.put(id, bar);
+        applyDownloadState(id, name, false);
         return card;
     }
 
@@ -403,85 +390,106 @@ public class MainActivity extends Activity {
         return d;
     }
 
-    private void download(final String name, final String url, final Button btn, final ProgressBar bar) {
-        try {
-            File dir = new File(getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS), "ArtCraft");
-            if (!dir.exists()) dir.mkdirs();
-            File out = new File(dir, name + "-zh50.apk");
-            DownloadManager dm = (DownloadManager) getSystemService(DOWNLOAD_SERVICE);
-            DownloadManager.Request req = new DownloadManager.Request(Uri.parse(url));
-            req.setTitle(name + "（中文50%封装版）");
-            req.setNotificationVisibility(
-                    DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
-            req.setDestinationUri(Uri.fromFile(out));
-            long id = dm.enqueue(req);
-            pendingDownloads.put(id, out.getAbsolutePath());
-            if (btn != null) {
-                downloadButtons.put(id, btn);
-                btn.setEnabled(false);
-                btn.setText("下载中 0%");
-            }
-            if (bar != null) {
-                downloadBars.put(id, bar);
-                bar.setVisibility(View.VISIBLE);
-                bar.setProgress(0);
-            }
-            pollProgress(id, name, url);
-            Toast.makeText(this, "开始下载 " + name, Toast.LENGTH_SHORT).show();
-        } catch (Exception e) {
-            Toast.makeText(this, "下载失败：" + e.getMessage(), Toast.LENGTH_LONG).show();
+    private void download(final String id, final String name, final String url,
+                          long size, Button btn, ProgressBar bar) {
+        if (Build.VERSION.SDK_INT >= 33
+                && checkSelfPermission("android.permission.POST_NOTIFICATIONS")
+                        != PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 1);
+        }
+        if (btn != null) downloadButtons.put(id, btn);
+        if (bar != null) downloadBars.put(id, bar);
+        Intent i = new Intent(this, DownloadService.class);
+        i.setAction(DownloadService.ACTION_START);
+        i.putExtra(DownloadService.EXTRA_ID, id);
+        i.putExtra(DownloadService.EXTRA_NAME, name);
+        i.putExtra(DownloadService.EXTRA_URL, url);
+        i.putExtra(DownloadService.EXTRA_SIZE, size);
+        if (Build.VERSION.SDK_INT >= 26) startForegroundService(i);
+        else startService(i);
+        Toast.makeText(this, "开始下载 " + name + "（后台继续下载）",
+                Toast.LENGTH_SHORT).show();
+        handler.postDelayed(new Runnable() {
+            @Override public void run() { refreshDownloadUi(); }
+        }, 300);
+    }
+
+    private void refreshDownloadUi() {
+        for (DownloadService.Task t : DownloadService.snapshot(this)) {
+            applyDownloadState(t.id, t.name, true);
         }
     }
 
-    private void pollProgress(final long id, final String name, final String url) {
-        handler.postDelayed(new Runnable() {
-            @Override public void run() {
-                if (!pendingDownloads.containsKey(id)) return;
-                DownloadManager dm = (DownloadManager) getSystemService(DOWNLOAD_SERVICE);
-                Cursor c = dm.query(new DownloadManager.Query().setFilterById(id));
-                boolean again = true;
-                if (c != null && c.moveToFirst()) {
-                    int status = c.getInt(c.getColumnIndexOrThrow(
-                            DownloadManager.COLUMN_STATUS));
-                    long done = c.getLong(c.getColumnIndexOrThrow(
-                            DownloadManager.COLUMN_BYTES_DOWNLOADED_SO_FAR));
-                    long total = c.getLong(c.getColumnIndexOrThrow(
-                            DownloadManager.COLUMN_TOTAL_SIZE_BYTES));
-                    Button b = downloadButtons.get(id);
-                    ProgressBar pb = downloadBars.get(id);
-                    if (status == DownloadManager.STATUS_FAILED) {
-                        again = false;
-                        pendingDownloads.remove(id);
-                        downloadButtons.remove(id);
-                        downloadBars.remove(id);
-                        if (pb != null) pb.setVisibility(View.GONE);
-                        if (b != null) {
-                            b.setEnabled(true);
-                            b.setText("失败重试");
-                            b.setOnClickListener(new View.OnClickListener() {
-                                @Override public void onClick(View v) {
-                                    download(name, url, b, pb);
-                                }
-                            });
-                        }
-                        Toast.makeText(MainActivity.this, name + " 下载失败",
-                                Toast.LENGTH_LONG).show();
-                    } else if (b != null) {
-                        if (status == DownloadManager.STATUS_PAUSED) {
-                            b.setText("已暂停");
-                        } else if (total > 0) {
-                            int pct = (int) (done * 100 / total);
-                            b.setText("下载中 " + pct + "%");
-                            if (pb != null) pb.setProgress(pct);
-                        } else {
-                            b.setText("下载中…");
-                        }
-                    }
-                }
-                if (c != null) c.close();
-                if (again) pollProgress(id, name, url);
+    private void applyDownloadState(final String id, final String name, boolean autoInstall) {
+        DownloadService.Task t = DownloadService.task(this, id);
+        if (t == null) return;
+        Button b = downloadButtons.get(id);
+        ProgressBar pb = downloadBars.get(id);
+        if (t.status == DownloadService.ST_RUNNING) {
+            if (pb != null) {
+                pb.setVisibility(View.VISIBLE);
+                pb.setProgress(t.percent());
             }
-        }, 500);
+            if (b != null) {
+                b.setEnabled(true);
+                b.setText("下载中 " + t.percent() + "%");
+                b.setTextColor(WHITE);
+                b.setBackground(rounded(BLACK, BLACK, 999));
+                b.setOnClickListener(new View.OnClickListener() {
+                    @Override public void onClick(View v) {
+                        new AlertDialog.Builder(MainActivity.this)
+                                .setTitle("取消下载 " + name + "？")
+                                .setMessage("切到后台不会中断下载，只有取消才会停止。")
+                                .setPositiveButton("取消下载",
+                                        new DialogInterface.OnClickListener() {
+                                    @Override public void onClick(DialogInterface d, int w) {
+                                        Intent i = new Intent(MainActivity.this,
+                                                DownloadService.class);
+                                        i.setAction(DownloadService.ACTION_CANCEL);
+                                        i.putExtra(DownloadService.EXTRA_ID, id);
+                                        startService(i);
+                                        handler.postDelayed(new Runnable() {
+                                            @Override public void run() {
+                                                if (currentCatalog != null) renderCatalog();
+                                            }
+                                        }, 400);
+                                    }
+                                })
+                                .setNegativeButton("继续下载", null)
+                                .show();
+                    }
+                });
+            }
+        } else if (t.status == DownloadService.ST_DONE) {
+            if (pb != null) pb.setVisibility(View.GONE);
+            if (b != null) {
+                b.setEnabled(true);
+                b.setText("安装");
+                b.setTextColor(WHITE);
+                b.setBackground(rounded(BLACK, BLACK, 999));
+                b.setOnClickListener(new View.OnClickListener() {
+                    @Override public void onClick(View v) {
+                        installApk(DownloadService.apkFile(MainActivity.this, name));
+                    }
+                });
+            }
+            if (autoInstall && autoInstalled.add(id + ":" + t.done)) {
+                installApk(DownloadService.apkFile(this, name));
+            }
+        } else if (t.status == DownloadService.ST_FAILED) {
+            if (pb != null) pb.setVisibility(View.GONE);
+            if (b != null) {
+                b.setEnabled(true);
+                b.setText("失败重试");
+                final String url = t.url;
+                final long total = t.total;
+                b.setOnClickListener(new View.OnClickListener() {
+                    @Override public void onClick(View v) {
+                        download(id, name, url, total, b, pb);
+                    }
+                });
+            }
+        }
     }
 
     private void installApk(File apk) {
